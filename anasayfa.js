@@ -761,6 +761,9 @@ try {
     // 27 Kasım 2026: Maxi 8 yaşında (Kasım 2018'de İşCep'te açıldı). Kaynak: isbank.com.tr/maxi ("500'den fazla konu", yazarak/konuşarak işlem) ve bankanın AA açıklaması ("yılda 11 milyon kullanıcı").
     // Bankanın bildirimindeki "550+ yeni yetenek" resmî sitede yok; sitede yazan 500+ kullanılır. Bir hafta kalır, dokununca İşCep ipuçlarının Maxi başlığı açılır.
     ["iscep-maxi", "🎂 <b>Maxi 8 yaşında!</b> Yılda 11 milyon kişinin konuştuğu asistan artık 500'ü aşkın konuda yanıt veriyor: para gönderme, fatura, kredi, yatırım, harcama özeti… Yaz ya da söyle 💙 <b class=\"gir\">Maxi'nin az bilinenleri</b>", "2026-12-04", "onem"],
+    // 29 Kasım 2026: Globee Awards for Artificial Intelligence 2026 (Mayıs 2026) kazananlar listesi, "Most Innovative AI for Social Good" kategorisi, Bronz; açıklama listedeki
+    // "Achieved real-time safety verification of 86% after 6.1 earthquake" ifadesinin çevirisi. ISO 22301 haberi açık kaynakta doğrulanamadığı için eklenmedi. Bir hafta kalır.
+    ["https://globeeawards.com/2026-winners-artificial-intelligence-awards/", "🏆 İş Bankası'na <b>Globee Awards 2026'dan</b> <b>Bronz</b> ödül: “Sosyal Fayda Alanında En Yenilikçi Yapay Zekâ” kategorisinde, 6,1 büyüklüğündeki depremin ardından <b>%86 anlık güvenlik doğrulaması</b> sağlayan çalışmasıyla <b class=\"gir\">Kazananlar listesi ↗</b>", "2026-12-06", "onem"],
     ["iscep", "🌍 İşCep ile yurt dışına para gönderimi: süre ve ücret bilgileri <b class=\"gir\">İş Bankası Gündemi › İşCep</b> bölümünde", "2026-12-31"],
           ];
   const CAGRI = [null, null];
@@ -844,6 +847,7 @@ try {
     if (/^https:\/\/www\.denizbank\.com\//.test(h)) { window.Rapor && Rapor.bolum("kayan-denizbank-duyuru"); window.open(h, "_blank", "noopener"); return; } // DenizBank'ın kendi duyurusu
     if (/^https:\/\/www\.ekonomim\.com\//.test(h)) { window.Rapor && Rapor.bolum("kayan-ekonomim"); window.open(h, "_blank", "noopener"); return; } // Ekonomim haberi (yeni sekmede)
     if (/^https:\/\/www\.maximum\.com\.tr\//.test(h)) { window.Rapor && Rapor.bolum("kayan-maximum-mobil"); window.open(h, "_blank", "noopener"); return; } // Maximum'un kendi kampanya sayfası
+    if (/^https:\/\/globeeawards\.com\//.test(h)) { window.Rapor && Rapor.bolum("kayan-globee"); window.open(h, "_blank", "noopener"); return; } // Globee kazananlar listesi
     if (/^https:\/\/www\.isbank\.com\.tr\//.test(h)) { window.Rapor && Rapor.bolum("kayan-isbank-duyuru"); window.open(h, "_blank", "noopener"); return; } // İş Bankası'nın kendi duyurusu
     if (h === "cop31.html") { window.Rapor && Rapor.bolum("kayan-cop31"); location.href = h; return; }
     if (h.includes(".html")) { window.Rapor && Rapor.bolum(h.includes("kurum") ? "kayan-kurum" : "kayan-gazete-yakinda"); location.href = h; return; }
