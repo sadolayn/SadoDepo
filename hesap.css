@@ -7,7 +7,7 @@
   header h1 { margin: 0; font-size: 20px; }
   .stick { position: sticky; top: 0; z-index: 30; background: #000; margin: 0 -14px 12px; padding: 10px 14px 8px; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
   .stick.stuck { border-bottom-color: #222; box-shadow: 0 8px 18px rgba(0,0,0,.55); }
-  .tabs { display: grid; grid-template-columns: repeat(11, 1fr); gap: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+  .tabs { display: grid; grid-template-columns: repeat(12, 1fr); gap: 3px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
   .tabs button { border: none; background: transparent; color: var(--muted); padding: 7px 1px; border-radius: 10px; font: inherit; font-size: 11px; font-weight: 600; cursor: pointer; line-height: 1.2; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .tabs button b { display: block; font-size: 18px; margin-bottom: 2px; }
   .tabs button.on { background: var(--accent); color: #000; }
@@ -559,10 +559,10 @@
 /* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
 @media (min-width: 720px) {
   .wrap { max-width: 1100px; }
-  .tabs { grid-template-columns: repeat(11, 1fr); }
+  .tabs { grid-template-columns: repeat(12, 1fr); }
   .tabs button { padding: 8px 2px; font-size: 12px; }
   .tabs button:not(.on):hover { background: #161616; color: var(--ink); }
-  #tarih.on, #yuzde.on, #klavye.on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  #tarih.on, #yuzde.on, #klavye.on, #enf.on { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 16px; align-items: start; }
   #calc.on { max-width: 520px; margin: 0 auto; }
   #faiz.on, #mesafe.on, #pusula.on, #sarj.on, #cetvel.on { max-width: 760px; margin: 0 auto; }
 }
@@ -571,3 +571,56 @@
   .sjSh { align-items: center; padding: 24px; }
   .sjShK { border-bottom: 1px solid var(--line); border-radius: 24px; max-height: calc(100dvh - 48px); padding-bottom: 16px; box-shadow: 0 24px 60px rgba(0,0,0,.45); }
 }
+
+/* ===== Enflasyon sekmesi (29 Kasım 2026): paranın değeri + politika faizi · enflasyon grafiği ===== */
+#tabs [data-t="enf"] { --c: #f08a3c; letter-spacing: -.5px; }
+.eTar { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 8px; align-items: end; }
+.eTar > div:last-child { grid-column: 1; }
+.eTar .eSw { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-top: 22px; height: 64px; }
+.eAy { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); gap: 6px; }
+.eSw { width: 36px; height: 42px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); color: var(--accent); font-size: 18px; cursor: pointer; transition: transform .15s; }
+.eSw:active { transform: scale(.92) rotate(180deg); }
+.eCum { margin: 4px 0 0; font-size: 13px; color: var(--muted); line-height: 1.4; }
+.eKar { margin-top: 12px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.eKar summary { cursor: pointer; font-weight: 700; font-size: 14px; color: var(--accent); min-height: 24px; }
+.eKar .warn b { font-variant-numeric: tabular-nums; }
+.eTiles { grid-template-columns: 1fr 1fr; }
+.eTiles i { display: block; font-style: normal; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pGraf { margin-top: 10px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.pGraf svg { display: block; overflow: visible; }
+.pGraf .pg { stroke: #1f1f1f; stroke-width: 1; } .pGraf .pg0 { stroke: #3a3a3a; } .pGraf .pgx { stroke-dasharray: 2 4; }
+.pGraf .pt { fill: #8a8a8a; font-size: 10.5px; font-family: system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.pGraf .pf { fill: none; stroke: #e0a24f; stroke-width: 2.4; stroke-linejoin: round; }
+.pGraf .pe { fill: none; stroke: #ef6a4c; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.pGraf .pr { fill: rgba(63,194,131,.2); stroke: none; }
+.pGraf .pdf { fill: #e0a24f; stroke: #000; stroke-width: 1.5; } .pGraf .pde { fill: #ef6a4c; stroke: #000; stroke-width: 1.5; }
+.pGraf .piml { stroke: #f3d38a; stroke-width: 1; stroke-dasharray: 3 3; }
+.pGraf .ciz { stroke-dasharray: 1; stroke-dashoffset: 1; animation: pCiz .9s cubic-bezier(.2,.7,.2,1) forwards; }
+.pGraf .pe.ciz { animation-delay: .12s; }
+@keyframes pCiz { to { stroke-dashoffset: 0; } }
+.pLeg { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+.pLeg i, .pBilgi i { display: inline-block; width: 12px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.pl-f { background: #e0a24f; } .pl-e { background: #ef6a4c; } .pLeg .pl-r { height: 9px; background: rgba(63,194,131,.35); }
+.pBilgi { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 10px 0 0; padding: 9px 11px; border-radius: 12px; background: var(--field); border: 1px solid var(--line); font-size: 13px; line-height: 1.35; font-variant-numeric: tabular-nums; min-height: 40px; }
+.pBilgi b { color: var(--accent); margin-right: 2px; } .pBilgi em { font-style: normal; color: var(--muted); font-size: 11.5px; }
+.pBilgi .rp { color: #3fc283; font-weight: 700; } .pBilgi .rn { color: #ef6a4c; font-weight: 700; }
+.pH3 { margin: 16px 0 4px; font-size: 13px; color: var(--accent); font-family: Georgia, serif; font-style: italic; font-weight: 600; }
+.pk { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: 1px 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; animation: pGel .45s cubic-bezier(.2,.7,.2,1) both; }
+.pk:first-child { border-top: none; }
+.pk:nth-child(2) { animation-delay: .05s; } .pk:nth-child(3) { animation-delay: .1s; } .pk:nth-child(4) { animation-delay: .15s; } .pk:nth-child(5) { animation-delay: .2s; } .pk:nth-child(n+6) { animation-delay: .25s; }
+@keyframes pGel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.pk .pkT { font-weight: 600; } .pk b { grid-row: span 2; grid-column: 3; font-size: 19px; font-variant-numeric: tabular-nums; }
+.pk .pkD { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--muted); }
+.pk.up .pkD { color: #e8b52b; } .pk.dn .pkD { color: #3fc283; }
+.pk small { grid-column: 1 / 3; color: var(--muted); font-size: 11.5px; }
+.pk:first-child b { color: var(--accent); }
+.pkTum { width: 100%; margin-top: 8px; padding: 9px; border-radius: 12px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+#pNot a { color: var(--accent); }
+html[data-tema="acik"] .pGraf .pg { stroke: #e3e7ee; } html[data-tema="acik"] .pGraf .pg0 { stroke: #b9c0cc; }
+html[data-tema="acik"] .pGraf .pt { fill: #5f6673; }
+html[data-tema="acik"] .pGraf .pf { stroke: #b57514; } html[data-tema="acik"] .pGraf .pe { stroke: #d2462a; }
+html[data-tema="acik"] .pGraf .pdf { fill: #b57514; stroke: #fff; } html[data-tema="acik"] .pGraf .pde { fill: #d2462a; stroke: #fff; }
+html[data-tema="acik"] .pGraf .pr { fill: rgba(30,150,95,.16); } html[data-tema="acik"] .pGraf .piml { stroke: #8a6a2a; }
+html[data-tema="acik"] .pl-f { background: #b57514; } html[data-tema="acik"] .pl-e { background: #d2462a; }
+html[data-tema="acik"] .pBilgi .rp, html[data-tema="acik"] .pk.dn .pkD { color: #1d7f52; } html[data-tema="acik"] .pBilgi .rn { color: #c23b20; } html[data-tema="acik"] .pk.up .pkD { color: #9a6a00; }
+@media (prefers-reduced-motion: reduce) { .pGraf .ciz, .pk { animation: none; stroke-dashoffset: 0; } .eSw:active { transform: none; } }

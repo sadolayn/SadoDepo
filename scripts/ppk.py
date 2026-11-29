@@ -137,6 +137,11 @@ def kaydet(j, karar, no, url):
     if L.get("date"):
         j["prev"] = {k: L[k] for k in ("date", "rate", "lend", "borrow") if k in L}
     j["last"] = yeni
+    # Hesaplamalar › Enflasyon sekmesindeki 5 yıllık grafik: yalnızca oranın değiştiği kararlar listeye eklenir
+    H = j.setdefault("history", [])
+    if yeni["change"] and not any(h.get("date") == yeni["date"] for h in H):
+        H.append({"date": yeni["date"], "rate": yeni["rate"]})
+        H.sort(key=lambda h: h["date"])
     j["updated"] = now_tr().date().isoformat()
     with open(P, "w", encoding="utf-8") as f:
         json.dump(j, f, ensure_ascii=False, indent=1)

@@ -52,6 +52,7 @@
       <button data-t="sarj" data-yeni="t-sarj|2026-11-08|•"><b>🔌</b>Şarj</button>
       <button data-t="kaza" data-yeni="t-kaza|2026-11-08|•" title="Kaza Tutanağı Asistanı"><b>🚗</b>Kaza</button>
       <button data-t="dilekce" data-yeni="t-dilekce|2026-11-14|•" title="Dilekçe Örnekleri"><b>📝</b>Dilekçe</button>
+      <button data-t="enf" data-yeni="t-enf|2026-11-29|•" title="Enflasyon ve politika faizi"><b>📈</b>Enflasyon</button>
     </div>
   </div>
 
@@ -162,6 +163,39 @@
       <h2>Tarihe gün ekle / çıkar</h2>
       <div class="two"><div><label>Tarih</label><input type="date" id="aD"></div><div><label>Gün (geri saymak için ±)</label><div class="field"><input id="aN" inputmode="numeric" value="45" data-eksi><span><button type="button" id="aNeg" aria-label="Eksi ya da artı yap" style="background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:15px;padding:2px 8px;margin-right:6px;cursor:pointer">±</button>gün</span></div></div></div>
       <div class="res"><div class="big"><small>Sonuç</small><span id="aOut">–</span></div><div class="rows" id="aRows" style="margin-top:6px"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Enflasyon + Politika faizi (29 Kasım 2026) ===== -->
+  <section class="panel" id="enf">
+    <div class="card">
+      <h2>📈 Paranın değeri</h2>
+      <p class="hint" style="margin:-4px 0 4px">Bir tutarın, TÜFE'ye göre başka bir tarihteki karşılığı.</p>
+      <label for="eP">Tutar</label><div class="field"><input id="eP" inputmode="decimal" value="10.000"><span>TL</span></div>
+      <div class="eTar">
+        <div><label for="eAa">O zaman</label><div class="eAy"><select id="eAa" aria-label="Başlangıç ayı"></select><select id="eAy" aria-label="Başlangıç yılı"></select></div></div>
+        <button type="button" id="eSw" class="eSw" aria-label="Tarihlerin yerini değiştir" title="Tarihlerin yerini değiştir">⇄</button>
+        <div><label for="eBa">Şimdi</label><div class="eAy"><select id="eBa" aria-label="Bitiş ayı"></select><select id="eBy" aria-label="Bitiş yılı"></select></div></div>
+      </div>
+      <div class="chips" id="eQ"><button data-q="1">1 yıl önce</button><button data-q="3">3 yıl</button><button data-q="5">5 yıl</button><button data-q="10">10 yıl</button><button data-q="20">20 yıl</button></div>
+      <div class="res"><div class="big"><small id="eBigL">Bugünkü karşılığı</small><span id="eOut">–</span></div><p class="eCum" id="eCum"></p><div class="rows" id="eRows" style="margin-top:6px"></div></div>
+      <details class="eKar">
+        <summary>Maaşım / fiyatım enflasyona yetişti mi?</summary>
+        <label for="eN">Şimdiki tutar</label><div class="field"><input id="eN" inputmode="decimal" placeholder="Örn. bugünkü maaşın"><span>TL</span></div>
+        <div class="warn" id="eNOut" hidden></div>
+      </details>
+      <p class="hint" id="eNot"></p>
+    </div>
+    <div class="card">
+      <h2>🏦 Politika faizi · enflasyon</h2>
+      <div class="ftiles eTiles" id="pTiles"></div>
+      <div class="seg" id="pRng" style="margin-top:10px"><button data-r="1">1 yıl</button><button data-r="3">3 yıl</button><button data-r="5" class="on">5 yıl</button></div>
+      <div class="pGraf" id="pGraf" role="img" aria-label="Politika faizi ve yıllık enflasyon grafiği"></div>
+      <div class="pLeg"><span><i class="pl-f"></i>Politika faizi</span><span><i class="pl-e"></i>Yıllık enflasyon (TÜFE)</span><span><i class="pl-r"></i>Reel faiz +</span></div>
+      <p class="pBilgi" id="pBilgi">Grafiğe dokun ya da parmağını gezdir: o ayın değerleri burada görünür.</p>
+      <h3 class="pH3">Faiz kararları</h3>
+      <div class="pKar" id="pKar"></div>
+      <p class="hint" id="pNot"></p>
     </div>
   </section>
 
@@ -644,5 +678,6 @@
 </script>
 <script src="yeni.js"></script>
 <script src="faizhatira.js"></script>
+<script src="enflasyon.js"></script>
 </body>
 </html>
