@@ -400,3 +400,37 @@ html.dzKompakt .favIp { display: none; }
   .ppkSh, .oneri-ov { align-items: center; padding: 24px; }
   .ppkK { box-shadow: 0 24px 60px rgba(0,0,0,.55); }
 }
+/* ---- Şerit listesi (29 Kasım 2026): kayan yazılara dokununca açılan liste ---- */
+.slSh { position: fixed; inset: 0; z-index: 61; background: rgba(0,0,0,.55); display: flex; align-items: flex-end; justify-content: center; padding: 16px; }
+.slSh[hidden] { display: none; }
+html.slAcik { overflow: hidden; }
+.slK { position: relative; width: 100%; max-width: 460px; max-height: min(78vh, 640px); display: flex; flex-direction: column; background: #0f0d0a; border: 1px solid #5a4320; border-radius: 16px; padding: 16px 0 6px; color: #e9dcc0; box-shadow: 0 -6px 30px rgba(0,0,0,.6); animation: ppkUp .22s ease-out; }
+.slK .x { position: absolute; top: 8px; right: 8px; width: 34px; height: 34px; border-radius: 50%; border: 0; background: #1c1812; color: #bfae8e; font-size: 16px; cursor: pointer; }
+.slB { display: block; padding: 0 52px 0 16px; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 17px; font-weight: 700; color: #f3d38a; }
+.slA { display: block; padding: 2px 16px 10px; font-size: 12px; color: #8a8a8a; border-bottom: 1px solid #2a2216; }
+.slL { overflow-y: auto; overscroll-behavior: contain; }
+.slS { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 11px 16px; border: 0; border-bottom: 1px solid #221b12; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.slS:last-child { border-bottom: 0; }
+.slS:active, .slS:hover { background: #1a1510; }
+.slS:focus-visible { outline: 2px solid #e0a24f; outline-offset: -2px; }
+.slM { flex: 1; min-width: 0; display: block; font-size: 13.5px; line-height: 1.45; color: #e9dcc0; }
+.slM b { color: #f3d38a; font-weight: 700; }
+.slM small { display: block; margin-top: 2px; font-size: 11.5px; color: #a8946c; }
+.slM b.yn { color: #fff; background: #d32f2f; border-radius: 5px; padding: 0 5px; margin-right: 5px; font-size: 11px; letter-spacing: .5px; }
+.slM b.uy { color: #1a0a05; background: #ef8a5d; border-radius: 5px; padding: 0 6px; margin-right: 5px; font-size: 11px; }
+.slM b.tc { color: #0b1220; background: #cfd8e6; border-radius: 5px; padding: 0 6px; margin-right: 5px; font-size: 11px; }
+.slM .kyTrb { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+.slS.on .slM { color: #fff; font-weight: 600; }
+.slE { flex: none; max-width: 38%; font-size: 12px; font-weight: 700; color: #1a1206; background: linear-gradient(135deg, #f3d38a, #e0a24f); border-radius: 7px; padding: 3px 8px; text-align: center; line-height: 1.3; }
+@media (min-width: 700px) { .slSh { align-items: center; padding: 24px; } }
+@media (prefers-reduced-motion: reduce) { .slK { animation: none; } }
+html[data-tema="acik"] .slK { background: #fff; border-color: #d4bb8a; color: #232a34; box-shadow: 0 -6px 30px rgba(40,30,10,.25); }
+html[data-tema="acik"] .slK .x { background: #f3ead8; color: #6a4a12; }
+html[data-tema="acik"] .slB { color: #8a5a12; }
+html[data-tema="acik"] .slA { color: #454e5b; border-color: #e5d7b8; }
+html[data-tema="acik"] .slS { border-color: #efe4cc; }
+html[data-tema="acik"] .slS:active, html[data-tema="acik"] .slS:hover { background: #f6ecd9; }
+html[data-tema="acik"] .slM { color: #232a34; }
+html[data-tema="acik"] .slS.on .slM { color: #10151c; }
+html[data-tema="acik"] .slM b { color: #8a5a12; }
+html[data-tema="acik"] .slM small { color: #6a4a1a; }

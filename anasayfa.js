@@ -837,10 +837,17 @@ try {
     ciz();
   }).catch(() => {});
   window.Kayan = { ppk: (o) => { if ((o && o.html) === (ppk && ppk.html)) { ppk = o; return; } ppk = o; ciz(); } };
+  // 29 Kasım 2026: şeride dokununca önce şu an kayan yazıların listesi açılır (hareketli yazıda doğru satırı yakalamak zor);
+  // listede dokunulan satır eskisi gibi kendi yerine götürür. Matemde anma satırı bir yere götürmez, liste de açılmaz.
   kutu.addEventListener("click", (e) => {
-    const o = e.target.closest(".kyOge"); const h = o ? o.dataset.h : "iscep";
     e.preventDefault();
-    if (MATEM && (!o || h === "anma")) return; // anma satırı ve kurdele bir yere götürmez
+    if (MATEM) { const o = e.target.closest(".kyOge"); if (o && o.dataset.h !== "anma") git(o.dataset.h); return; }
+    const gor = new Set(), L = [];
+    ser.querySelectorAll(".kyOge").forEach((o) => { const k = o.dataset.h + "|" + o.innerHTML; if (gor.has(k)) return; gor.add(k); L.push({ html: o.innerHTML, sinif: o.className, run: () => git(o.dataset.h) }); });
+    if (window.SeritListe && L.length) { window.Rapor && Rapor.bolum("kayan-liste"); SeritListe.ac("Kayan yazıda neler var", L); }
+    else { const o = e.target.closest(".kyOge"); git(o ? o.dataset.h : "iscep"); }
+  });
+  function git(h) {
     if (h === "ppk") { ppk && ppk.tap && ppk.tap(); return; }
     if (h === "tema") { window.Rapor && Rapor.bolum("kayan-tema"); const t = document.getElementById("temaSec"); t && t.scrollIntoView({ behavior: "smooth", block: "center" }); if (t && t.animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) setTimeout(() => t.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 500, iterations: 2, easing: "ease-in-out" }), 450); return; }
     if (h === "acilis") { window.Rapor && Rapor.bolum("kayan-acilis"); window.Acilis && window.Acilis.ac(); return; }
@@ -852,7 +859,7 @@ try {
     if (h === "cop31.html") { window.Rapor && Rapor.bolum("kayan-cop31"); location.href = h; return; }
     if (h.includes(".html")) { window.Rapor && Rapor.bolum(h.includes("kurum") ? "kayan-kurum" : "kayan-gazete-yakinda"); location.href = h; return; }
     window.Rapor && Rapor.bolum("kayan-" + h); location.href = "isbank.html#" + h;
-  });
+  }
 })();
 } catch (e) { console.error("anasayfa: Kayan yazı: ayrıntı vermeyen merak cümleleri, sonunda \"hepsi ve dah", e); }
 
@@ -1493,3 +1500,56 @@ try {
     });
   })();
 } catch (e) { console.error("anasayfa: dünya saati", e); }
+
+// ---- Şerit listesi (29 Kasım 2026): kayan yazılara dokununca şu an geçen satırların hepsi alttan açılan listede ----
+try {
+// Hareketli yazıda istenen satırı yakalamak zor; şeride dokununca liste açılır, listedeki satıra dokununca o satırın yeri açılır.
+// Alttaki kayan yazı SeritListe.ac(...) ile kendisi çağırır; üstteki GÜNDEM / YENİ / SON DAKİKA şeridi aşağıda bağlanır.
+(function () {
+  const sh = document.createElement("div");
+  sh.className = "slSh"; sh.hidden = true;
+  sh.innerHTML = '<div class="slK" role="dialog" aria-modal="true" aria-labelledby="slBas"><button type="button" class="x" aria-label="Kapat">✕</button><b class="slB" id="slBas"></b><span class="slA">Dokun, ilgili yer açılsın</span><div class="slL" id="slL"></div></div>';
+  document.body.appendChild(sh);
+  const liste = sh.querySelector("#slL");
+  let son = null, R = [];
+  const kapat = () => { if (sh.hidden) return; sh.hidden = true; document.documentElement.classList.remove("slAcik"); son && son.focus && son.focus({ preventScroll: true }); };
+  // Satırın sonundaki altın düğme yazısı ("Haberi oku", "Program"…) sağdaki ok etiketine geçer
+  const ayir = (html) => {
+    const d = document.createElement("div"); d.innerHTML = html;
+    const g = d.querySelector("b.gir"), et = g ? g.textContent.replace(/\s*[↗›]\s*$/, "").trim() : ""; g && g.remove();
+    const ok = /↗/.test(d.textContent) || /↗/.test(html) ? "↗" : "›";
+    const w = document.createTreeWalker(d, NodeFilter.SHOW_TEXT); for (let n; (n = w.nextNode());) n.nodeValue = n.nodeValue.replace(/\s*↗/g, "");
+    return { ic: d.innerHTML.trim(), et, ok };
+  };
+  window.SeritListe = {
+    ac(baslik, L) {
+      son = document.activeElement; R = L;
+      sh.querySelector(".slB").textContent = baslik + " · " + L.length;
+      liste.innerHTML = L.map((x, i) => { const a = ayir(x.html); return `<button type="button" class="slS${x.sinif && /\b(onem|ppk)\b/.test(x.sinif) ? " on" : ""}" data-i="${i}"><span class="slM">${a.ic}</span><span class="slE">${a.et ? Ortak.esc(a.et) + " " : ""}${a.ok}</span></button>`; }).join("");
+      sh.hidden = false; document.documentElement.classList.add("slAcik"); liste.scrollTop = 0;
+      const ilk = liste.querySelector(".slS"); ilk && ilk.focus({ preventScroll: true });
+    },
+  };
+  sh.addEventListener("click", (e) => {
+    if (e.target === sh || e.target.closest(".x")) { kapat(); return; }
+    const b = e.target.closest(".slS"); if (!b) return;
+    const x = R[+b.dataset.i]; kapat(); x && x.run();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") kapat(); });
+
+  // Üst şerit (GÜNDEM / YENİ / SON DAKİKA): satırlar <a>; listede dokununca asıl bağlantı tıklanır (sayım ve PPK penceresi aynen çalışır)
+  const ust = document.getElementById("yeniS"), ser = document.getElementById("ysSer");
+  if (!ust || !ser) return;
+  let gecis = false;
+  ust.addEventListener("click", (e) => {
+    if (gecis) return;
+    const gor = new Set(), L = [];
+    ser.querySelectorAll("a").forEach((a) => { const k = a.getAttribute("href") + "|" + a.innerHTML; if (gor.has(k)) return; gor.add(k); L.push({ html: a.innerHTML + (a.target === "_blank" ? " ↗" : ""), sinif: a.dataset.sd != null ? "onem" : "", run: () => { gecis = true; try { a.click(); } finally { gecis = false; } } }); });
+    if (!L.length) return;
+    e.preventDefault(); e.stopPropagation();
+    const et = ust.querySelector(".ysEt"), ad = et ? et.textContent.trim() : "Gündem";
+    window.Rapor && Rapor.bolum("ust-liste");
+    SeritListe.ac(ad.charAt(0) + ad.slice(1).toLocaleLowerCase("tr") + " şeridinde neler var", L);
+  }, true);
+})();
+} catch (e) { console.error("anasayfa: şerit listesi", e); }
