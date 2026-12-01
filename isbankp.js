@@ -258,7 +258,7 @@ const ONE = [
   { ic: "🎓", kisa: "Eğitim", ad: "Eğitim · özel okul & dershane", re: /eğitim|egitim|okul|dershane|kurs|üniversite/i, sezon: [7, 8, 9, 0, 1],
     sonra: "Özel okul ödemelerinde İş Bankası dönem dönem taksit kampanyaları yapıyor; güncel olanlar aşağıda listelenir. Hangi okulların dahil olduğu kampanya sayfasındaki listede yazar.",
     rehber: "Eğitim ödemelerinde ilave taksit: Aralık 2026 kampanyasında Maximum anlaşmalı seçili eğitim kurumlarında Maximum özellikli kredi kartlarıyla yapılan 2–9 taksitli işlemlere <b>3 ilave taksit</b> ekleniyor (1–31 Aralık 2026). İlave taksit, işlem sırasında POS'ta kurum tarafından seçilmelidir. Kurum listesi, geçerli kartlar ve koşullar kampanya sayfasında.", link: "https://www.isbank.com.tr/kampanyalar/egitim-odemelerinize-ilave-taksit-firsati", bitis: "2026-12-31" },
-  { ic: "🇹🇷", kisa: "TROY", ad: "TROY özellikli kartlar", re: /troy/i, sonra: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir.", rehber: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler var: örneğin Pazarama'da tek seferde 1.250 TL ve üzeri alışverişe <b>250 TL indirim</b> (12 Ekim – 22 Kasım 2026, sepette TROY kupon kodu seçilir).", link: "https://www.isbank.com.tr/kampanyalar/is-bankasi-troy-sahiplerine-pazaramada-indirim-firsati", bitis: "2026-11-22" },
+  { ic: "🇹🇷", kisa: "TROY", ad: "TROY özellikli kartlar", re: /troy/i, sonra: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir.", rehber: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir." },
   { ic: "🎂", kisa: "25. yıl", ad: "Maximum 25. yıla özel", re: /25\.?\s?yıl/i, rehber: "Maximum 2026'da 25. yaşını kutluyor. Yıl boyunca \"25. yıla özel\" MaxiPuan, indirim ve taksit kampanyaları çıkıyor; yenileri listeye eklendikçe burada görünür." },
   { ic: "🖤", kisa: "Black", ad: "Black'e özel", re: /black/i, rehber: "İş Black ve Maximiles Black sahiplerine özel ayrıcalıklar: ücretsiz para transferi, vadeli hesapta ek faiz, otopark, otel ve lounge indirimleri.", black: true },
   { ic: "⛽", kisa: "Akaryakıt", ad: "Akaryakıt & yol", re: /shell|opet|bp|akaryakıt|hgs|ogs|otopark/i, rehber: "Akaryakıt ve HGS kampanyaları sık sık çıkabilir; HGS talimatını kartına bağlayınca ödeme unutulmaz." },
@@ -291,7 +291,7 @@ function oneHtml() {
 // ===== Kartsız öde: Maximum ile temassız ve yeni ödeme yolları =====
 // Kaynaklar: isbank.com.tr/iscep-mobil-temassiz-odeme, .../maxsticker-kart, .../maximum-karttan-samsung-akilli-saat-ile-odeme-yapma-kolayligi, .../tr-karekod-ile-odeme; yüzle ödeme duyurusu (Haziran 2025)
 const ODE = [
-  { ic: "💳", ad: "Temassız kart", k: "Kart", alt: "En bilinen yol", p: "Kartı POS'a yaklaştır, o kadar. Temassız limitin üstündeki tutarlarda POS kart şifreni ister.", n: "Temassız özelliğini İşCep'te kartının ayarlarından açıp kapatabilirsin.", kn: "ℹ️ 31 Ekim'e kadar süren 600 TL'lik kampanyada fiziki kartla temassız ödeme sayılmıyor; telefon, saat ya da karekod kullan." },
+  { ic: "💳", ad: "Temassız kart", k: "Kart", alt: "En bilinen yol", p: "Kartı POS'a yaklaştır, o kadar. Temassız limitin üstündeki tutarlarda POS kart şifreni ister.", n: "Temassız özelliğini İşCep'te kartının ayarlarından açıp kapatabilirsin." },
   { ic: "📱", ad: "Telefonla öde", k: "Telefon", alt: "İşCep · Maximum Mobil", p: "NFC'li Android telefonda kart cebinde kalır. Ekran kilidi açık olsun yeter, uygulamayı açman gerekmez. 2.500 TL altı şifresiz, üstünde POS'ta şifre sorulur.", n: "Maximum Mobil › Kartlarım › kartın sağ üstündeki temassız simgesi · İşCep › Kartlar › Mobil Temassız Ödeme", u: "https://www.isbank.com.tr/iscep-mobil-temassiz-odeme", ua: "isbank.com.tr" },
   { ic: "⌚", ad: "Akıllı saatle öde", k: "Saat", alt: "Samsung · Wear OS", p: "Telefon cepte, bilek POS'a: Wear OS 3.0 ve üzeri Samsung saatlerde Maximum Mobil uygulamasıyla ödenir.", n: "Saatteki Maximum Mobil › \"Saat ile Öde\"yi aç, temassız uygulama olarak Maximum'u ve kartını seç.", u: "https://www.isbank.com.tr/bankamizi-taniyin/maximum-karttan-samsung-akilli-saat-ile-odeme-yapma-kolayligi", ua: "isbank.com.tr" },
   { ic: "🏷️", ad: "MaxSticker", k: "MaxSticker", alt: "Yapıştır, öde", yeni: true, p: "Kredi kartının gücü küçük bir etikette: telefonun arkasına ya da sık kullandığın bir eşyaya yapıştırırsın. Üzerinde kart numarası, son kullanma tarihi ve CVV yoktur.", n: "İşCep › MaxSticker Kartlarım'dan başvurulur. Limit sıfırdan başlar, İşCep'ten sen belirlersin. Metal ve MagSafe kılıfların üstünde çalışmaz.", u: "https://www.isbank.com.tr/maxsticker-kart", ua: "isbank.com.tr", kn: "ℹ️ Şu an MaxSticker'a özel kampanya yok; çıkınca burada görünür." },
@@ -300,13 +300,9 @@ const ODE = [
   { ic: "🅿️", ad: "İşPay", k: "İşPay", alt: "Online, kart bilgisi yok", p: "İnternet alışverişinde ödeme adımında İşPay'i seçersin; kart bilgisi girmeden kredi kartı, MaxiPuan, havale, Taksitli Ek Hesap ya da Anında Alışveriş Kredisi ile ödersin.", n: "Alışveriş sitesinin ödeme sayfasında \"İşPay\" seçeneğine dokun, İş Bankası ile onayla.", u: "https://www.isbank.com.tr/bankamizi-taniyin/is-bankasi-odeme-deneyimini-ispay-ile-tek-platformda-topladi", ua: "isbank.com.tr" },
 ];
 // Kartsız ödemeye kampanyalar (resmî sayfalardan doğrulandı; yollar: hangi ödeme yollarında geçerli)
-const ODE_K = [
-  { ic: "🎁", ad: "Mobil temassız, saat ve karekoda 600 TL MaxiPuan", tl: 600, od: "Mobil temassız, saat ve TR Karekod ödemelerine toplam <b>600 TL</b>'ye kadar MaxiPuan · harcama tutarı ve günlük sınır kampanya sayfasında", yollar: ["📱", "⌚", "🔳"], bas: "2026-10-01", bitis: "2026-10-31",
-    not: "Önce İşCep / Maximum Mobil › Kampanyalar › <b>KATIL</b>. Telefonla temassızda yalnız Android geçerli; fiziki kartla temassız sayılmaz. Kredi kartı, Bankamatik ve MaxiPara kartları dahil.", u: "https://www.maximum.com.tr/kampanyalar/mobil-temassiz-ve-tr-karekod-odemelerinize-maxipuan-firsati" },
-  { ic: "⛽", ad: "Shell'de kartsız ödeyene +50 TL", tl: 50, od: "Akaryakıta 450 TL MaxiPuan + ödemelerden biri mobil temassız ya da karekodla ise <b>+50 TL</b> · toplam 500 TL", yollar: ["📱", "🔳"], bas: "2026-10-01", bitis: "2026-11-15",
-    not: "Önce İşCep › Kampanyalar › <b>KATIL</b>. Maximum anlaşmalı Shell istasyonlarında geçerli; kazanılan MaxiPuan yalnız bu istasyonlarda akaryakıt ve otogazda kullanılır. Ayrıntı kampanya sayfasında.", u: "https://www.maximum.com.tr/kampanyalar/shell-maxipuan-kampanyasi" },
-  { ic: "✈️", ad: "ETS'de İşPay ile 1.000 TL'ye varan ek MaxiPuan", tl: 1000, od: "Tek seferde 45.000 TL+ → 350 TL · 70.000 TL+ → 700 TL · 120.000 TL+ → <b>1.000 TL</b>", yollar: ["🅿️"], bas: "2026-10-01", bitis: "2026-10-31",
-    not: "Etstur sitesinde ödeme adımında <b>İşPay</b>'i seç ya da İşCep › Hayatım › Seyahatim › Etstur'dan öde.", u: "https://www.isbank.com.tr/kampanyalar/etsde-iscep-seyahatime-ozel-ek-maxipuan-firsati" },
+const ODE_K = [ // 1 Aralık 2026: mobil temassız/karekod 600 TL (Ekim) ve Shell (15 Kasım) bitti, yeni dönem yok; ETS İşPay 1–31 Aralık 2026 için yenilendi
+  { ic: "✈️", ad: "ETS'de İşPay ile 1.000 TL'ye varan ek MaxiPuan", tl: 1000, od: "Tek seferde 45.000 TL+ → 350 TL · 70.000 TL+ → 700 TL · 120.000 TL+ → <b>1.000 TL</b>", yollar: ["🅿️"], bas: "2026-12-01", bitis: "2026-12-31",
+    not: "Önce İşCep / Maximum Mobil › Kampanyalar › <b>KATIL</b>. Etstur sitesinde ödeme adımında <b>İşPay</b>'i seç ya da İşCep › Hayatım › Seyahatim › Etstur'dan öde. Kampanyadan bir kez yararlanılır; ayrıntı kampanya sayfasında.", u: "https://www.isbank.com.tr/kampanyalar/etsde-iscep-seyahatime-ozel-ek-maxipuan-firsati" },
 ];
 const kGun = (k) => daysLeft(k.bitis);
 // Ödeme yolu kutucukları menünün altındaki yapışkan alt başlık kutusunda durur: dokununca sayfa kayar ama kutucuklar kaybolmaz
@@ -456,9 +452,9 @@ function renderBankaKamp() {
       ${c.kampanyalar.map((x) => `<a class="bkit" href="${esc(x.url)}" target="_blank" rel="noopener">${isNew("b:" + x.url) ? '<span class="newtag">YENİ</span> ' : ""}<b>${esc(x.baslik)}</b>${x.ozet ? `<span>${esc(x.ozet)}</span>` : ""}${x.bitis ? `<small>Bitiş: ${fd(x.bitis)}</small>` : ""}</a>`).join("")}
     </div>`).join("") + `<a class="maxlink" href="https://www.isbank.com.tr/kampanyalar" target="_blank" rel="noopener">İş Bankası'nın tüm kampanyaları ↗</a>`;
 }
-// ===== Pazarama: MaxiPuan ve MaxiMil kullanımı (maximum.com.tr ve maximiles.com.tr, Ekim 2026'da doğrulandı; MaxiMil tarihi 25 Kasım 2026'da yenilendi) =====
-const PAZ = { milMin: 5000, milMax: 1000, milBitis: "2026-11-30", // 25 Kasım 2026: kampanya 1–30 Kasım 2026 için yenilendi (maximum.com.tr kampanya sayfası; koşullar aynı)
-   milKaynak: "https://www.maximum.com.tr/kampanyalar/maximillerinizi-maximum-mobildeki-pazarama-online-alisveris-menusunde-kullanabilirsiniz", puanKaynak: "https://www.maximum.com.tr/maxipuan" };
+// ===== Pazarama: MaxiPuan ve MaxiMil kullanımı (maximum.com.tr ve maximiles.com.tr, Ekim 2026'da doğrulandı; MaxiMil tarihi 1 Aralık 2026'da yenilendi) =====
+const PAZ = { milMin: 5000, milMax: 1000, milBitis: "2026-12-31", // 1 Aralık 2026: kampanya 1–31 Aralık 2026 için yenilendi (maximiles.com.tr kampanya sayfası; 5.000 TL sepet, işlem başına 1.000 MaxiMil, koşullar aynı)
+   milKaynak: "https://www.maximiles.com.tr/kampanyalar/maximillerinizi-maximum-mobildeki-pazarama-online-alisveriste-kullanabilirsiniz", puanKaynak: "https://www.maximum.com.tr/maxipuan" };
 function pazHtml() {
   const milAktif = new Date() <= new Date(PAZ.milBitis + "T23:59:59");
   const ilgili = camps.filter((c) => /pazarama/i.test(c.baslik + " " + c.ozet));
@@ -677,7 +673,6 @@ function kBasla(k) {
 // (1 Kasım 2026: Maximum'un yeni kasım kampanyalarının sayfaları "Kampanya Bulunamadı" veriyordu; İş Bankası ve Maximiles'taki sayfalar açıktı)
 // Elle eklenen yedek bağlantılar: kampanyanın üç sitede sayfası açılmazken ortağın sitesinde sayfası varsa (başlık anahtarı → [etiket, adres, son gün])
 const K_EK_LINK = {
-  yenikredikartimusterilerineetsdekiseciliotellerveturlarda10000tlyevaranmaxipuanfirsati: ["🏨 etstur.com", "https://www.etstur.com/Kampanyalar/10.000-TL-ye-Varan-MaxiPuan-Firsati", "2026-11-30"], // 1 Kasım 2026: Maximum sayfası "bulunamadı" veriyordu
 };
 let kEsBellek = null;
 function kEsler(k) {
@@ -1924,7 +1919,6 @@ function ppkSatir(d) {
 // Kesin tarihler KAP/TCMB duyurularından; "tahmini" olanlar geçen yılın takvimine göre
 const PPK = ["2026-10-22", "2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10"];
 const TK_FIX = [
-  { d: "2026-11-05", t: "3. çeyrek finansalları açıklanıyor", a: "Ocak–Eylül 2026 bilançosu · KAP duyurusu", c: "#e0a24f" },
   { d: "2027-02-05", t: "2026 yılı finansalları", a: "Tahmini: 2026'da 6 Şubat'ta açıklanmıştı", c: "#e0a24f", est: 1, ay: 1 },
   { d: "2027-03-31", t: "Olağan genel kurul", a: "2026'da 31 Mart'ta İstanbul'da yapıldı", c: "#b48cff", est: 1, ay: 1 },
   { d: "2027-04-01", t: "Kâr payı (temettü) dağıtımı", a: "2026'da 1 Nisan'da başladı; tutarı genel kurul belirler", c: "#3fc283", est: 1, ay: 1 },
