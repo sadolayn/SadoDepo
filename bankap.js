@@ -570,9 +570,10 @@ let kkManual = false;
 // kmh: nakit çekim ve kredili mevduat hesabı (Ek Hesap) [akdi, gecikme]. Tarihi gelen dönem kendiliğinden geçerli olur.
 // 1.12.2026 satırı TCMB'de 24.11.2026'da ilan edildi (referans oran %3,11 → %2,94).
 // mx: Maximum oranlarının maximum.com.tr'de bu dönemin oranlarıyla aynı görüldüğü tarih (yalnızca doğrulandıysa yazılır).
+// 1.12.2026: maximum.com.tr › Faiz ve Ücretler sayfasında alışveriş %3,08 / %3,58 / %4,08 ve nakit çekme %4,08 (BSMV ve KKDF hariç) görüldü; TCMB'nin 1/12/2026 satırıyla aynı.
 const TCMB_KK = [
   { bas: "2026-01-01", d: [[3.25, 3.55], [3.75, 4.05], [4.25, 4.55]], kmh: [4.25, 4.55], mx: "1 Kasım 2026" },
-  { bas: "2026-12-01", d: [[3.08, 3.38], [3.58, 3.88], [4.08, 4.38]], kmh: [4.08, 4.38] },
+  { bas: "2026-12-01", d: [[3.08, 3.38], [3.58, 3.88], [4.08, 4.38]], kmh: [4.08, 4.38], mx: "1 Aralık 2026" },
 ];
 const TCMB_KK_URL = "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari";
 const KK_DILIM = ["30.000 TL altı", "30.000 – 180.000 TL", "180.000 TL üstü"];
@@ -603,7 +604,7 @@ function calcKK() {
   const top = fA + fG + vergi;
   const DN = tcmbDonem(), SN = tcmbSonraki(), aY = (D) => D.d.map((x) => "%" + nfx(x[0])).join(" / "), gY = (D) => D.d.map((x) => "%" + nfx(x[1])).join(" / ");
   const yon = SN ? (SN.d[2][0] < DN.d[2][0] ? "düşüyor" : SN.d[2][0] > DN.d[2][0] ? "yükseliyor" : "değişiyor") : "";
-  const mxA = `<a href="https://www.maximum.com.tr/harcama-taksitlendirme" target="_blank" rel="noopener" style="color:var(--accent)">maximum.com.tr ↗</a>`;
+  const mxA = `<a href="https://www.maximum.com.tr/faiz-ve-ucretler" target="_blank" rel="noopener" style="color:var(--accent)">maximum.com.tr ↗</a>`;
   $("k_note").innerHTML = `<b>Oranlar neden değişiyor?</b> TCMB azami faizi <b>dönem borcunun tutarına göre</b> üç dilimde belirliyor. Dönem borcunu değiştirince dilim değişirse oranlar da kendiliğinden değişir${kkManual ? " (şu an oranları elle girdin, otomatik seçim kapalı)" : ""}:
     <table class="ltvtab" style="margin-top:6px"><tr><th>Dönem borcu</th><th>Akdi</th><th>Gecikme</th></tr>${DN.d.map((r, i) => `<tr class="${!kkManual && i === t[3] ? "on" : ""}"><td>${KK_DILIM[i]}</td><td>%${nfx(r[0])}</td><td>%${nfx(r[1])}</td></tr>`).join("")}</table>
     ${SN ? `<span style="display:block;margin-top:6px">📅 <b>${trTarih(SN.bas)} itibarıyla</b> TCMB azami oranları ${yon}: akdi ${aY(SN)} · gecikme ${gY(SN)} (<a href="${TCMB_KK_URL}" target="_blank" rel="noopener" style="color:var(--accent)">TCMB ↗</a>). Bu hesaplayıcı o tarihten itibaren yeni azami oranlarla hesaplar.</span>` : ""}
