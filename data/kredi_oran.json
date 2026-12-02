@@ -15,16 +15,16 @@
   "link_ihtiyac": "https://www.isbank.com.tr/ihtiyac-kredisi",
   "link_konut": "https://www.isbank.com.tr/konut-kredisi",
   "ek_hesap": {
-    "aylik": 4.25,
+    "aylik": 4.08,
     "maasli": 4.19,
     "maasli_bas": "2026-01-01",
     "maasli_bit": "2026-11-30",
     "isplus": {
-      "Turkuaz": 4.23,
-      "Mavi": 4.21,
-      "Lacivert": 4.19
+      "Turkuaz": 4.06,
+      "Mavi": 4.04,
+      "Lacivert": 4.02
     },
-    "kontrol": "2026-12-01",
+    "kontrol": "2026-12-02",
     "link": "https://www.isbank.com.tr/ek-hesap",
     "taksit_max": 12,
     "kampanya": {
@@ -35,12 +35,12 @@
       "url": "https://www.isbank.com.tr/kampanyalar/indirimli-taksitli-ek-hesap-kampanyasi"
     },
     "black": {
-      "Black": 4.15,
-      "Black Plus": 4.1
+      "Black": 3.98,
+      "Black Plus": 3.93
     },
     "link_maasli": "https://www.isbank.com.tr/kampanyalar/maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap",
     "link_isplus": "https://www.isbank.com.tr/kampanyalar/ek-hesap-faiz-oraninda-indirim-ayricaligi",
-    "link_black": "https://www.isbank.com.tr/ek-hesap-faiz-oraninda-indirim-ayricaligi",
+    "link_black": "https://www.isbank.com.tr/kampanyalar/is-black-ek-hesap-faiz-oraninda-indirim-ayricaligi",
     "ekler": [
       {
         "ad": "Emekli maaşı İş Bankası'na yatanlar",
@@ -49,12 +49,6 @@
         "bit": "2026-11-30",
         "url": "https://www.isbank.com.tr/kampanyalar/emekli-maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap"
       }
-    ],
-    "yeni": {
-      "aylik": 4.08,
-      "bas": "2026-12-01",
-      "kaynak": "TCMB azami faiz tablosu (24.11.2026'da ilan edildi): 1.12.2026'dan itibaren kredili mevduat hesabı (KMH) azami akdi faizi %4,08; Ek Hesap faizi bu oranı geçemez. Tarihten sonra isbank.com.tr kontrol edilince 'aylik' güncellenip bu kayıt silinebilir.",
-      "url": "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari"
-    }
+    ]
   }
 }

@@ -375,10 +375,10 @@ function isplusHtml() {
       <p>ℹ️ ${esc(J.dahil_degil)}</p>
     </details>`;
 }
-// Black Ek Hesap indirimli oranları (isbank.com.tr; ayrıcalığın bitişi 31.12.2026). 1.12.2026'da TCMB'nin Ek Hesap (KMH) azami faizi
-// %4,08'e indiği için bu oranlar o tarihten sonra yazılmaz, bankanın sayfasına bağlanır; banka yeni oranı yayımlayınca burası güncellenmeli.
-// v güncellenince (eski ile aynı değilse) değerler yeniden yazılır; "son" ve "eski" o zaman silinebilir.
-const EK_BLACK = { v: ["%4,15", "%4,10"], son: "2026-11-30", eski: ["%4,15", "%4,10"], u: "https://www.isbank.com.tr/ek-hesap-faiz-oraninda-indirim-ayricaligi" };
+// Black Ek Hesap indirimli oranları (isbank.com.tr kampanya sayfası; ayrıcalığın bitişi 31.12.2026). 2.12.2026: TCMB'nin KMH azami faizi
+// 1.12.2026'da %4,08'e inince banka oranları yeniledi (%4,15 / %4,10 → %3,98 / %3,93). Azami faiz yeniden düşer de oranlar tavanın üstünde
+// kalırsa son: "YYYY-AA-GG" (son geçerli gün) ve eski: [mevcut v] eklenir; o tarihten sonra hücre bankanın sayfasına bağlanır.
+const EK_BLACK = { v: ["%3,98", "%3,93"], u: "https://www.isbank.com.tr/kampanyalar/is-black-ek-hesap-faiz-oraninda-indirim-ayricaligi" };
 const gunIst = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // İstanbul günü
 const ekBlackHucre = () => !EK_BLACK.son || gunIst() <= EK_BLACK.son || EK_BLACK.v.join() !== (EK_BLACK.eski || []).join()
   ? `<td>${EK_BLACK.v[0]}</td><td class="p">${EK_BLACK.v[1]}</td>`
