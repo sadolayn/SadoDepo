@@ -133,7 +133,9 @@ function tumu(G) {
   const uzun = (k) => new Date(k + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
   $("tum3").innerHTML = `<span><b>${top.toLocaleString("tr-TR")}</b>toplam ziyaret</span><span><b>${ort}</b>günlük ortalama</span><span><b>${rek[1]}</b>en kalabalık gün<br>${uzun(rek[0])}</span>`;
   $("tumG").innerHTML = L.map(([k, v], i) => { const g = +k.slice(8), ay = i === 0 || g === 1; return `<div class="${k === bugun ? "today" : ""}${k === rek[0] ? " rek" : ""}${ay ? " ay" : ""}"><em>${v}</em><i style="height:${(v / mx) * 100}%"></i><small>${ay ? new Date(k + "T12:00:00").toLocaleDateString("tr-TR", { month: "short" }) : g}</small></div>`; }).join("");
-  $("tumNote").textContent = `${uzun(K[0])}'dan bu yana ${L.length} gün. Grafiği sağa sola kaydırabilirsin; yeşil çubuk bugün, altın sayı en kalabalık gün.`;
+  // Ay adına göre ayrılma eki (TDK ünlü uyumu ve ünsüz benzeşmesi): Ocak'tan, Nisan'dan, Eylül'den…
+  const ayEk = (k) => ["tan", "tan", "tan", "dan", "tan", "dan", "dan", "tan", "den", "den", "dan", "tan"][+k.slice(5, 7) - 1];
+  $("tumNote").textContent = `${uzun(K[0])}'${ayEk(K[0])} bu yana ${L.length} gün. Grafiği sağa sola kaydırabilirsin; yeşil çubuk bugün, altın sayı en kalabalık gün.`;
   $("tumKart").hidden = false;
   requestAnimationFrame(() => { $("tumG").scrollLeft = $("tumG").scrollWidth; });
 }
