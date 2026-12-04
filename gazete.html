@@ -290,8 +290,8 @@ async function bnkYukle(isos) {
   await Promise.all(eksik.map(async (d) => { try { const g = await getJSON(`gazete/${d}.json`); BNK[d] = Array.isArray(g.bankacilik) ? g.bankacilik : null; } catch (e) { BNK[d] = null; } bnkYolda.delete(d); }));
   renderCal(); bugunCiz();
 }
-// ===== Kurum duyuruları: BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı (gazete/duyurular.json, her sabah derlenir) =====
-const KURUM = { "BDDK": ["🏦", "#5d8bff"], "TCMB": ["🏛️", "#ff6b6b"], "SPK": ["📈", "#3fc283"], "TMSF": ["🛡️", "#b48cf0"], "MASAK": ["🔎", "#f0c64a"], "Ticaret Bakanlığı": ["🛒", "#3fbfd6"] };
+// ===== Kurum duyuruları: BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı, TBMM (gazete/duyurular.json, her sabah derlenir) =====
+const KURUM = { "BDDK": ["🏦", "#5d8bff"], "TCMB": ["🏛️", "#ff6b6b"], "SPK": ["📈", "#3fc283"], "TMSF": ["🛡️", "#b48cf0"], "MASAK": ["🔎", "#f0c64a"], "Ticaret Bakanlığı": ["🛒", "#3fbfd6"], "TBMM": ["⚖️", "#ef8a4c"] };
 const KKISA = {}; // kısaltma yok: her yerde kurumun tam adı yazılır
 let DUY = [], DUYUPD = null, kurumSec = "", sek = "gazete", kAy = "", kGun = "";
 // Okunmamış duyurular sekmede kırmızı sayı olarak görünür, bölüm açılınca düşer (yalnızca bu telefonda tutulur)
@@ -319,7 +319,7 @@ function sekAc(s_, kaydir) {
   if (kaydir) window.scrollTo({ top: 0, behavior: "smooth" });
 }
 // Resmî bağlantı: kurumların kendi alan adları (değilse "Haber kaynağı" yazar)
-const RESMI_RE = /^https:\/\/([a-z0-9-]+\.)*(bddk\.org\.tr|tcmb\.gov\.tr|spk\.gov\.tr|tmsf\.org\.tr|hmb\.gov\.tr|ticaret\.gov\.tr|resmigazete\.gov\.tr|kap\.org\.tr)\//;
+const RESMI_RE = /^https:\/\/([a-z0-9-]+\.)*(bddk\.org\.tr|tcmb\.gov\.tr|spk\.gov\.tr|tmsf\.org\.tr|hmb\.gov\.tr|ticaret\.gov\.tr|tbmm\.gov\.tr|resmigazete\.gov\.tr|kap\.org\.tr)\//;
 function kurumKart(x) {
   const [ic, kc] = KURUM[x.kurum] || ["🏛️", "#5d8bff"], yeni = gunFark(x.tarih) <= 3;
   const t = new Date(x.tarih + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
@@ -344,10 +344,10 @@ function kurumCiz() {
   const say = (k) => DUY.filter((x) => !k || x.kurum === k).length;
   const L = DUY.filter((x) => (!kurumSec || x.kurum === kurumSec) && (!kGun || x.tarih === kGun));
   const gunAd = kGun ? new Date(kGun + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" }) : "";
-  $("kurum").innerHTML = `<div class="kh"><b>🏛️ Düzenleyici kurumlardan</b><p>BDDK, TCMB, SPK, TMSF, MASAK ve Ticaret Bakanlığı'nın bankacılığı ilgilendiren karar ve duyuruları tek yerde. Her sabah derlenir; her kayıt mümkünse kurumun resmî duyurusuna, değilse haber kaynağına bağlanır.${DUYUPD ? ` Son derleme: ${esc(fmtTime(DUYUPD))}.` : ""}</p></div>
+  $("kurum").innerHTML = `<div class="kh"><b>🏛️ Düzenleyici kurumlardan</b><p>BDDK, TCMB, SPK, TMSF, MASAK ve Ticaret Bakanlığı'nın bankacılığı ilgilendiren karar ve duyuruları, TBMM'de kabul edilen kanunların önemli maddeleri tek yerde. Her sabah derlenir; her kayıt mümkünse kurumun resmî duyurusuna, değilse haber kaynağına bağlanır.${DUYUPD ? ` Son derleme: ${esc(fmtTime(DUYUPD))}.` : ""}</p></div>
     <div class="kf"><button type="button" data-k="" class="${!kurumSec ? "on" : ""}" style="--kc:#e0a24f">Hepsi<i>${say("")}</i></button>${Object.entries(KURUM).map(([k, [ic, kc]]) => `<button type="button" data-k="${esc(k)}" class="${kurumSec === k ? "on" : ""}${say(k) ? "" : " sifir"}" style="--kc:${kc}">${ic} ${esc(KKISA[k] || k)}<i>${say(k)}</i></button>`).join("")}</div>`
     + kTakvim() + (kGun ? `<div class="kgun"><span>📅 <b>${esc(gunAd)}</b> · ${L.length} duyuru</span><button type="button" id="kGunX">Tümünü göster ✕</button></div>` : "")
-    + (L.length ? L.map(kurumKart).join("") : `<div class="empty">${kurumSec ? `Bu dönemde ${esc(({ "BDDK": "BDDK'dan", "TCMB": "TCMB'den", "SPK": "SPK'dan", "TMSF": "TMSF'den", "MASAK": "MASAK'tan", "Ticaret Bakanlığı": "Ticaret Bakanlığı'ndan" })[kurumSec] || kurumSec)} bankacılığı ilgilendiren bir karar ya da duyuru derlenmedi.<br><small>Yenisi çıkınca her sabah buraya eklenir.</small>` : "Henüz derlenmiş duyuru yok; yenisi çıkınca burada."}</div>`)
+    + (L.length ? L.map(kurumKart).join("") : `<div class="empty">${kurumSec ? `Bu dönemde ${esc(({ "BDDK": "BDDK'dan", "TCMB": "TCMB'den", "SPK": "SPK'dan", "TMSF": "TMSF'den", "MASAK": "MASAK'tan", "Ticaret Bakanlığı": "Ticaret Bakanlığı'ndan", "TBMM": "TBMM'den" })[kurumSec] || kurumSec)} bankacılığı ilgilendiren bir karar ya da duyuru derlenmedi.<br><small>Yenisi çıkınca her sabah buraya eklenir.</small>` : "Henüz derlenmiş duyuru yok; yenisi çıkınca burada."}</div>`)
     + `<p class="knot">MASAK yaptırım listelerinde kişi ve kurum adı yazılmaz; resmî duyuruya bağlanır. Özetler kişisel derlemedir, bağlayıcı metin kurumun kendi duyurusudur.</p>`;
   $("kurum").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => { kurumSec = b.dataset.k; kGun = ""; kurumCiz(); }));
   $("kurum").querySelectorAll("[data-kg]").forEach((b) => (b.onclick = () => { kGun = kGun === b.dataset.kg ? "" : b.dataset.kg; kurumCiz(); }));
