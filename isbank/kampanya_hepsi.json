@@ -1,8 +1,8 @@
 {
- "guncelleme": "2026-12-08T11:21",
+ "guncelleme": "2026-12-08T17:57",
  "isbank": {
   "bireysel": {
-   "toplam": 188,
+   "toplam": 192,
    "kategoriler": [
     {
      "ad": "İş’te Maaş’a Özel",
@@ -233,6 +233,24 @@
        "url": "https://www.isbank.com.tr/kampanyalar/adana-01-burda-avmde-maxipuan-kazanma-firsati",
        "ilk": "2026-11-12",
        "ne": "MaxiPuan",
+       "nere": "Bankacılık"
+      }
+     ],
+     "biten": 0
+    },
+    {
+     "ad": "İşPay Kampanyaları",
+     "slug": "ispay-kampanyalari",
+     "adet": 1,
+     "url": "https://www.isbank.com.tr/kampanyalar/ispay-kampanyalari",
+     "kampanyalar": [
+      {
+       "baslik": "İşPay Bakiyenizi Yükleyin, Harcadıkça Kazanın",
+       "bitis": "2026-12-31",
+       "ozet": "İhtiyaç Kredisi veya Taksitli Ek Hesap ile İşPay’inize yüklediğiniz bakiyeyle, kampanya kapsamındaki harcamalarınızdan 25.000 TL'ye kadar nakit iade kazanabilirsiniz.",
+       "url": "https://www.isbank.com.tr/kampanyalar/ispay-bakiyenizi-yukleyin-harcadikca-kazanin",
+       "ilk": "2026-12-08",
+       "ne": "Faiz & Kredi",
        "nere": "Bankacılık"
       }
      ],
@@ -647,7 +665,7 @@
     {
      "ad": "Giyim-Aksesuar Kampanyaları",
      "slug": "giyim-aksesuar-kampanyalari",
-     "adet": 45,
+     "adet": 46,
      "url": "https://www.isbank.com.tr/kampanyalar/giyim-aksesuar-kampanyalari",
      "kampanyalar": [
       {
@@ -989,7 +1007,7 @@
     {
      "ad": "Dekorasyon-Mobilya Kampanyaları",
      "slug": "dekorasyon-mobilya-kampanyalari",
-     "adet": 6,
+     "adet": 8,
      "url": "https://www.isbank.com.tr/kampanyalar/dekorasyon-mobilya-kampanyalari",
      "kampanyalar": [
       {
@@ -1025,6 +1043,24 @@
        "ozet": "1-31 Aralık 2026 tarihleri arasında Maximum Kart’ınızla Maximum anlaşmalı Yatsan mağazalarından ve yatsan.com adresinden tek seferde yapacağınız 75.000 TL ve üzeri ilk alışverişinize 2.000 TL MaxiPuan kazanın.",
        "url": "https://www.isbank.com.tr/kampanyalar/yatsanda-maxipuan-firsati",
        "ilk": "2026-12-04",
+       "ne": "MaxiPuan",
+       "nere": "Ev & Yaşam"
+      },
+      {
+       "baslik": "Paşabahçe'de 50.000 TL ve üzeri alışverişlerinizde peşin fiyatına 9 taksit fırsatı!",
+       "bitis": "2026-12-31",
+       "ozet": "Maximum Kart’ınız ile Paşabahçe mağazalarından ve pasabahce.com.tr adresinden yapacağınız 50.000 TL ve üzeri alışverişlerinizde peşin fiyatına 9 taksit fırsatı!",
+       "url": "https://www.isbank.com.tr/kampanyalar/pasabahcede-alisverislerinizde-taksit-firsati",
+       "ilk": "2026-12-08",
+       "ne": "Taksit",
+       "nere": "Ev & Yaşam"
+      },
+      {
+       "baslik": "Bella Maison'da 500 TL MaxiPuan",
+       "bitis": "2026-12-31",
+       "ozet": "1-31 Aralık 2026 tarihleri arasında Maximum Kart’ınızla Maximum anlaşmalı Bella Maison mağazalarından ve bellamaison.com adresinden tek seferde yapacağınız 5.000 TL ve üzeri ilk alışverişinize 500 TL MaxiPuan.",
+       "url": "https://www.isbank.com.tr/kampanyalar/bella-maisonda-maxipuan-firsati",
+       "ilk": "2026-12-08",
        "ne": "MaxiPuan",
        "nere": "Ev & Yaşam"
       },
@@ -1493,7 +1529,7 @@
    ]
   },
   "ticari": {
-   "toplam": 85,
+   "toplam": 86,
    "kategoriler": [
     {
      "ad": "Ticari Kredi Kartı Kampanyaları",
@@ -1651,7 +1687,7 @@
     {
      "ad": "Diğer Kampanyalar",
      "slug": "diger-kampanyalar",
-     "adet": 3,
+     "adet": 4,
      "url": "https://www.isbank.com.tr/kampanyalar/diger-kampanyalar?v=ticari",
      "kampanyalar": [
       {
@@ -1660,6 +1696,15 @@
        "ozet": "Maaş ödemelerinizi İş Bankası aracılığı ile yapın, avantajlı fırsat ve ayrıcalıklardan yararlanın!",
        "url": "https://www.isbank.com.tr/kampanyalar/maas-anlasmasi-kampanyasi",
        "ilk": "2000-01-01",
+       "ne": "Ayrıcalık",
+       "nere": "Bankacılık"
+      },
+      {
+       "baslik": "Kamu İhalelerine Özel E-Teminat Mektubu Kampanyası",
+       "bitis": "2027-01-04",
+       "ozet": "Kamu ihalelerine yönelik e-teminat mektuplarına avantajlı komisyon oranları İş Bankası’nda!",
+       "url": "https://www.isbank.com.tr/kampanyalar/kamu-ihalelerine-ozel-e-teminat-mektubu-kampanyasi",
+       "ilk": "2026-12-08",
        "ne": "Ayrıcalık",
        "nere": "Bankacılık"
       },
@@ -2403,7 +2448,7 @@
  },
  "maximum": {
   "bireysel": {
-   "toplam": 204,
+   "toplam": 210,
    "kampanyalar": [
     {
      "baslik": "ETS'deki seçili otellerde 2027 yaz dönemi için yapacağınız rezervasyonlarınızda anında %8'e varan ek indirim kazanın!",
@@ -2456,6 +2501,28 @@
      "ilk": "2026-12-02",
      "ne": "Taksit",
      "nere": "Ödeme & Fatura"
+    },
+    {
+     "baslik": "MaxiPuan’larınızı Online Alışverişlerinizde Kullanın",
+     "bitis": "2027-12-31",
+     "ozet": "İnternetten yapacağınız alışverişlerde, biriktirdiğiniz MaxiPuan’larınızı kullanabilir; ödemelerinizi tamamen ya da kısmen MaxiPuan’larınızla gerçekleştirebilirsiniz.",
+     "url": "https://www.maximum.com.tr/kampanyalar/maxipuanlarinizi-online-alisverislerinizde-kullanin",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "MaxiPuan",
+     "nere": "Online Alışveriş"
+    },
+    {
+     "baslik": "İş Bankası TROY kartınla PttAVM’de 1.000 TL ve üzeri alışverişlerinize 200 TL, toplamda 1.000 TL indirim!",
+     "bitis": "2026-12-31",
+     "ozet": "07 Aralık 2026 saat 00.01 – 31 Aralık 2026 saat 23.59 tarihleri arasında İş Bankası TROY logolu bireysel veya ticari kredi kartı, Bankamatik Kartı veya MaxiPara kartınla Ptt AVM’de 1.000 TL ve üzeri alışverişlerinize…",
+     "url": "https://www.maximum.com.tr/kampanyalar/is-bankasi-troy-kartinla-pttavmde-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "İndirim",
+     "nere": "Online Alışveriş"
     },
     {
      "baslik": "Pazarama'da Anında %3 PazaramaPuan!",
@@ -2598,6 +2665,17 @@
      "ilk": "2026-12-07",
      "ne": "İndirim",
      "nere": "Market & Yemek"
+    },
+    {
+     "baslik": "İş Bankası TROY kartınla Turkcell Pasaj’da 5.000 TL ve üzeri alışverişe 500 TL, Ticari TROY kartla 50.000 TL ve üzeri alışverişe 2.000 TL indirim!",
+     "bitis": "2026-12-31",
+     "ozet": "01 Aralık 2026 saat 09.00 – 31 Aralık 2026 saat 23.59 tarihleri arasında İş Bankası TROY logolu bireysel veya ticari kredi kartı, Bankamatik Kartı veya MaxiPara kartınla Turkcell Pasaj’da 5.000 TL ve üzeri alışverişe…",
+     "url": "https://www.maximum.com.tr/kampanyalar/is-bankasi-troy-kartinla-turkcell-pasajda-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "İndirim",
+     "nere": "Seyahat"
     },
     {
      "baslik": "Petrol Ofisi'nde 550 TL'ye varan MaxiPuan Fırsatı!",
@@ -3071,6 +3149,17 @@
      "nere": "Giyim & Kozmetik"
     },
     {
+     "baslik": "Paşabahçe'de 50.000 TL ve üzeri alışverişlerinizde peşin fiyatına 9 taksit fırsatı!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınız ile Paşabahçe mağazalarından ve pasabahce.com.tr adresinden yapacağınız 50.000 TL ve üzeri alışverişlerinizde peşin fiyatına 9 taksit fırsatı!",
+     "url": "https://www.maximum.com.tr/kampanyalar/pasabahcede-alisverislerinizde-taksit-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "Taksit",
+     "nere": "Ev & Yaşam"
+    },
+    {
      "baslik": "Amazon.com.tr'de Peşin Fiyatına 6 Taksit Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınız ile Amazon.com.tr’den yapacağınız alışverişlerinizde peşin fiyatına 6 taksit fırsatı!",
@@ -3406,9 +3495,10 @@
     {
      "baslik": "Marks&Spencer'da 600 TL MaxiPuan Fırsatı",
      "bitis": "2026-12-31",
-     "ozet": "Maximum Kart ile giyim ve aksesuar alışverişlerinde MaxiPuan kazanın, özel kampanyaları hemen keşfedin.",
-     "url": "https://www.maximum.com.tr/kampanyalar/marks-spencerda-maxipuan-kampanyasi",
+     "ozet": "Marks&Spencer mağazaları ve marksandspencer.com.tr adresinden tek seferde yapacağınız 6.000 TL ve üzeri ilk alışverişinizde 600 TL MaxiPuan kazanın.",
+     "url": "https://www.maximum.com.tr/kampanyalar/marks-spencerda-maxipuan-firsati",
      "oz": 1,
+     "bt": 1,
      "ilk": "2026-12-04",
      "ne": "MaxiPuan",
      "nere": "Giyim & Kozmetik"
@@ -3479,7 +3569,7 @@
      "nere": "Araç & Akaryakıt"
     },
     {
-     "baslik": "Yataş alışverişlerinizde peşin fiyatına 6 taksit fırsatı!",
+     "baslik": "Yataş alışverişlerinizde peşin fiyatına 7 taksit fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart’ınız ile Yataş mağazalarından yapacağınız alışverişlerinizde taksit fırsatı.",
      "url": "https://www.maximum.com.tr/kampanyalar/yatas-alisverislerinizde-pesin-fiyatina-taksit-firsati",
@@ -3587,6 +3677,17 @@
      "ilk": "2026-12-08",
      "ne": "İndirim",
      "nere": "Bankacılık"
+    },
+    {
+     "baslik": "M.A.C Cosmetics Mağazalarında 400 TL MaxiPuan!",
+     "bitis": "2026-12-31",
+     "ozet": "M.A.C Cosmetics mağazalarından yapacağınız alışverişinizde MaxiPuan kazanma fırsatı!",
+     "url": "https://www.maximum.com.tr/kampanyalar/mac-cosmetics-magazalarinda-maxipuan-kampanyasi",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "MaxiPuan",
+     "nere": "Giyim & Kozmetik"
     },
     {
      "baslik": "Aralık Ayı MaxiPuan Kampanyalarına Maximum Mobil’den Katılanlara İlave %10 MaxiPuan!",
@@ -4066,6 +4167,17 @@
      "ilk": "2026-12-07",
      "ne": "İndirim",
      "nere": "Araç & Akaryakıt"
+    },
+    {
+     "baslik": "Bella Maison'da 500 TL MaxiPuan",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınızla Maximum anlaşmalı Bella Maison mağazalarından ve bellamaison.com adresinden tek seferde yapacağınız alışverişinize MaxiPuan.",
+     "url": "https://www.maximum.com.tr/kampanyalar/bella-maisonda-maxipuan-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-08",
+     "ne": "MaxiPuan",
+     "nere": "Ev & Yaşam"
     },
     {
      "baslik": "MAC/One’da 1.500 TL MaxiPuan!",
@@ -4702,7 +4814,7 @@
  },
  "maximiles": {
   "bireysel": {
-   "toplam": 68,
+   "toplam": 69,
    "kampanyalar": [
     {
      "baslik": "12 Aya Varan Amazon Prime Üyeliği!",
@@ -4815,16 +4927,6 @@
      "nere": "Ödeme & Fatura"
     },
     {
-     "baslik": "Giyim Ve Kozmetik MaxiPuan Kampanyası",
-     "bitis": "2026-12-31",
-     "ozet": "Maximum Mobil'den veya İşCep’ten kampanyaya katılın, giyim, giyim aksesuarı, ayakkabı, kozmetik ve optik sektörlerinde faaliyet gösteren firmaların Maximum anlaşmalı işyerlerinden 1 - 31 Aralık 2026 tarihleri arasında…",
-     "url": "https://www.maximiles.com.tr/kampanyalar/giyim-ve-kozmetik-maxipuan-kampanyasi",
-     "tv": 2,
-     "ilk": "2000-01-01",
-     "ne": "MaxiPuan",
-     "nere": "Giyim & Kozmetik"
-    },
-    {
      "baslik": "Hepsiburada'da Peşin Fiyatına 6 Taksit Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınız ile Hepsiburada‘dan yapacağınız alışverişlerinizde peşin fiyatına taksit fırsatı!",
@@ -4843,6 +4945,16 @@
      "ilk": "2000-01-01",
      "ne": "Taksit",
      "nere": "Giyim & Kozmetik"
+    },
+    {
+     "baslik": "İş Bankası TROY Kartınla PttAVM’de İndirim Fırsatı!",
+     "bitis": "2026-12-31",
+     "ozet": "",
+     "url": "https://www.maximiles.com.tr/kampanyalar/is-bankasi-troy-kartinla-pttavmde-indirim-firsati",
+     "tv": 2,
+     "ilk": "2026-12-08",
+     "ne": "İndirim",
+     "nere": "Online Alışveriş"
     },
     {
      "baslik": "İş Mekan'daki İş Kültür Mağazası'nda Maximiles'ınıza %25 İndirim Fırsatı!",
@@ -5245,6 +5357,16 @@
      "ilk": "2000-01-01",
      "ne": "MaxiMil",
      "nere": "Seyahat"
+    },
+    {
+     "baslik": "Giyim Ve Kozmetik MaxiPuan Kampanyası",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Mobil'den veya İşCep’ten kampanyaya katılın, giyim, giyim aksesuarı, ayakkabı, kozmetik ve optik sektörlerinde faaliyet gösteren firmaların Maximum anlaşmalı işyerlerinden 1 - 31 Aralık 2026 tarihleri arasında…",
+     "url": "https://www.maximiles.com.tr/kampanyalar/giyim-ve-kozmetik-maxipuan-kampanyasi",
+     "tv": 2,
+     "ne": "MaxiPuan",
+     "nere": "Giyim & Kozmetik",
+     "ilk": "2000-01-01"
     },
     {
      "baslik": "Maximiles Black İle Yurt Dışı Çıkış Harcı Ödemelerinizde %50’ye Varan İndirim!",
