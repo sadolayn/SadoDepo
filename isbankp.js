@@ -756,6 +756,8 @@ function kKopyala(metin) {
 document.addEventListener("click", (e) => { const b = e.target.closest(".kkop[data-kop]"); if (b) kKopyala(b.dataset.kop); });
 // 🏪 İşyeri & POS: işyeri açacak ya da POS kullanan için üç kaynaktaki POS, yazarkasa ve esnaf kampanyaları
 const kPosListe = () => (KH && KH.isbank ? kTumu("ticari").filter((k) => /esnaf|pos/i.test(k.kim) || /\bpos\b|yazarkasa|ökc|üye işyeri|esnaf|kobi|işyeri/i.test(k.baslik + " " + (k.ozet || ""))) : []);
+// 🚀 Startup: üç kaynağın ticari tarafında "Kimin için: Startup" olanlar
+const kStartupListe = () => (KH && KH.isbank ? kTumu("ticari").filter((k) => k.kim === "Startup") : []);
 // Başlıktaki kazanç tutarı: tutarın ardından puan / mil / indirim / iade gelmeli ("30.000 TL ve üzeri" harcama eşiğidir, sayılmaz)
 const kTL = (k) => Math.max(0, ...[...k.baslik.toLocaleLowerCase("tr").matchAll(/(\d{1,3}(?:\.\d{3})+|\d+)\s*(?:tl|₺)(?!\s*ve üzer)[^\d]{0,22}?(puan|mil\b|indirim|iade|hediye)/g)].map((m) => +m[1].replace(/\./g, "")));
 // ⭐ Öne çıkan: elle seçilmiş değil, verinin kendisinden — biten, yeni gelen, en çok kazandıran, en uzun taksit, en yüksek indirim
@@ -779,6 +781,9 @@ function kOneHtml(L, renk) {
   // İşyeri & POS: üç kaynağın ticari tarafından, bölümden bağımsız (POS, yazarkasa, esnaf)
   const P = kPosListe().sort((a, b) => gun(a) - gun(b)).filter((k, i, a) => a.findIndex((x) => kAyni(x) === kAyni(k)) === i); // iki kaynakta aynı kampanya bir kez
   if (P.length) B.push(["🏪", "İşyeri & POS", "İş Bankası, Maximum ve Maximiles'taki POS, yazarkasa ve esnaf kampanyaları", P, (k) => K_KAY[k._kay][1], 99]);
+  // 🚀 Startup (8 Aralık 2026): girişimci kartı kampanyaları yalnızca Ticari › süzgeç içinde kalıyordu, gözden kaçıyordu
+  const S = kStartupListe().sort((a, b) => gun(a) - gun(b)).filter((k, i, a) => a.findIndex((x) => kAyni(x) === kAyni(k)) === i);
+  if (S.length) B.push(["🚀", "Startup", "İş Bankası, Maximum ve Maximiles'taki girişimci (Startup kart) kampanyaları", S, (k) => K_KAY[k._kay][1], 99]);
   if (!B.length) return '<div class="empty">Bu bölümde öne çıkarılacak kampanya yok.</div>';
   return `<div class="ohead">⭐ Öne çıkanlar<span>${L.length} kampanyanın içinden kendiliğinden seçilir · satıra dokun, resmî sayfası açılır</span></div>`
     + `<div class="otiles">${B.map(([ic, ad, , l], i) => `<button type="button" class="ot" data-go="kone${i}"><i>${ic}</i><span>${ad}</span><em>${l.length}</em></button>`).join("")}</div>`
@@ -813,9 +818,9 @@ function renderKampanyalar() {
     + `<div class="tsat uc"><span class="tlab">👥 Bölüm<em class="tsay">· ${esc(kayAd)}</em></span><div class="tgrid">${sb("data-sg", "bireysel", "👤", "Bireysel", say(kKay, "bireysel"), kSeg === "bireysel" && !kOne)}${sb("data-sg", "ticari", "🏢", "Ticari", say(kKay, "ticari"), kSeg === "ticari" && !kOne)}${L.length ? sb("data-one", "1", "⭐", "Öne çıkan", null, kOne) : ""}</div></div>`
     // Satır başlığındaki küçük yazı sayıların neye göre olduğunu söyler: Kaynak sayıları bireysel + ticari toplamı, Bölüm sayıları seçili kaynağın
     // Sitelerdeki sayılar toplanınca ana sayfadaki "farklı kampanya" sayısı tutmaz: aynı kampanya birden çok sitede yayımlanabiliyor
-    + (L.length && !kOne ? `<button type="button" data-kfilt="1" class="kfilt${kFiltAcik ? " on" : ""}"><span>🎛️ ${kFiltAcik ? "Süzgeci gizle" : "Daha fazla süzgeç"}</span><small>${[kKim, kNe, kNere].filter(Boolean).length ? esc([kKim, kNe, kNere].filter(Boolean).join(" · ")) : "kimin için · ne kazanırım · nerede"}</small><i>${kFiltAcik ? "▴" : "+"}</i></button>` : "")
+    + (L.length && !kOne ? `<button type="button" data-kfilt="1" class="kfilt${kFiltAcik ? " on" : ""}"><span>🎛️ ${kFiltAcik ? "Süzgeci gizle" : "Daha fazla süzgeç"}</span><small>${[kKim, kNe, kNere].filter(Boolean).length ? esc([kKim, kNe, kNere].filter(Boolean).join(" · ")) : (kSeg === "ticari" && !kFiltAcik ? "ne kazanırım · nerede" : "kimin için · ne kazanırım · nerede")}</small><i>${kFiltAcik ? "▴" : "+"}</i></button>` : "")
     + (!kFiltAcik ? "" : `<div class="knot">ℹ️ Aynı kampanya birden çok sitede olabilir: ${kSeg === "ticari" ? "Ticaride" : "Bireyselde"} ${Object.keys(K_KAY).reduce((a, k) => a + (say(k, kSeg) || 0), 0)} kayıt, ${new Set(kTumu(kSeg).map(kAyni)).size} farklı kampanya · tüm bölümlerde ${new Set(kTumu().map(kAyni)).size} farklı kampanya</div>`)
-    + (kFiltAcik && L.length && !kOne && kimS.some((g) => g[0] !== "Herkes" && g[2]) ? `<div class="tsat kgr"><span class="tlab">🎯 Kimin için</span><div class="tgrid">${sb("data-kim", "", "📋", "Hepsi", kimT.length, !kKim, "hep")}${kimS.map(([ad, ic, n]) => sb("data-kim", ad, ic, kKisa(ad), n, kKim === ad)).join("")}</div></div>` : "")
+    + ((kFiltAcik || kSeg === "ticari") && L.length && !kOne && kimS.some((g) => g[0] !== "Herkes" && g[2]) ? `<div class="tsat kgr"><span class="tlab">🎯 Kimin için</span><div class="tgrid">${sb("data-kim", "", "📋", "Hepsi", kimT.length, !kKim, "hep")}${kimS.map(([ad, ic, n]) => sb("data-kim", ad, ic, kKisa(ad), n, kKim === ad)).join("")}</div></div>` : "")
     + (kFiltAcik && L.length && !kOne ? `<div class="tsat kgr"><span class="tlab">💰 Ne kazanırım</span><div class="tgrid">${sb("data-ne", "", "📋", "Hepsi", neT.length, !kNe, "hep")}${neS.map(([ad, ic, n]) => sb("data-ne", ad, ic, ad, n, kNe === ad)).join("")}</div></div>`
       + `<div class="tsat kgr"><span class="tlab">🛍️ Nerede</span><div class="tgrid">${sb("data-nere", "", "📋", "Hepsi", nereT.length, !kNere, "hep")}${nereGor.map(([ad, ic, n]) => sb("data-nere", ad, ic, kKisa(ad), n, kNere === ad)).join("")}${nereGor.length < nereS.length || kKatAcik ? `<button type="button" data-kac="1" class="kac">${kKatAcik ? "▴ Daha az" : `▾ ${nereS.length - nereGor.length} grup daha`}</button>` : ""}</div></div>` : "");
   // "Bana uygun" ya da "Yeni gelenler" açıkken süzgeç satırları gizlenir: ikisi de üç sitenin hepsine bakar, Kaynak/Bölüm/Nerede onları etkilemez
