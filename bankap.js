@@ -1476,7 +1476,7 @@ renderCekList();
 // Faiz = tutar × aylık oran × gün / 30; KKDF %15 + BSMV %15 faize eklenir.
 // Taksitli Ek Hesap: vergi dahil aylık oranla eşit taksit (isbank.com.tr örnek ödeme tablosuyla birebir).
 (function () {
-  let EK = { aylik: 4.25, maasli: 4.19, maasli_bas: "2026-01-01", maasli_bit: "2026-11-30", isplus: { Turkuaz: 4.23, Mavi: 4.21, Lacivert: 4.19 }, black: { Black: 4.15, "Black Plus": 4.10 }, kontrol: "2026-11-25", link: "https://www.isbank.com.tr/ek-hesap",
+  let EK = { aylik: 4.08, maasli: null, maasli_bas: "2026-01-01", maasli_bit: "2026-11-30", isplus: { Turkuaz: 4.06, Mavi: 4.04, Lacivert: 4.02 }, black: { Black: 3.98, "Black Plus": 3.93 }, kontrol: "2026-12-10", link: "https://www.isbank.com.tr/ek-hesap",
     link_maasli: "https://www.isbank.com.tr/kampanyalar/maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap",
     link_isplus: "https://www.isbank.com.tr/kampanyalar/ek-hesap-faiz-oraninda-indirim-ayricaligi",
     link_black: "https://www.isbank.com.tr/ek-hesap-faiz-oraninda-indirim-ayricaligi", taksit_max: 12, kampanya: null, ekler: [],
