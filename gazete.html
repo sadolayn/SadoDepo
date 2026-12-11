@@ -188,6 +188,13 @@
   .kteaser { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #2b4a8f; background: linear-gradient(160deg, #0f1d3d, #070d1c); color: #d6e2ff; font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
   .kteaser b { color: #fff; } .kteaser span { flex: 1; } .kteaser em { font-style: normal; font-weight: 800; color: #8fb0ff; }
   .hbnk.bos { border-color: var(--line); background: none; padding: 8px 12px; }
+  /* 11 Aralık 2026: haftalık "kurumsal firmaları ilgilendirenler" (bankacılığın altında, mor) */
+  .hbnk.krm { border-color: rgba(180,140,240,.45); background: linear-gradient(160deg, rgba(180,140,240,.15), rgba(180,140,240,.04)); }
+  .hbnk.krm .hh { color: #ece2ff; } .hbnk.krm .hh small { color: #b9a8dc; }
+  .hbnk.krm li button { border-color: rgba(180,140,240,.28); }
+  .hbnk.krm li em { color: #c4a8f5; }
+  .hbnk.krm .hmore { border-color: rgba(180,140,240,.45); color: #cdb8f7; }
+  #haftaBnk > .kteaser { margin: 0 0 12px; }
   .hbnk.bos .hh { font-size: 12.5px; color: var(--muted); }
   .cal-f i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: middle; }
   .stick { margin: 0 -16px 12px; padding: 10px 16px; }
@@ -286,11 +293,13 @@ const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${Stri
 let calCompact = true, calUser = false, weekRef = null;
 // Gün gün "bankacılığı ilgilendirenler" (16 Ekim 2026'dan önceki özetlerde bu bölüm yok → işaretsiz)
 const BNK = {}, bnkYolda = new Set(); let bnkHepsi = false;
+// 11 Aralık 2026: gün gün "kurumsal firmaları ilgilendirenler" (kurumsal dizisi + "kurumsal": true vergi maddeleri)
+const KRM = {}; let krmHepsi = false;
 async function bnkYukle(isos) {
   const eksik = isos.filter((d) => dates.includes(d) && !(d in BNK) && !bnkYolda.has(d));
   if (!eksik.length) return;
   eksik.forEach((d) => bnkYolda.add(d));
-  await Promise.all(eksik.map(async (d) => { try { const g = await getJSON(`gazete/${d}.json`); BNK[d] = Array.isArray(g.bankacilik) ? g.bankacilik : null; } catch (e) { BNK[d] = null; } bnkYolda.delete(d); }));
+  await Promise.all(eksik.map(async (d) => { try { const g = await getJSON(`gazete/${d}.json`); BNK[d] = Array.isArray(g.bankacilik) ? g.bankacilik : null; KRM[d] = (Array.isArray(g.kurumsal) ? g.kurumsal.map((it) => ({ it, v: false })) : []).concat((Array.isArray(g.vergi) ? g.vergi : []).filter((it) => it && it.kurumsal).map((it) => ({ it, v: true }))); } catch (e) { BNK[d] = null; KRM[d] = []; } bnkYolda.delete(d); }));
   renderCal(); bugunCiz();
 }
 // ===== Kurum duyuruları: BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı, TBMM (gazete/duyurular.json, her sabah derlenir) =====
@@ -365,13 +374,15 @@ function bugunCiz() {
   const today = todayIso(), gz = BNK[today] || [], son = DUY.filter((x) => gunFark(x.tarih) <= 1.5);
   const kSay = {}; son.forEach((x) => (kSay[x.kurum] = (kSay[x.kurum] || 0) + 1));
   const onm = son.some((x) => x.onemli);
+  const kr = KRM[today] || [];
   const parca = (gz.length ? [`<button type="button" data-b="gz">📜 Resmî Gazete: <b>${gz.length}</b> bankacılık maddesi</button>`] : [])
+    .concat(kr.length ? [`<button type="button" data-b="krm">🏢 Resmî Gazete: <b>${kr.length}</b> kurumsal madde</button>`] : [])
     .concat(Object.entries(kSay).map(([k, n]) => `<button type="button" data-b="${esc(k)}" class="${son.some((x) => x.kurum === k && x.onemli) ? "onm" : ""}">${(KURUM[k] || ["🏛️"])[0]} ${esc(KKISA[k] || k)}: <b>${n}</b> duyuru</button>`));
   el.innerHTML = `<div class="bugun"><div class="bh">⚡ Son 24 saatte${onm ? " · önemli duyuru var" : ""}</div><div class="bl">${parca.length ? parca.join("") : `<span class="sakin">Bankacılığı ilgilendiren yeni bir karar ya da duyuru yok.</span>`}</div></div>`;
   el.querySelectorAll("[data-b]").forEach((b) => (b.onclick = async () => {
-    if (b.dataset.b === "gz") {
+    if (b.dataset.b === "gz" || b.dataset.b === "krm") {
       sekAc("gazete"); history.replaceState(null, "", "#" + today); await show(today);
-      const sec = document.querySelector("#content .sec.bnk");
+      const sec = document.querySelector(b.dataset.b === "gz" ? "#content .sec.bnk" : "#content .sec.krm, #content .sec.vrg");
       if (sec) window.scrollTo({ top: sec.getBoundingClientRect().top + scrollY - miniH(), behavior: "smooth" });
     } else { kurumSec = b.dataset.b; kGun = ""; sekAc("kurum", true); }
   }));
@@ -391,17 +402,25 @@ function renderHaftaBnk(mon) {
   const L = []; [...gunler].reverse().forEach((d) => (BNK[d] || []).forEach((it) => L.push({ d, it }))); // en yeni gün en üstte
   const bugHafta = isoOf(mon) === (() => { const t = new Date(today + "T12:00:00"); t.setDate(t.getDate() - ((t.getDay() + 6) % 7)); return isoOf(t); })();
   const ad = bugHafta ? "Bu hafta" : "O hafta";
-  if (!L.length) { el.innerHTML = `<div class="hbnk bos"><div class="hh">✓ ${ad} bankacılığı ilgilendiren bir düzenleme yok</div>${kTeaser()}</div>`; bindTeaser(); return; }
-  el.innerHTML = `<div class="hbnk"><div class="hh">🏦 ${ad} bankacılığı ilgilendiren <b>${L.length}</b> düzenleme<small>Dokun, o günün özetinde aç · takvimdeki mavi sayılar aynı şeyi gösterir</small></div>
-    <ul>${(bnkHepsi ? L : L.slice(0, 3)).map(({ d, it }) => { const t = new Date(d + "T12:00:00"); return `<li><button type="button" data-g="${d}"><em>${GUN[t.getDay()]} ${t.getDate()}</em><span>${esc(it.baslik)}</span></button></li>`; }).join("")}</ul>
-    ${L.length > 3 ? `<button type="button" class="hmore" id="bnkTog">${bnkHepsi ? "Daha az göster ▴" : `+${L.length - 3} düzenleme daha ▾`}</button>` : ""}${kTeaser()}</div>`;
+  // Önce bankacılık, altında kurumsal firmalar, en altta Kurum Duyuruları geçişi
+  const K = []; [...gunler].reverse().forEach((d) => (KRM[d] || []).forEach((x) => K.push({ d, ...x })));
+  const satir = ({ d, it, v }, ek) => { const t = new Date(d + "T12:00:00"); return `<li><button type="button" data-g="${d}"${ek}${v ? ' data-v="1"' : ""}><em>${GUN[t.getDay()]} ${t.getDate()}</em><span>${esc(it.baslik)}</span></button></li>`; };
+  const bnkHtml = !L.length ? `<div class="hbnk bos"><div class="hh">✓ ${ad} bankacılığı ilgilendiren bir düzenleme yok</div></div>`
+    : `<div class="hbnk"><div class="hh">🏦 ${ad} bankacılığı ilgilendiren <b>${L.length}</b> düzenleme<small>Dokun, o günün özetinde aç · takvimdeki mavi sayılar aynı şeyi gösterir</small></div>
+    <ul>${(bnkHepsi ? L : L.slice(0, 3)).map((x) => satir(x, "")).join("")}</ul>
+    ${L.length > 3 ? `<button type="button" class="hmore" id="bnkTog">${bnkHepsi ? "Daha az göster ▴" : `+${L.length - 3} düzenleme daha ▾`}</button>` : ""}</div>`;
+  const krmHtml = !K.length ? "" : `<div class="hbnk krm"><div class="hh">🏢 ${ad} kurumsal firmaları ilgilendiren <b>${K.length}</b> karar<small>Ticaret, gümrük, teşvik, ceza tutarları ve firmaları ilgilendiren vergiler</small></div>
+    <ul>${(krmHepsi ? K : K.slice(0, 3)).map((x) => satir(x, ' data-krm="1"')).join("")}</ul>
+    ${K.length > 3 ? `<button type="button" class="hmore" id="krmTog">${krmHepsi ? "Daha az göster ▴" : `+${K.length - 3} karar daha ▾`}</button>` : ""}</div>`;
+  el.innerHTML = bnkHtml + krmHtml + kTeaser();
   bindTeaser();
   if ($("bnkTog")) $("bnkTog").onclick = () => { bnkHepsi = !bnkHepsi; renderHaftaBnk(mon); };
+  if ($("krmTog")) $("krmTog").onclick = () => { krmHepsi = !krmHepsi; renderHaftaBnk(mon); };
   el.querySelectorAll("[data-g]").forEach((b) => (b.onclick = async () => {
-    window.Rapor && Rapor.bolum("haftalik-bankacilik");
+    window.Rapor && Rapor.bolum(b.dataset.krm ? "haftalik-kurumsal" : "haftalik-bankacilik");
     history.replaceState(null, "", "#" + b.dataset.g);
     await show(b.dataset.g);
-    const sec = document.querySelector("#content .sec.bnk");
+    const sec = document.querySelector(!b.dataset.krm ? "#content .sec.bnk" : b.dataset.v ? "#content .sec.vrg" : "#content .sec.krm");
     if (sec) { const y = sec.getBoundingClientRect().top + window.scrollY - miniH(); window.scrollTo({ top: y, behavior: "smooth" }); }
   }));
 }
