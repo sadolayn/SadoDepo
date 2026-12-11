@@ -89,6 +89,9 @@
   .sec.vrg { border-color: rgba(63,194,131,.5); background: linear-gradient(180deg, rgba(63,194,131,.08), var(--card) 60%); }
   .sec.vrg h2 { color: #3fc283; }
   .sec.vrg .vb { display: inline-block; margin: 4px 0 2px; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; color: #5aa9f0; border: 1px solid rgba(90,169,240,.45); }
+  .sec.vrg .vb.vk { color: #b48cf0; border-color: rgba(180,140,240,.45); margin-left: 4px; }
+  .sec.krm { border-color: rgba(180,140,240,.5); background: linear-gradient(180deg, rgba(180,140,240,.08), var(--card) 60%); }
+  .sec.krm h2 { color: #b48cf0; }
   .kurum { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(224,162,79,.18); color: var(--accent); margin-bottom: 4px; }
   .item { padding: 10px 0; border-top: 1px solid var(--line); }
   .item:first-of-type { border-top: none; }
@@ -486,7 +489,7 @@ async function show(date) {
       </div>`;
     // Başlık bağlantısı: maddenin kendi Resmî Gazete adresi varsa o, yoksa günün fihristi
     const lk = (it, txt) => { const u = it.url && /^https:\/\/www\.resmigazete\.gov\.tr\//.test(it.url) ? it.url : resmi; return `<a class="rg" href="${esc(u)}" target="_blank" rel="noopener" title="${it.url ? "Resmî metni aç" : "Günün Resmî Gazete fihristini aç"}">${txt}<i>${it.url ? "↗" : "📜"}</i></a>`; };
-    // Öncelik bankacılık: önce bankacılığı ilgilendirenler, sonra vergi, sonra atamalar
+    // Öncelik bankacılık: önce bankacılığı ilgilendirenler, sonra vergi, sonra kurumsal firmalar, sonra atamalar
     const bnk = g.bankacilik || [];
     if (bnk.length) {
       html += `<div class="sec bnk"><h2>🏦 Bankacılığı ilgilendirenler</h2>` + bnk.map((it) => `<div class="item"><b>${lk(it, esc(it.baslik))}</b>${it.aciklama ? `<span>${esc(it.aciklama)}</span>` : ""}</div>`).join("") + `</div>`;
@@ -494,7 +497,12 @@ async function show(date) {
     // Vergi, harç ve fon değişiklikleri (stopaj, KKDF, BSMV, gelir/kurumlar vergisi, harçlar…) ayrı başlıkta
     const vrg = g.vergi || [];
     if (vrg.length) {
-      html += `<div class="sec vrg"><h2>💰 Vergi ve harçlar</h2>` + vrg.map((it) => `<div class="item"><b>${lk(it, esc(it.baslik))}</b>${it.aciklama ? `<span>${esc(it.aciklama)}</span>` : ""}${it.yururluk ? `<div class="yur">📅 Yürürlük: ${esc(it.yururluk)}</div>` : ""}${it.bankacilik ? `<span class="vb">🏦 Bankacılığı ilgilendirir</span>` : ""}</div>`).join("") + `</div>`;
+      html += `<div class="sec vrg"><h2>💰 Vergi ve harçlar</h2>` + vrg.map((it) => `<div class="item"><b>${lk(it, esc(it.baslik))}</b>${it.aciklama ? `<span>${esc(it.aciklama)}</span>` : ""}${it.yururluk ? `<div class="yur">📅 Yürürlük: ${esc(it.yururluk)}</div>` : ""}${it.bankacilik ? `<span class="vb">🏦 Bankacılığı ilgilendirir</span>` : ""}${it.kurumsal ? `<span class="vb vk">🏢 Firmaları ilgilendirir</span>` : ""}</div>`).join("") + `</div>`;
+    }
+    // Kurumsal firmaları ilgilendiren vergi dışı kararlar (ticaret, gümrük, ithalat önlemleri, işveren teşvikleri, idari para cezaları…)
+    const krm = g.kurumsal || [];
+    if (krm.length) {
+      html += `<div class="sec krm"><h2>🏢 Kurumsal firmaları ilgilendirenler</h2>` + krm.map((it) => `<div class="item"><b>${lk(it, esc(it.baslik))}</b>${it.aciklama ? `<span>${esc(it.aciklama)}</span>` : ""}${it.yururluk ? `<div class="yur">📅 Yürürlük: ${esc(it.yururluk)}</div>` : ""}${it.kimi ? `<div class="yur">👥 Kimi ilgilendirir: ${esc(it.kimi)}</div>` : ""}</div>`).join("") + `</div>`;
     }
     const atm = g.onemli_atamalar || [];
     if (atm.length) {
