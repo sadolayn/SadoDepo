@@ -24,10 +24,16 @@
       "Mavi": 4.04,
       "Lacivert": 4.02
     },
-    "kontrol": "2026-12-10",
+    "kontrol": "2026-12-14",
     "link": "https://www.isbank.com.tr/ek-hesap",
     "taksit_max": 12,
-    "kampanya": null,
+    "kampanya": {
+      "ad": "Taksitli Ek Hesap Kullanma Fırsatı",
+      "bas": "2026-12-01",
+      "bit": "2026-12-31",
+      "oran": "%3,49'dan başlayan indirimli oranlarla, 2–12 ay",
+      "url": "https://www.isbank.com.tr/kampanyalar/indirimli-taksitli-ek-hesap-kampanyasi"
+    },
     "black": {
       "Black": 3.98,
       "Black Plus": 3.93
