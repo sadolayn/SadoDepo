@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-07T15:33Z",
+ "guncelleme": "2026-12-14T21:01Z",
  "kontrol_edilen": 60,
  "kirik": [],
  "acilamayan": [
@@ -11,6 +11,27 @@
    ]
   },
   {
+   "adres": "https://ggbs.tarim.gov.tr/cis/servlet/StartCISPage?PAGEURL=/FSIS/ggbs.onayliIsletmeSorgu.html&POPUPTITLE=AnaMenu",
+   "durum": "_ssl.c:994: The handshake operation timed out",
+   "sayfalar": [
+    "firma.html"
+   ]
+  },
+  {
+   "adres": "https://www.bddk.org.tr/",
+   "durum": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
+   "sayfalar": [
+    "firma.html"
+   ]
+  },
+  {
+   "adres": "https://www.bddk.org.tr/Mevzuat/DokumanGetir/1278",
+   "durum": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
+   "sayfalar": [
+    "banka.html"
+   ]
+  },
+  {
    "adres": "https://www.ekonomim.com/ekonomi/kredi-karti-ve-ihtiyac-kredisi-borclarina-yeni-yapilandirma-hazirligi-haberi-932457",
    "durum": 403,
    "sayfalar": [
@@ -18,10 +39,10 @@
    ]
   },
   {
-   "adres": "https://www.ticaretsicil.gov.tr/view/hizlierisim/ilangoruntuleme.php",
-   "durum": "_ssl.c:994: The handshake operation timed out",
+   "adres": "https://www.sbm.org.tr/upload/sbm/dokumanlar/kaza_tespit_tutanagi.pdf",
+   "durum": 504,
    "sayfalar": [
-    "firma.html"
+    "kaza.html"
    ]
   },
   {
