@@ -117,11 +117,31 @@ with ThreadPoolExecutor(8) as ex:
         if v and dt.date.fromisoformat(k).weekday() < 5: ok[k] = v
 print(f"::notice::Toplam maden günü {len(ok)}, son {max(ok)}")
 
+# Bugünün satırı (15 Aralık 2026): AMB o günün kurunu akşamüstü açıklar; o saate kadar bugünün satırı dünkü kurla doluyor,
+# sayfada "bugün" diye dünkü dolar ve %0,00 değişim görünüyordu. AMB'nin o güne ait kuru yoksa ve kur bandının dosyası
+# (data/kur_anlik.json, Yahoo Finance) aynı güne aitse bugünün satırı o anlık kurla hesaplanır. AMB kuru gelince satır
+# kendiliğinden AMB kuruna döner. Dosya yoksa, eskiyse ya da AMB'den çok uzaksa eski davranış sürer.
+def anlik_kur(gun):
+    try:
+        if gun <= fx_dates[-1]: return None
+        A = json.load(open("data/kur_anlik.json", encoding="utf-8"))
+        if str(A.get("guncelleme", ""))[:10] != gun: return None
+        K = A.get("k") or {}
+        u, e, g = (float(K[x]["v"]) for x in ("usd", "eur", "gbp"))
+        son = fx[fx_dates[-1]]
+        if not (u > 0 and e > 0 and g > 0) or abs(u / son["TRY"] - 1) > 0.03: return None
+        return {"TRY": u, "EUR": u / e, "GBP": u / g}
+    except Exception:
+        return None
+
 cols = {k: [] for k in ["usd", "eur", "gbp", "xau", "xag", "xpt", "xpd"] + (["brent"] if brent else [])}
 keep = []
+anlik_gun = ""
 for s in sorted(ok):
     r = fx_on(s)
     if not r: continue
+    ra = anlik_kur(s)
+    if ra: r, anlik_gun = ra, s
     u = r["TRY"]
     keep.append(s)
     cols["usd"].append(round(u, 4))
@@ -142,7 +162,7 @@ for s in ("2021-10-15", "2023-12-29", keep[-1]):
 
 out = {
     "updated": dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).strftime("%Y-%m-%d %H:%M"),
-    "source": "Kurlar: Avrupa Merkez Bankası referans kurları (frankfurter.app). Madenler: Yahoo Finance altın, gümüş, platin, paladyum vadeli ons fiyatları, TL/gram'a çevrilmiştir." + (" Petrol: Yahoo Finance Brent vadeli (USD/varil), TL/varil'e çevrilmiştir." if brent else ""),
+    "source": "Kurlar: Avrupa Merkez Bankası referans kurları (frankfurter.app). Madenler: Yahoo Finance altın, gümüş, platin, paladyum vadeli ons fiyatları, TL/gram'a çevrilmiştir." + (" Petrol: Yahoo Finance Brent vadeli (USD/varil), TL/varil'e çevrilmiştir." if brent else "") + (" Bugünün kuru, Avrupa Merkez Bankası açıklayana kadar Yahoo Finance anlık kurudur." if anlik_gun == keep[-1] else ""),
     "dates": keep, **cols,
 }
 os.makedirs("data", exist_ok=True)

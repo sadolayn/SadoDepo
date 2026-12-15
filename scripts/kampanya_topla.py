@@ -289,7 +289,15 @@ def m_ozetler(lst):
         bk = bilinen.get(k["url"])
         if bk and not eski_metin(bk.get("ozet")) and not (bk.get("ozet") and m_bos_ozet(bk["ozet"], k["baslik"])):
             k["ozet"], k["oz"] = bk.get("ozet", ""), 1
-            if bk.get("bt"): k["bitis"], k["bt"] = bk["bitis"], 1
+            # Hafızadaki açık tarih yalnızca hâlâ ilerideyse geçerlidir. Aynı adresli kampanya ertesi ay yenilenince
+            # (Nine West, Lumberjack, IN Street: Kasım → Aralık 2026) eski bitiş günü kalıyor, kampanya listeden düşüyordu.
+            # Tarih geçmişse listedeki "Son N Gün" esas alınır ve (sınır içinde) sayfadaki yeni açık tarih yeniden okunur.
+            eskimis = bool(bk.get("bt")) and (bk.get("bitis") or "") < bugun.isoformat()
+            if bk.get("bt") and not eskimis: k["bitis"], k["bt"] = bk["bitis"], 1
+            if eskimis and M_ACILAN[0] < M_SINIR:
+                M_ACILAN[0] += 1
+                o = m_detay(k["url"])
+                if o and o["bitis"] and o["bitis"] >= bugun.isoformat(): k["bitis"], k["bt"] = o["bitis"], 1
             continue
         if M_ACILAN[0] >= M_SINIR or k["url"].rstrip("/").endswith("/kampanyalar"): continue
         M_ACILAN[0] += 1
