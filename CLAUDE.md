@@ -28,3 +28,13 @@ Sitede görünen kendi metinlerimizde (özet, açıklama, başlık, duyuru, kaya
 - Haber sitelerinden alınan başlıklar ve kaynak adları olduğu gibi kalır; onlar alıntıdır.
 
 > Neden: Günlük Resmî Gazete özetlerinde "Resmi Gazete" yazılıyordu. Site sahibi her metinde TDK yazımını istiyor.
+
+## Satır içi kod kuralı (15 Aralık 2026)
+Bütün sayfaların güvenlik kuralı (CSP) satır içi kodu çalıştırmaz: `script-src` yalnızca sitenin kendi dosyalarına, gstatic.com ve Firebase'e izin verir.
+- Sayfaya `<script> … </script>` içinde kod yazma; kodu ayrı bir `.js` dosyasına koy, `<script src="…">` ile bağla.
+- `onclick="…"`, `onerror="…"`, `onsubmit="…"` gibi öznitelikler çalışmaz (JS içinde üretilen HTML'de de). `addEventListener` ya da sayfadaki ortak dinleyiciler kullanılır: `data-gonderme="yok"` (form gönderilmez) ve `data-hata="sil"` (yüklenemeyen görsel kaldırılır) kalkan.js'te hazır.
+- Dışarıdan betik ekleme (CDN dahil). Gereken kütüphane `lib/` altına konur (Leaflet ve ziyaret sayacı betiği orada).
+- Veriden gelen her metin sayfaya `Ortak.esc(…)` ile yazılır.
+- Değişiklikten sonra `test/tarama_sayfa.js` çalıştır: engellenen kod konsolda hata olarak görünür.
+
+> Neden: 33 sayfada satır içi koda izin vardı; veriye sızan bir etiketin çalışmasını önleyen asıl engel bu izin kaldırılınca devreye giriyor.

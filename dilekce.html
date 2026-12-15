@@ -2,7 +2,7 @@
 <html lang="tr" data-tema-koru="\.dl-kagit\b">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://unpkg.com https://gc.zgo.at https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script src="kalkan.js"></script>
 <script src="tema.js"></script>
@@ -64,7 +64,7 @@
       <button type="button" id="dlHatB">📅 Takvime ekle</button>
     </div>
 
-    <form id="dlForm" autocomplete="on" onsubmit="return false">
+    <form id="dlForm" autocomplete="on" data-gonderme="yok">
       <div class="card dl-kart"><h3 class="dl-st"><b>1</b>Kime ve ne için</h3><div id="dlAlanlar"></div></div>
       <div class="card dl-kart"><h3 class="dl-st"><b>2</b>Senin bilgilerin</h3>
         <label for="g_ad">Adın soyadın</label><div class="field"><input id="g_ad" data-g="ad" autocomplete="name" placeholder="ör. Ayşe Yılmaz"></div>
@@ -126,7 +126,7 @@
 <script src="dilekceler.js"></script>
 <script src="dilekcedocx.js"></script>
 <script src="dilekcep.js"></script>
-<script>(function(){var s=document.querySelector(".stick");if(!s)return;var f=function(){s.classList.toggle("stuck",window.scrollY>4)};window.addEventListener("scroll",f,{passive:true});f();})();</script>
-<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="ustserit.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
 </body>
 </html>

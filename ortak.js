@@ -260,7 +260,7 @@
   }
 
   // Sayfa internetten değil, cihazdaki son kopyadan geldiyse (ağ siteyi engelliyor ya da bağlantı yok) üstte söyle
-  if (window.__yedek && navigator.onLine !== false) {
+  if ((window.__yedek || document.documentElement.getAttribute("data-yedek") === "1") && navigator.onLine !== false) {
     var uy = function () {
       var d = document.createElement("div");
       d.style.cssText = "position:relative;z-index:60;margin:0 0 8px;padding:10px 14px;border-radius:0 0 14px 14px;background:#2a2410;border:1px solid #6b5520;border-top:0;color:#f3d79c;font:13.5px/1.45 system-ui,-apple-system,'Segoe UI',sans-serif;text-align:center";
@@ -271,7 +271,7 @@
   }
 
   // ---- Çevrimdışı şeridi (22 Kasım 2026) ----
-  // İnternet gidince üstte ince bir şerit: "📴 Çevrimdışısın · son güncel veri 07:12". Oyunlarda 3, diğer sayfalarda 6 sn sonra
+  // İnternet gidince üstte ince bir şerit: "📴 Çevrim dışısın · son güncel veri 07:12". Oyunlarda 3, diğer sayfalarda 6 sn sonra
   // ya da dokununca çekilir; üstteki bilgileri kapatmasın.
   // Bağlantı gelince yeşile döner ve "Yenile" önerir; 5 sn sonra kaybolur. Saat yalnızca bu cihazda tutulur (sSonAg).
   (function () {
@@ -294,7 +294,7 @@
         bar.addEventListener("click", function (e) { if (e.target.closest("button")) location.reload(); else gizle(); }); }
       clearTimeout(z); bar.classList.toggle("on", on);
       if (on) { bar.innerHTML = "✅ Bağlantı geri geldi <button type='button'>Yenile</button>"; z = setTimeout(gizle, 5000); }
-      else { var s = saat(); bar.innerHTML = "📴 Çevrimdışısın <small>· " + (s ? "son güncel veri " + s : "kayıtlı bilgiler gösteriliyor") + "</small>";
+      else { var s = saat(); bar.innerHTML = "📴 Çevrim dışısın <small>· " + (s ? "son güncel veri " + s : "kayıtlı bilgiler gösteriliyor") + "</small>";
         // Sayfanın üst kısmını uzun süre kapatmasın (22 Kasım 2026: King'de oynanan oyunun adı görünmüyordu)
         z = setTimeout(gizle, document.querySelector('script[src*="oyunsaat.js"]') ? 3000 : 6000); }
       requestAnimationFrame(function () { requestAnimationFrame(function () { bar.classList.add("ac"); }); });

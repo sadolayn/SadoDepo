@@ -238,7 +238,7 @@ function showDetail(d) {
   if (okd) txt += `<br><span style="color:#8fb4ff">🎒 Okullar: ${okd}</span>`;
   if (!inRange(d)) txt += "<br><span style='color:var(--muted);font-size:12px'>Bu yıl için bayram tarihleri yüklenmedi.</span>";
   const vg = vergiGun(d);
-  if (vg.length) txt += `<div style="margin-top:6px;font-size:13px">${vg.map((e) => `${e.ic} <b style="color:${e.c === "b" && !e.both ? "#e0a24f" : "#8fb0ff"}">${e.n}</b> — son gün`).join("<br>")}<br><a href="#vergi" onclick="document.querySelector('.tabs button[data-tab=vergi]').click();return false" style="color:var(--accent);font-size:12px">Vergi sekmesinde ödeme planı →</a></div>`;
+  if (vg.length) txt += `<div style="margin-top:6px;font-size:13px">${vg.map((e) => `${e.ic} <b style="color:${e.c === "b" && !e.both ? "#e0a24f" : "#8fb0ff"}">${e.n}</b> — son gün`).join("<br>")}<br><a href="#vergi" data-sekme-git="vergi" style="color:var(--accent);font-size:12px">Vergi sekmesinde ödeme planı →</a></div>`;
   $("detail").innerHTML = txt;
   const k = keyOf(d), mine = A.items.filter((x) => x.d <= k && (x.e || x.d) >= k).sort(byDate);
   $("dItems").innerHTML = mine.map((x) => aItemHTML(x, k)).join("");
@@ -817,3 +817,6 @@ if (window.Vergi) Vergi.init({ el: $("vergi"), dayInfo: (d) => { const i = info(
 if (location.hash === "#ajanda") document.querySelector('.tabs button[data-tab="ajanda"]').click();
 if (location.hash === "#vergi") document.querySelector('.tabs button[data-tab="vergi"]').click();
 { const th = location.hash.slice(1); if (["yil", "hesap", "liste"].includes(th)) document.querySelector('.tabs button[data-tab="' + th + '"]').click(); } // ana sayfa aramasından gelince
+
+// Satır içi olay yerine (15 Aralık 2026): gün ayrıntısındaki "Vergi sekmesinde ödeme planı" bağlantısı sekmeyi buradan açar.
+document.addEventListener("click", (e) => { const a = e.target.closest && e.target.closest("[data-sekme-git]"); if (!a) return; e.preventDefault(); const b = document.querySelector('.tabs button[data-tab="' + a.dataset.sekmeGit + '"]'); if (b) b.click(); });

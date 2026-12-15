@@ -1767,7 +1767,7 @@ function renderMedya() {
     const var_ = new Set(R.map((x) => x.id));
     const KY = vids.filter((x) => !/\/shorts\//.test(x.u) && x.d && gun(x.d) <= 7 && kimlik(x.u) && !var_.has(kimlik(x.u)))
       .map((x) => ({ id: kimlik(x.u), baslik: x.t, d: x.d.slice(0, 10), ky: 1 }));
-    const film = (x) => `<div class="vdV rkV"><button type="button" class="vdTh rkTh" data-yt="${esc(x.id)}" aria-label="Oynat: ${esc(x.baslik || "Reklam filmi")}"><img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">${x.d && gun(x.d) <= (x.ky ? 7 : 14) ? '<span class="newtag">YENİ</span>' : ""}<span class="vdOyna"></span></button><div class="vdTx"><b>${esc(x.baslik || "Reklam filmi")}</b>${x.d ? `<small>${ayYil(x.d)}</small>` : ""}<a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">YouTube'da aç ↗</a></div></div>`;
+    const film = (x) => `<div class="vdV rkV"><button type="button" class="vdTh rkTh" data-yt="${esc(x.id)}" aria-label="Oynat: ${esc(x.baslik || "Reklam filmi")}"><img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hata="sil">${x.d && gun(x.d) <= (x.ky ? 7 : 14) ? '<span class="newtag">YENİ</span>' : ""}<span class="vdOyna"></span></button><div class="vdTx"><b>${esc(x.baslik || "Reklam filmi")}</b>${x.d ? `<small>${ayYil(x.d)}</small>` : ""}<a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">YouTube'da aç ↗</a></div></div>`;
     if (R.length) {
       $("upd").innerHTML = MED.guncelleme ? `🔄 Film listesi günde bir kez derlenir · son: <b>${fd(MED.guncelleme)}</b>` : "";
       $("list").innerHTML = `<div class="mdHero"><b>🎬 Reklam filmleri</b><span>Televizyonda yayımlanan filmler: bankanın kendi "Reklam Videoları" sayfasından ve YouTube kanalındaki reklam listesinden. Dokun, burada oynasın.</span></div>`
@@ -1835,7 +1835,7 @@ function renderVideo() {
   if (!vids.length) { $("list").innerHTML = '<div class="empty">Videolar henüz gelmedi; YouTube kanalına aşağıdaki bağlantıdan bakabilirsin.</div>' + hesap; return; }
   // Kapak resmî YouTube'un herkese açık küçük resim adresinden (i.ytimg.com); video kimliği bağlantıdan çıkarılır
   const kimlik = (u) => ((u || "").match(/(?:v=|shorts\/|youtu\.be\/)([\w-]{11})/) || [])[1];
-  const resim = (x) => { const id = kimlik(x.u); return id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ""; };
+  const resim = (x) => { const id = kimlik(x.u); return id ? `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hata="sil">` : ""; };
   const yeni = (x) => (isNew("y:" + x.u) || (x.d && (Date.now() - new Date(x.d)) / 864e5 <= 7) ? '<span class="newtag">YENİ</span>' : ""); // son 7 günün videosu hep YENİ
   const kisa = vids.filter((x) => /\/shorts\//.test(x.u)), uzun = vids.filter((x) => !/\/shorts\//.test(x.u));
   const ok = vidsOk ? (Date.now() - new Date(vidsOk)) / 36e5 : 0;
@@ -1973,9 +1973,9 @@ const TARIH = [
   ["1925", "İlk sanayi yatırımı Bursa'daki İpekiş oldu (250 bin lira sermaye)."],
   ["1925", "Bugünkü Anadolu Sigorta, Anadolu Anonim Sigorta adıyla 500 bin lira sermayeyle kuruldu."],
   ["1926", "Maden kömürü işletmelerine ve İstanbul Şeker Fabrikaları'na ortak olarak sanayileşmeye öncülük etti."],
-  ["1927", "Sermaye 4 milyon liraya çıkarıldı ve banka, Osmanlı İtibar-ı Milli Bankası ile birleşti."],
+  ["1927", "Sermaye 4 milyon liraya çıkarıldı ve banka, Osmanlı İtibar-ı Millî Bankası ile birleşti."],
   ["1928", "Türkiye'ye ilk kumbaraları İş Bankası getirdi. Kumbara, tasarruf alışkanlığının simgesi oldu."],
-  ["1929", "Milli Reasürans kuruldu ve o günden beri faaliyetini sürdürüyor."],
+  ["1929", "Millî Reasürans kuruldu ve o günden beri faaliyetini sürdürüyor."],
   ["1929–1934", "Büyük Buhran yıllarında bile mevduat 5 yılda 9 katına çıktı. Bankanın sektördeki payı %4'ten %21'e yükseldi."],
   ["1932", "Hamburg ve İskenderiye şubeleriyle yurt dışında şube açan ilk Türk bankası oldu."],
   ["1933", "Atatürk, Akşam gazetesine verdiği demeçte bankayı özellikle bankacı yetiştirmesi yönüyle övdü."],
@@ -2131,7 +2131,7 @@ function renderSoru() {
 }
 function renderTarihce() {
   $("upd").textContent = `${TARIH.length} bilgi · kaynak: isbank.com.tr "O Günlerden Bugünlere" ve "İlklerimiz" sayfaları, Patronlar Dünyası 100. yıl dosyası`;
-  $("list").innerHTML = `<button type="button" class="filmKart" onclick="ataOyna(true)"><img src="img/ataturk.jpg" alt=""><div><b>🎬 Atatürk ve İş Bankası</b><span>Kısa film · yaklaşık 50 saniye</span></div><em>▶</em></button>
+  $("list").innerHTML = `<button type="button" class="filmKart" data-ata-oyna="1"><img src="img/ataturk.jpg" alt=""><div><b>🎬 Atatürk ve İş Bankası</b><span>Kısa film · yaklaşık 50 saniye</span></div><em>▶</em></button>
     <div class="bmatik">
       <div class="bmTop"><div><span class="bmQ">💡 Biliyor muydunuz?</span><b class="bmH">"Bankamatik" bir marka,<br>sahibi <em>İş Bankası</em></b></div>
         <svg class="bmAtm" viewBox="0 0 64 84" aria-label="Bankamatik çizimi"><rect x="4" y="2" width="56" height="80" rx="8" fill="#1a2bb8" stroke="#6f84ff"/><rect x="11" y="10" width="42" height="26" rx="3" fill="#0b1140" stroke="#3a50f0"/><text x="32" y="26" text-anchor="middle" font-size="6.4" font-weight="800" fill="#f3dca8" font-family="system-ui,sans-serif">BANKAMATİK</text><rect x="14" y="42" width="22" height="20" rx="2" fill="#2a3fe0"/><g fill="#9fb0ff"><circle cx="19" cy="47" r="1.6"/><circle cx="25" cy="47" r="1.6"/><circle cx="31" cy="47" r="1.6"/><circle cx="19" cy="52" r="1.6"/><circle cx="25" cy="52" r="1.6"/><circle cx="31" cy="52" r="1.6"/><circle cx="19" cy="57" r="1.6"/><circle cx="25" cy="57" r="1.6"/><circle cx="31" cy="57" r="1.6"/></g><rect x="40" y="44" width="14" height="3" rx="1.5" fill="#e0a24f"/><rect x="40" y="52" width="14" height="10" rx="2" fill="#0b1140" stroke="#3a50f0"/><rect x="14" y="68" width="36" height="4" rx="2" fill="#0b1140"/></svg></div>
@@ -2254,3 +2254,6 @@ function renderList() {
     Ortak.hata("list", { ne: "İş Bankası gündemi" });
   }
 })();
+
+// Satır içi olay yerine (15 Aralık 2026): sayfanın güvenlik kuralı satır içi kodu çalıştırmaz; "Atatürk ve İş Bankası" kartı buradan açılır.
+document.addEventListener("click", (e) => { const k = e.target.closest && e.target.closest("[data-ata-oyna]"); if (k && typeof ataOyna === "function") ataOyna(true); });
