@@ -1,7 +1,17 @@
 {
-  "guncelleme": "2026-12-10T14:07:07+03:00",
+  "guncelleme": "2026-12-16T07:10:57+03:00",
   "not": "Düzenleyici kurumların (BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı) bankacılığı ilgilendiren karar ve duyuruları. Kayıtlar mümkünse kurumun resmî duyurusuna, değilse haber kaynağına bağlanır; MASAK yaptırım listelerinde kişi ve kurum adı yazılmaz.",
   "duyurular": [
+    {
+      "tarih": "2026-12-16",
+      "kurum": "TCMB",
+      "baslik": "Kredi ve KMH büyümesine bağlı zorunlu karşılık uygulaması 28 Ocak 2028'e uzatıldı",
+      "ozet": "TCMB, 16 Aralık 2026 tarihli Resmî Gazete'de yayımlanan Zorunlu Karşılıklar Tebliği değişikliğiyle (Sayı: 2026/13) bankalar ve finansman şirketlerinin nakdî kredi büyümesine ve bankaların tüketicilere tahsis ettiği KMH limit büyümesine bağlı zorunlu karşılık uygulamasının süresini 31 Aralık 2026'dan 28 Ocak 2028'e uzattı. Kredilerde %0,5'i, KMH limitlerinde %1'i aşan büyüme kadar TL zorunlu karşılık bloke edilmeye devam edecek.",
+      "etki": "Tebliğ yalnızca uygulama süresini değiştirdi; eşikler aynı kaldı ve uygulama 2027 boyunca da sürecek.",
+      "onemli": true,
+      "url": "https://www.haberturk.com/ekonomi/tcmb-zorunlu-karsilik-uygulamasinin-suresini-uzatti-3935267",
+      "gazete": "2026-12-16"
+    },
     {
       "tarih": "2026-12-10",
       "kurum": "TCMB",
@@ -284,26 +294,6 @@
       "etki": "Bankalar başta olmak üzere yükümlüler listeleri düzenli izleyecek, listedeki kişi ve kurumların işlemlerini gecikmeksizin MASAK'a bildirip erteleme tedbiri alacak.",
       "onemli": true,
       "url": "https://finans.cnnturk.com/finans-haberler/masak-bmnin-mal-varligi-dondurma-kararlarini-internet-sitesinde-duyurmaya-basladi-3480696"
-    },
-    {
-      "tarih": "2026-10-15",
-      "kurum": "Ticaret Bakanlığı",
-      "baslik": "Perakende taksit kuralları değişti: yetki Ticaret Bakanlığı'nda",
-      "ozet": "Resmî Gazete 33401'deki yönetmelik değişikliğiyle genel 12 ay taksit tavanı yönetmelikten çıktı; konut dışı taksitli satışlarda vade ve sınırları artık Ticaret Bakanlığı belirliyor (BDDK kararlarıyla uyumlu). İlk adım: sıfır cep telefonunda 12 ay taksit sınırı 20 bin TL'den 40 bin TL'ye çıktı (üstü 3 ay), yenilenmiş telefonda tutar sınırı olmadan 12 ay (kartla taksitli satış; tüketici kredisi vadeleri BDDK'nın 1 Ekim kararında). Güncelleme: Bakanlık 22 Ekim 2026'da kredi kartı ve tüketici kredisi dışındaki (senetli/doğrudan) taksitli satışlar için ürün bazında azami taksit sürelerini duyurdu; haberlere göre beyaz eşya ve mobilyada 9 ay, tablette 6 ay, televizyonda 5.000 TL altı 9 ay / üstü 4 ay, video-kamera-ses sistemlerinde 4 ay, yurt içi uçuş, seyahat acentesi ve konaklamada 18 aya kadar.",
-      "etki": "Kartlı taksitli satışlarda telefon taksit sınırları değişti; haberlere göre 22 Ekim'deki ürün bazlı süreler kredi kartı ve tüketici kredisiyle yapılan alışverişlere doğrudan uygulanmıyor, bunlarda BDDK kuralları geçerli.",
-      "onemli": true,
-      "url": "https://ticaret.gov.tr/haberler/ticaret-bakanligindan-bddk-kararlariyla-uyumlu-yeni-duzenleme-15-10-2026",
-      "gazete": "2026-10-15"
-    },
-    {
-      "tarih": "2026-10-07",
-      "kurum": "TMSF",
-      "baslik": "Tasfiye edilen fonlarda TMSF bünyesinde özel hesaplar açıldı, ilk ödemeler başladı",
-      "ozet": "Cumhurbaşkanı Yardımcısı TBMM'de fon tasfiyesini anlattı: TMSF bünyesinde her sorunlu fon için özel hesap açıldı, olağan tasfiyesi biten 17 fonda ödemeler 8 Ekim'de başladı. Tasfiye yönetimi 125 fonda Ziraat Bankası'na, 6 fonda İş Bankası'na verildi. Güncelleme: 1 milyon TL'ye kadar ara ödeme ve sorumlulardan TMSF eliyle tahsilat getiren 7596 sayılı kanun 27 Ekim 2026'da Resmî Gazete'de yayımlanarak yürürlüğe girdi; ödeme takvimini SPK belirleyecek.",
-      "etki": "Yatırımcılara ödemenin nasıl ve ne zaman yapılacağı henüz açıklanmadı; ödeme takvimini SPK belirleyecek.",
-      "onemli": true,
-      "url": "https://www.ntv.com.tr/turkiye/mecliste-gundem-fon-krizi-cumhurbaskani-yardimcisi-yilmaz-odeme-sureci-yarin-basliyor-1745251",
-      "gazete": "2026-10-27"
     }
   ]
 }
