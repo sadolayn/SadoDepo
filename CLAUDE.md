@@ -38,3 +38,12 @@ Bütün sayfaların güvenlik kuralı (CSP) satır içi kodu çalıştırmaz: `s
 - Değişiklikten sonra `test/tarama_sayfa.js` çalıştır: engellenen kod konsolda hata olarak görünür.
 
 > Neden: 33 sayfada satır içi koda izin vardı; veriye sızan bir etiketin çalışmasını önleyen asıl engel bu izin kaldırılınca devreye giriyor.
+
+## Siber Nabız kuralı (16 Aralık 2026)
+siber.html yalnızca **resmî duyuruları** (KVKK veri ihlali bildirimleri) ve **yayımlanmış haberleri** gösterir.
+- Fidye gruplarının sızıntı sitelerindeki iddialar, "karanlık ağda paylaşıldı" türü doğrulanmamış bilgiler ve ransomware.live gibi izleme sitelerinin kayıtları siteye yazılmaz (site sahibine özel sabah özetinde kalır).
+- KVKK duyurusu özetinde (data/siber_kvkk.json) tarih, kişi sayısı ve veri türleri yalnızca duyuru metninde yazdığı gibi; metinde yoksa alan boş bırakılır ("açıklanmadı" görünür). Yorum, tahmin, "bankalara etkisi" notu eklenmez.
+- İş Bankası ile ilgili siber haber ya da duyuru bu sayfaya alınmaz (scripts/siber_haber.py bunu süzer; elle de ekleme).
+- İki veri dosyası ayrıdır: data/siber_kvkk.json günlük görevle, data/siber_haber.json otomatik adımla güncellenir; birbirine karıştırma.
+
+> Neden: Site herkese açık ve sahibi banka çalışanı; suç gruplarının doğrulanmamış iddialarını firma adıyla yayımlamak hem firmaya hem ona zarar verebilir.

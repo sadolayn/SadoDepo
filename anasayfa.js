@@ -988,6 +988,7 @@ try {
 (function () {
   const GUN = 5;
   const YENI = [
+    ["🛡️", "Siber Nabız", "KVKK veri ihlali duyuruları ve günün siber güvenlik haberleri", "siber.html", "2026-12-16"],
     ["🏢", "Ticari Kazanç Hesabı", "Bankacılık'ta: bakiyeni ve oranı yaz, gecelik getiriyi gör", "banka.html#tkh", "2026-11-18"],
     ["📱", "Kolay Adres", "İşCep ipuçlarında: IBAN yerine cep numaranla para al", "isbank.html#iscep", "2026-11-18"],
     ["🔨", "Bölge Nabzı", "Büyük satışlar: bölgendeki icra, iflas ve taşınmaz satışı haberleri", "bolge.html", "2026-11-18"],

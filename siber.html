@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https: wss:; frame-src https:; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siber Nabız</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Siber Nabız · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/siber.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="siber.css">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="ev" href="index.html" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>🛡️ Siber Nabız<small>Resmî duyurular ve haberler, tek yerde</small></h1>
+    <span class="bos"></span>
+  </header>
+  <p class="giris">Kişisel Verileri Koruma Kurumunun yayımladığı <b>veri ihlali duyuruları</b> ve günün <b>siber güvenlik haberleri</b>. Yalnızca resmî duyurular ve yayımlanmış haberler yer alır; doğrulanmamış iddialar bu sayfada yoktur.</p>
+
+  <div class="ozet" id="ozet" aria-live="polite"></div>
+
+  <div class="tabs kutulu" role="tablist" aria-label="Bölüm">
+    <button type="button" role="tab" data-sek="kvkk" class="active" style="--c:#e0a24f"><i>📋</i><span>KVKK duyuruları</span><b id="nK"></b></button>
+    <button type="button" role="tab" data-sek="haber" style="--c:#5aa9e6"><i>📰</i><span>Siber haberler</span><b id="nH"></b></button>
+  </div>
+
+  <section id="kvkk" aria-label="KVKK veri ihlali duyuruları"></section>
+  <section id="haber" aria-label="Siber güvenlik haberleri" hidden></section>
+
+  <p class="dip" id="dip"></p>
+</div>
+<script src="siber.js"></script>
+</body>
+</html>

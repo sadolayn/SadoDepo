@@ -36,6 +36,10 @@ jobs:
       - name: Son dakika
         run: python scripts/son_dakika.py
         continue-on-error: true
+      # Siber Nabız sayfasının haber listesi (16 Aralık 2026); alınamazsa eski dosya kalır. KVKK duyuruları ayrı dosyada.
+      - name: Siber haberler
+        run: python scripts/siber_haber.py
+        continue-on-error: true
       # isbank.com.tr'ye giden adımlar her saat değil, günde iki pencerede çalışır (İstanbul 09-10 ve 14-15).
       # İş gündüz 20 dakikada bir döndüğü için pencere saatin yalnızca ilk 20 dakikasında açılır: banka sitesine saatte en fazla bir istek.
       - name: Banka sitesi penceresi mi?
@@ -65,6 +69,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/haberler.json data/son_dakika.json data/piyasa.json data/ppk.json isbank/finans.json isbank/black.json isbank/banka_kampanya.json
           git add data/kur_anlik.json 2>/dev/null || true
+          git add data/siber_haber.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -q -m "Haberler ve piyasa güncellendi" && git pull --rebase -q && git push -q)
       - name: Bir saat sonra yeniden başlat (PPK günü karar saatine göre)
         if: always()
