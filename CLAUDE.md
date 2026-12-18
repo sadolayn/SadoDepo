@@ -44,6 +44,7 @@ siber.html yalnızca **resmî duyuruları** (KVKK veri ihlali bildirimleri) ve *
 - Fidye gruplarının sızıntı sitelerindeki iddialar, "karanlık ağda paylaşıldı" türü doğrulanmamış bilgiler ve ransomware.live gibi izleme sitelerinin kayıtları siteye yazılmaz (site sahibine özel sabah özetinde kalır).
 - KVKK duyurusu özetinde (data/siber_kvkk.json) tarih, kişi sayısı ve veri türleri yalnızca duyuru metninde yazdığı gibi; metinde yoksa alan boş bırakılır ("açıklanmadı" görünür). Yorum, tahmin, "bankalara etkisi" notu eklenmez.
 - İş Bankası ile ilgili siber haber ya da duyuru bu sayfaya alınmaz (scripts/siber_haber.py bunu süzer; elle de ekleme).
+- Bankalar bölümü (data/siber_banka.json, 18 Aralık 2026) süresizdir ve elle yazılır: yalnızca bankanın kendisinin ya da resmî kurumun doğruladığı, yayımlanmış olaylar; her olayda kaynak bağlantısı. Saldırganların iddiaları ve Türkiye'deki bankalar bu listeye eklenmez (Türkiye için KVKK sekmesi yeterli).
 - İki veri dosyası ayrıdır: data/siber_kvkk.json günlük görevle, data/siber_haber.json otomatik adımla güncellenir; birbirine karıştırma.
 
 > Neden: Site herkese açık ve sahibi banka çalışanı; suç gruplarının doğrulanmamış iddialarını firma adıyla yayımlamak hem firmaya hem ona zarar verebilir.
