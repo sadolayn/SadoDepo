@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-18T14:28",
+ "guncelleme": "2026-12-18T20:45",
  "isbank": {
   "bireysel": {
    "toplam": 199,
@@ -1574,14 +1574,23 @@
    ]
   },
   "ticari": {
-   "toplam": 90,
+   "toplam": 91,
    "kategoriler": [
     {
      "ad": "Ticari Kredi Kartı Kampanyaları",
      "slug": "ticari-kart-kampanyalari",
-     "adet": 16,
+     "adet": 17,
      "url": "https://www.isbank.com.tr/kampanyalar/ticari-kart-kampanyalari?v=ticari",
      "kampanyalar": [
+      {
+       "baslik": "Eczacı Müşterilerine Özel TROY Ticari Kredi Kartları ile Taksitlendirme Kampanyası",
+       "bitis": "2026-12-31",
+       "ozet": "İş Bankası TROY ticari kredi kartları ile 18 – 31 Aralık tarihleri arasında ilaç ve ecza ürün toptan, kozmetik ve medikal malzeme sektörlerinde yapacağınız 50.000 TL ve üzeri, toplamda 500.000 TL'ye kadar peşin…",
+       "url": "https://www.isbank.com.tr/kampanyalar/ticari-toptan-ilac-ecza-ve-medikal-malzeme-odemelerine-sonradan-taksitlendirme-kampanyasi",
+       "ilk": "2026-12-18",
+       "ne": "Taksit",
+       "nere": "Bankacılık"
+      },
       {
        "baslik": "Maximum Business TROY ile SGK Ödemelerinizi 2 Ay Vade ile Taksitlendirme Kampanyası",
        "bitis": "2026-12-31",
@@ -2529,7 +2538,7 @@
  },
  "maximum": {
   "bireysel": {
-   "toplam": 218,
+   "toplam": 219,
    "kampanyalar": [
     {
      "baslik": "ETS'deki seçili otellerde 2027 yaz dönemi için yapacağınız rezervasyonlarınızda anında %8'e varan ek indirim kazanın!",
@@ -3803,6 +3812,17 @@
      "nere": "Giyim & Kozmetik"
     },
     {
+     "baslik": "Pazarama Tatil'den Yurt içi Otel Rezervasyonlarınıza Peşin Fiyatına 6 Taksit Fırsatı!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart'ınızla Pazarama Tatil'den yapacağınız yurtiçi otel rezervasyonlarınızda 2 ila 6 taksit fırsatından yararlanabilirsiniz.",
+     "url": "https://www.maximum.com.tr/kampanyalar/pazarama-tatilden-yapacaginiz-yurtici-otel-rezervasyonlarinda-taksit-firsatlari",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-18",
+     "ne": "Taksit",
+     "nere": "Seyahat"
+    },
+    {
      "baslik": "Aralık Ayı MaxiPuan Kampanyalarına Maximum Mobil’den Katılanlara İlave %10 MaxiPuan!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Mobil’inizi yeni versiyonuyla güncelledikten ya da yükledikten sonra Aralık ayında Maximum Mobil üzerinden katılacağınız kampanyalardan %10 azami 250 TL MaxiPuan kazanabilirsiniz.",
@@ -4813,8 +4833,18 @@
    ]
   },
   "ticari": {
-   "toplam": 16,
+   "toplam": 17,
    "kampanyalar": [
+    {
+     "baslik": "Eczacı Müşterilerine Özel TROY Ticari Kredi Kartları ile Taksitlendirme Kampanyası",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Ticari kartlara ait kampanya detaylarını incelemek için sayfayı ziyaret edebilirsiniz.",
+     "url": "https://www.maximum.com.tr/kampanyalar/ticari-toptan-ilac-ecza-ve-medikal-malzeme-odemelerine-sonradan-taksitlendirme-kampanyasi",
+     "oz": 1,
+     "ilk": "2026-12-18",
+     "ne": "Taksit",
+     "nere": "Bankacılık"
+    },
     {
      "baslik": "Ticari Bankamatik Kartınız ile Yapacağınız Harcamalara 2.500 TL’ye Varan MaxiPuan",
      "bitis": "2026-12-31",
@@ -4990,7 +5020,7 @@
  },
  "maximiles": {
   "bireysel": {
-   "toplam": 69,
+   "toplam": 70,
    "kampanyalar": [
     {
      "baslik": "12 Aya Varan Amazon Prime Üyeliği!",
@@ -5113,6 +5143,16 @@
      "nere": "Ödeme & Fatura"
     },
     {
+     "baslik": "Giyim Ve Kozmetik MaxiPuan Kampanyası",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Mobil'den veya İşCep’ten kampanyaya katılın, giyim, giyim aksesuarı, ayakkabı, kozmetik ve optik sektörlerinde faaliyet gösteren firmaların Maximum anlaşmalı işyerlerinden 1 - 31 Aralık 2026 tarihleri arasında…",
+     "url": "https://www.maximiles.com.tr/kampanyalar/giyim-ve-kozmetik-maxipuan-kampanyasi",
+     "tv": 2,
+     "ilk": "2000-01-01",
+     "ne": "MaxiPuan",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
      "baslik": "Hepsiburada'da Peşin Fiyatına 6 Taksit Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınız ile Hepsiburada‘dan yapacağınız alışverişlerinizde peşin fiyatına taksit fırsatı!",
@@ -5143,10 +5183,30 @@
      "nere": "Online Alışveriş"
     },
     {
+     "baslik": "İş Mekan'daki İş Kültür Mağazası'nda Maximiles'ınıza %25 İndirim Fırsatı!",
+     "bitis": "2026-12-31",
+     "ozet": "",
+     "url": "https://www.maximiles.com.tr/kampanyalar/is-mekan-daki-is-kultur-magazasi-nda-maximum-kartlara-25-indirim-firsati",
+     "tv": 2,
+     "ilk": "2026-12-01",
+     "ne": "MaxiMil",
+     "nere": "Eğitim & Kitap"
+    },
+    {
      "baslik": "My Visa Ayrıcalıklarıyla İstanbul Havalimanı'nda Ücretsiz Buggy Ayrıcalığı!",
      "bitis": "2026-12-31",
      "ozet": "",
      "url": "https://www.maximiles.com.tr/kampanyalar/istanbul-havalimani-nda-ucretsiz-buggy-ayricaligi",
+     "tv": 2,
+     "ilk": "2026-12-01",
+     "ne": "İndirim",
+     "nere": "Seyahat"
+    },
+    {
+     "baslik": "My Visa Ayrıcalıklarıyla İstanbul Havalimanı'nda Ücretsiz Hızlı Geçiş Ayrıcalığı!",
+     "bitis": "2026-12-31",
+     "ozet": "",
+     "url": "https://www.maximiles.com.tr/kampanyalar/istanbul-havalimani-nda-ucretsiz-hizli-gecis-ayricaligi",
      "tv": 2,
      "ilk": "2026-12-01",
      "ne": "İndirim",
@@ -5363,6 +5423,16 @@
      "nere": "Araç & Akaryakıt"
     },
     {
+     "baslik": "Pazarama Tatil'den Yurt İçi Otel Rezervasyonlarınıza Peşin Fiyatına 6 Taksit Fırsatı",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart'ınızla Pazarama Tatil'den yapacağınız yurtiçi otel rezervasyonlarınızda 2 ila 6 taksit fırsatından yararlanabilirsiniz.",
+     "url": "https://www.maximiles.com.tr/kampanyalar/pazarama-tatil-den-yurt-ici-otel-rezervasyonlariniza-6-taksit-firsati",
+     "tv": 2,
+     "ilk": "2026-12-18",
+     "ne": "Taksit",
+     "nere": "Seyahat"
+    },
+    {
      "baslik": "Petlas’ta 6 Taksit Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınızla Petlas'tan 31 Aralık tarihine kadar yapacağınız alışverişlerinizde 6 taksit fırsatı sizi bekliyor.",
@@ -5445,10 +5515,30 @@
      "nere": "Seyahat"
     },
     {
+     "baslik": "Yepy'de Peşin Fiyatına 3 Ve 6 Taksit Fırsatı!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınız ile Yepy’den yapacağınız yenilenmiş telefon alışverişlerinizde peşin fiyatına taksit fırsatı!",
+     "url": "https://www.maximiles.com.tr/kampanyalar/yepy-de-pesin-fiyatina-taksit-firsati",
+     "tv": 2,
+     "ilk": "2000-01-01",
+     "ne": "Taksit",
+     "nere": "Online Alışveriş"
+    },
+    {
      "baslik": "Yolcu360'tan Araç Kiralamada İndirim Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınıza özel Yolcu360’tan yapacağınız araç kiralamalarında net %10 indirim kazanın! Kampanya kapsamında MAXI360 kodu ile 1 - 31 Aralık 2026 tarihleri arasında Maximum Kart'ınızla Yolcu360’tan yapacağınız…",
      "url": "https://www.maximiles.com.tr/kampanyalar/yolcu360-tan-arac-kiralamada-indirim-firsati",
+     "tv": 2,
+     "ilk": "2026-12-04",
+     "ne": "İndirim",
+     "nere": "Araç & Akaryakıt"
+    },
+    {
+     "baslik": "Yolcu360'tan Yurt Dışında Araç Kiralamaya Özel Net %15 İndirim Fırsatı",
+     "bitis": "2026-12-31",
+     "ozet": "Yolcu360'tan yapacağınız yurt dışı araç kiralamalarında Maximum’a özel %15 net indirim kazanın.",
+     "url": "https://www.maximiles.com.tr/kampanyalar/yolcu360-tan-arac-kiralamaya-ozel-net-15-yurt-disi-indirimi",
      "tv": 2,
      "ilk": "2026-12-04",
      "ne": "İndirim",
@@ -5475,36 +5565,6 @@
      "nere": "Seyahat"
     },
     {
-     "baslik": "Giyim Ve Kozmetik MaxiPuan Kampanyası",
-     "bitis": "2026-12-31",
-     "ozet": "Maximum Mobil'den veya İşCep’ten kampanyaya katılın, giyim, giyim aksesuarı, ayakkabı, kozmetik ve optik sektörlerinde faaliyet gösteren firmaların Maximum anlaşmalı işyerlerinden 1 - 31 Aralık 2026 tarihleri arasında…",
-     "url": "https://www.maximiles.com.tr/kampanyalar/giyim-ve-kozmetik-maxipuan-kampanyasi",
-     "tv": 2,
-     "ne": "MaxiPuan",
-     "nere": "Giyim & Kozmetik",
-     "ilk": "2000-01-01"
-    },
-    {
-     "baslik": "İş Mekan'daki İş Kültür Mağazası'nda Maximiles'ınıza %25 İndirim Fırsatı!",
-     "bitis": "2026-12-31",
-     "ozet": "",
-     "url": "https://www.maximiles.com.tr/kampanyalar/is-mekan-daki-is-kultur-magazasi-nda-maximum-kartlara-25-indirim-firsati",
-     "tv": 2,
-     "ne": "MaxiMil",
-     "nere": "Eğitim & Kitap",
-     "ilk": "2026-12-01"
-    },
-    {
-     "baslik": "My Visa Ayrıcalıklarıyla İstanbul Havalimanı'nda Ücretsiz Hızlı Geçiş Ayrıcalığı!",
-     "bitis": "2026-12-31",
-     "ozet": "",
-     "url": "https://www.maximiles.com.tr/kampanyalar/istanbul-havalimani-nda-ucretsiz-hizli-gecis-ayricaligi",
-     "tv": 2,
-     "ne": "İndirim",
-     "nere": "Seyahat",
-     "ilk": "2026-12-01"
-    },
-    {
      "baslik": "Samsung.com'da Seçili Beyaz Eşyalarda %15 İndirim!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınızla 31 Aralık 2026 tarihine kadar, Samsung.com adresinden yapacağınız seçili beyaz eşya alışverişlerinizde %15 indirim ayrıcalığı!",
@@ -5513,26 +5573,6 @@
      "ne": "İndirim",
      "nere": "Elektronik & Beyaz Eşya",
      "ilk": "2026-12-07"
-    },
-    {
-     "baslik": "Yepy'de Peşin Fiyatına 3 Ve 6 Taksit Fırsatı!",
-     "bitis": "2026-12-31",
-     "ozet": "Maximum Kart’ınız ile Yepy’den yapacağınız yenilenmiş telefon alışverişlerinizde peşin fiyatına taksit fırsatı!",
-     "url": "https://www.maximiles.com.tr/kampanyalar/yepy-de-pesin-fiyatina-taksit-firsati",
-     "tv": 2,
-     "ne": "Taksit",
-     "nere": "Online Alışveriş",
-     "ilk": "2000-01-01"
-    },
-    {
-     "baslik": "Yolcu360'tan Yurt Dışında Araç Kiralamaya Özel Net %15 İndirim Fırsatı",
-     "bitis": "2026-12-31",
-     "ozet": "Yolcu360'tan yapacağınız yurt dışı araç kiralamalarında Maximum’a özel %15 net indirim kazanın.",
-     "url": "https://www.maximiles.com.tr/kampanyalar/yolcu360-tan-arac-kiralamaya-ozel-net-15-yurt-disi-indirimi",
-     "tv": 2,
-     "ne": "İndirim",
-     "nere": "Araç & Akaryakıt",
-     "ilk": "2026-12-04"
     },
     {
      "baslik": "Maximiles Black'le Paşabahçe Mağazaları'ndan Yapacağınız Alışverişlerinizde %10 İndirim!",
@@ -5688,8 +5728,18 @@
    ]
   },
   "ticari": {
-   "toplam": 22,
+   "toplam": 23,
    "kampanyalar": [
+    {
+     "baslik": "Eczacı Müşterilerine Özel TROY Ticari Kredi Kartları İle Taksitlendirme Kampanyası",
+     "bitis": "2026-12-31",
+     "ozet": "İş Bankası TROY ticari kredi kartları ile 18 – 31 Aralık tarihleri arasında ilaç ve ecza ürün toptan, kozmetik ve medikal malzeme sektörlerinde yapacağınız 50.000 TL ve üzeri, toplamda 500.000 TL'ye kadar peşin…",
+     "url": "https://www.maximiles.com.tr/kampanyalar/eczaci-musterilerimize-ozel-troy-ticari-kredi-kartlari-ile-taksitlendirme-kampanyasi",
+     "tv": 2,
+     "ilk": "2026-12-18",
+     "ne": "Taksit",
+     "nere": "Bankacılık"
+    },
     {
      "baslik": "Eğitim Ödemelerine Sonradan Taksitlendirme Kampanyası",
      "bitis": "2026-12-31",
