@@ -84,6 +84,23 @@
       }
       return h.p.then(JSON.parse);
     },
+    /** Dolar, euro ve gram altın: son değer (v) ve düne göre yüzde değişim (c). 18 Aralık 2026: ana sayfadaki Piyasa kutusu ile
+        "Sen yokken" kartı, alttaki kur bandıyla (kurbant.js) aynı sırayı izler: önce 20 dakikalık dosya (piyasa saati 90 dakikadan
+        yeniyse), yoksa günlük veri. Önceden kutu günlük veriyi (ECB kuru), bant Yahoo'yu kullandığından yüzdeler tutmuyordu.
+        → { usd: { v, c }, eur: …, gra: … }; alınamayan kalem bulunmaz. */
+    gunlukKur: function () {
+      var al = function (u) { return window.Ortak.json(u).catch(function () { return null; }); };
+      return Promise.all([al("data/kur_anlik.json"), al("data/piyasa.json")]).then(function (r) {
+        var A = (r[0] && r[0].k) || {}, P = r[1] || {}, z = A.usd ? Number(A.usd.z) * 1000 : 0, R = {};
+        var taze = z > 0 && Date.now() - z < 90 * 60e3 && z - Date.now() < 10 * 60e3;
+        [["usd", "usd"], ["eur", "eur"], ["gra", "xau"]].forEach(function (k) {
+          var a = taze && A[k[0]], s = Array.isArray(P[k[1]]) ? P[k[1]].slice(-2) : [];
+          var v = a ? Number(a.v) : Number(s[1]), o = a ? Number(a.o) : Number(s[0]);
+          if (v > 0 && o > 0) R[k[0]] = { v: v, c: (v / o - 1) * 100 };
+        });
+        return R;
+      });
+    },
     /** el: kutu ya da id; o: { ne: "Haberler", tekrar: fonksiyon (yoksa sayfa yenilenir), not: ek açıklama } */
     hata: function (el, o) {
       o = o || {}; if (typeof el === "string") el = document.getElementById(el); if (!el) return;

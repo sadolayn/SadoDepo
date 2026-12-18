@@ -372,6 +372,11 @@
     });
     if (degisti) { clearTimeout(flashZ); flashZ = setTimeout(function () { if (!ser) return; [].forEach.call(ser.querySelectorAll(".yuk,.dus,.pop"), function (e) { e.classList.remove("yuk", "dus", "pop"); }); }, 1600); }
   }
+  // Ana sayfadaki Piyasa kutusu banttaki değerlerin aynısını göstersin (18 Aralık 2026): her yenilemede haber verilir
+  function duyur() {
+    if (MOD === "yuk" || MOD === "yok") return;
+    try { document.dispatchEvent(new CustomEvent("kurbandi", { detail: V })); } catch (e) {}
+  }
   function ping() { if (!nok) return; nok.classList.remove("ping"); void nok.offsetWidth; nok.classList.add("ping"); }
 
   /* ---------- yenileme ---------- */
@@ -386,7 +391,7 @@
       var c = r[0];
       // Başarısız istekte eski canlı veri silinmez: 20 dakikalık tazelik süresi dolana kadar bant "CANLI" kalır, gidip gelmez
       if (c && !c.bozuk) { if (BIZ) makul(c.V, BIZ.V); if (c.V.usd) CAN = c; }
-      karar();
+      karar(); duyur();
       ciz(); panelYenile();
       var z = MOD === "canli" ? CAN.zaman : MOD === "guncel" ? ANL.zaman : 0;
       if (z && z !== sonPing) { if (sonPing) ping(); sonPing = z; } // yeni veri geldi: nokta bir kez dalgalanır
@@ -521,6 +526,6 @@
     if (matem()) { a.disabled = true; akok.querySelector("small").textContent = "Bugün yas günü; bant gösterilmiyor."; }
   }
 
-  window.KurBandi = { ac: ac, gizle: gizle };
+  window.KurBandi = { ac: ac, gizle: gizle, deger: function () { return MOD === "yuk" || MOD === "yok" ? null : V; } };
   kur(); ayarCiz();
 })();

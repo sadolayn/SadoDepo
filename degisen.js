@@ -14,7 +14,6 @@
   var oku = function () { try { return JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { return null; } };
   var yaz = function (o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} };
   var son = function (a) { if (!Array.isArray(a)) return null; for (var i = a.length - 1; i >= 0; i--) if (typeof a[i] === "number" && a[i] > 0) return a[i]; return null; };
-  var once2 = function (a) { if (!Array.isArray(a)) return null; var n = 0; for (var i = a.length - 1; i >= 0; i--) if (typeof a[i] === "number" && a[i] > 0 && ++n === 2) return a[i]; return null; }; // bir önceki günün değeri
   var al = function (u) { return Ortak.json(u).catch(function () { return null; }); };
 
   // Kampanyalar sayfasındaki "aynı kampanya" anahtarıyla aynı: iki sitede birden çıkan kampanya bir kez sayılır
@@ -32,20 +31,37 @@
     return L;
   }
   function zaman(t) {
-    var d = new Date(t), g = new Date(t + 3 * 3600e3).toISOString().slice(0, 10), s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" });
+    var d = new Date(t), g = new Date(t + 3 * 3600e3).toISOString().slice(0, 10), s = d.toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", "."); // TDK: 18.29
     if (g === bugun) return "bugün " + s;
     if (g === gunTR(1)) return "dün " + s;
     var n = Math.round((new Date(bugun) - new Date(g)) / 864e5);
     return n < 7 ? n + " gün önce" : d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
   }
-  function fark(ad, ik, a, b, d, href) {
+  // Oranın neye göre olduğu yanında yazsın (18 Aralık 2026): "18.29'dan beri", "dün 18.40'tan beri", "son 3 günde", "8 Aralık'tan beri".
+  // Ek, saatin okunuşuna göre: yirmi dokuz-dan, kırk-tan, beş-ten; tam saatte saatin kendisi okunur (18.00 → on sekiz-den)
+  function denEki(n) {
+    var b = n % 10;
+    if (n === 0) return "dan";
+    return b ? ["", "den", "den", "ten", "ten", "ten", "dan", "den", "den", "dan"][b] : { 10: "dan", 20: "den", 30: "dan", 40: "tan", 50: "den" }[n];
+  }
+  function beri(t) {
+    var g = new Date(t + 3 * 3600e3).toISOString().slice(0, 10), n = Math.round((new Date(bugun) - new Date(g)) / 864e5);
+    if (n <= 1) {
+      var s = new Date(t).toLocaleTimeString("tr-TR", { hour: "2-digit", minute: "2-digit" }).replace(":", "."), p = s.split(".");
+      return (n === 1 ? "dün " : "") + s + "'" + denEki(+p[1] || +p[0]) + " beri";
+    }
+    if (n < 7) return "son " + n + " günde";
+    var d = new Date(t);
+    return d.toLocaleDateString("tr-TR", { day: "numeric", month: "long" }) + "'" + ["tan", "tan", "tan", "dan", "tan", "dan", "dan", "tan", "den", "den", "dan", "tan"][d.getMonth()] + " beri";
+  }
+  function fark(ad, ik, a, b, d, href, neye) {
     if (!(a > 0) || !(b > 0)) return "";
     var f = (b - a) / a * 100; if (Math.abs(f) < 0.2) return "";
-    return '<a href="' + href + '">' + ik + " " + ad + " <b>" + nf(b, d) + '</b> <span class="' + (f > 0 ? "u" : "d") + '">' + (f > 0 ? "▲" : "▼") + " %" + nf(Math.abs(f), 1) + "</span></a>";
+    return '<a href="' + href + '">' + ik + " " + ad + " <b>" + nf(b, d) + '</b> <span class="' + (f > 0 ? "u" : "d") + '">' + (f > 0 ? "▲" : "▼") + " %" + nf(Math.abs(f), 1) + "</span><small>" + esc(neye) + "</small></a>";
   }
 
-  Promise.all([al("isbank/kampanya_hepsi.json"), al("gazete/index.json"), al("data/ppk.json"), al("data/piyasa.json"), al("isbank/haberler.json")]).then(function (R) {
-    var KL = kampanyalar(R[0]), GZ = Array.isArray(R[1]) ? R[1] : (R[1] && (R[1].gunler || R[1].dates)) || [], PPK = R[2] || {}, P = R[3] || {};
+  Promise.all([al("isbank/kampanya_hepsi.json"), al("gazete/index.json"), al("data/ppk.json"), al("data/piyasa.json"), al("isbank/haberler.json"), Ortak.gunlukKur().catch(function () { return {}; })]).then(function (R) {
+    var KL = kampanyalar(R[0]), GZ = Array.isArray(R[1]) ? R[1] : (R[1] && (R[1].gunler || R[1].dates)) || [], PPK = R[2] || {}, P = R[3] || {}, K = R[5] || {};
     var yakin = gunTR(14);
     // İş Bankası haberleri (27 Kasım 2026): son 14 günün haberleri; önceki bakışta olmayanlar "yeni" sayılır
     var HB = ((R[4] && R[4].haberler) || []).filter(function (h) { return h && h.tarih && h.tarih >= yakin && (h.url || h.baslik); });
@@ -58,7 +74,7 @@
       gk: YK.map(anahtar).filter(function (a, i, A) { return A.indexOf(a) === i; }),
       gz: GZ.slice().sort().pop() || "",
       ppk: (PPK.last && PPK.last.date) || "",
-      usd: son(P.usd), xau: son(P.xau),
+      usd: K.usd ? K.usd.v : son(P.usd), xau: K.gra ? K.gra.v : son(P.xau), // Piyasa kutusuyla aynı fiyat (Ortak.gunlukKur)
       hb: R[4] ? HB.map(hbKim) : null
     };
     if (!R[0]) cur.gor = null; // veri alınamadıysa "yeni" sayılmasın
@@ -95,7 +111,7 @@
         var c = Number(PPK.last.change) || 0;
         cip.push('<a href="takvim.html">🏦 PPK kararı: <b>%' + esc(String(PPK.last.rate).replace(".", ",")) + "</b>" + (c ? " (" + (c > 0 ? "+" : "−") + nf(Math.abs(c) * 100, 0) + " baz puan)" : " (değişmedi)") + "</a>");
       }
-      var f1 = fark("Dolar", "💵", base.usd, cur.usd, 2, "piyasa.html"), f2 = fark("Gram altın", "🥇", base.xau, cur.xau, 0, "piyasa.html");
+      var f1 = fark("Dolar", "💵", base.usd, cur.usd, 2, "piyasa.html", beri(base.t)), f2 = fark("Gram altın", "🥇", base.xau, cur.xau, 0, "piyasa.html", beri(base.t));
       if (f1) cip.push(f1); if (f2) cip.push(f2);
     } else {
       // 27 Kasım 2026: bu cihazda karşılaştıracak önceki bakış yoksa (ilk açılış, yeni cihaz) kart boş kalmaz: "Dünden beri" gösterilir
@@ -112,7 +128,9 @@
         var c2 = Number(PPK.last.change) || 0;
         cip.push('<a href="takvim.html">🏦 PPK kararı: <b>%' + esc(String(PPK.last.rate).replace(".", ",")) + "</b>" + (c2 ? " (" + (c2 > 0 ? "+" : "−") + nf(Math.abs(c2) * 100, 0) + " baz puan)" : " (değişmedi)") + "</a>");
       }
-      var g1 = fark("Dolar", "💵", once2(P.usd), cur.usd, 2, "piyasa.html"), g2 = fark("Gram altın", "🥇", once2(P.xau), cur.xau, 0, "piyasa.html");
+      // Düne göre değişim, Piyasa kutusu ve kur bandıyla aynı kaynaktan (Ortak.gunlukKur)
+      var dune = function (ad, ik, x, d) { return x ? fark(ad, ik, x.v / (1 + x.c / 100), x.v, d, "piyasa.html", "düne göre") : ""; };
+      var g1 = dune("Dolar", "💵", K.usd, 2), g2 = dune("Gram altın", "🥇", K.gra, 0);
       if (g1) cip.push(g1); if (g2) cip.push(g2);
       if (st.kapatG === bugun) cip = []; // bugün kapatıldıysa yeniden çıkmaz
     }

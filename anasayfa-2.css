@@ -230,7 +230,7 @@
 .pk.pym .km div { display: flex; align-items: baseline; gap: 6px; font-size: 12.5px; color: var(--muted); }
 .pk.pym .km div span:first-child { flex: 1; }
 .pk.pym .km b { font: 600 15px system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums; }
-.pk.pym .km .u, .pk.pym .km .d { font-size: 11px; min-width: 48px; text-align: right; }
+.pk.pym .km .u, .pk.pym .km .d, .pk.pym .km .e { font-size: 11px; min-width: 48px; text-align: right; }
 .pk.pym .km .u { color: #3fc283; } .pk.pym .km .d { color: #ef6a4c; }
 .pk.kmp { cursor: default; }
 .pk.kmp h3 a { color: var(--accent); text-decoration: none; letter-spacing: 0; text-transform: none; font-size: 12px; font-weight: 600; display: inline-block; padding: 7px 0 7px 12px; margin: -7px 0; min-height: 24px; box-sizing: content-box; }
@@ -294,6 +294,7 @@ html[data-tema="acik"] .pk.sah { color: #fff; background: radial-gradient(120% 9
 .dgsC a:nth-child(2) { animation-delay: .06s; } .dgsC a:nth-child(3) { animation-delay: .12s; } .dgsC a:nth-child(n+4) { animation-delay: .18s; }
 .dgsC a:active, .dgsS:active { transform: scale(.975); border-color: #5a4320; }
 .dgsC a b { color: #f3d38a; font-weight: 700; } .dgsC .u { color: #7fe0b0; font-weight: 600; white-space: nowrap; } .dgsC .d { color: #ffab95; font-weight: 600; white-space: nowrap; }
+.dgsC a small { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--muted); }
 .dgsS { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,.03); color: var(--ink); text-decoration: none; font-size: 13.5px; line-height: 1.35; }
 .dgsS.alr { border-color: #2c5a41; background: rgba(63,194,131,.08); }
 .dgsS .i { font-size: 17px; flex: none; } .dgsS > span:last-child { flex: 1; min-width: 0; }

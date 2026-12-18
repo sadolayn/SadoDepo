@@ -1422,14 +1422,25 @@ try {
     if (P.last) { var c = P.last.change; $("ppkF").innerHTML = "Faiz <b>%" + tr(P.last.rate, P.last.rate % 1 ? 2 : 0) + "</b>" + (c ? " · son karar " + (c < 0 ? "−" : "+") + Math.round(Math.abs(c) * 100) + " baz puan" : " · son karar sabit"); }
   }).catch(function () {});
 
-  // Piyasa (küçük kutu): son değer ve günlük değişim
-  json("data/piyasa.json").then(function (D) {
-    $("pkKur").innerHTML = [["Dolar", "usd", 2], ["Euro", "eur", 2], ["Gram altın", "xau", 0]].map(function (a) {
-      var v = (D[a[1]] || []).slice(-2); if (v.length < 2) return "";
-      var son = v[1], yz = (v[1] - v[0]) / v[0] * 100;
-      return "<div><span>" + a[0] + "</span><b>" + tr(son, a[2]) + '</b><span class="' + (yz < 0 ? "d" : "u") + '">' + (yz < 0 ? "▼" : "▲") + " %" + tr(Math.abs(yz), 2) + "</span></div>";
-    }).join("");
-  }).catch(function () {});
+  // Piyasa (küçük kutu): son değer ve düne göre değişim. 18 Aralık 2026: alttaki kur bandıyla aynı sayılar; bant yenilendikçe
+  // kutu da yenilenir. Bant kapalıysa (ya da henüz gelmediyse) aynı dosyalardan Ortak.gunlukKur() ile dolar.
+  (function () {
+    var D = {}, bant = false;
+    var yaz = function () {
+      $("pkKur").innerHTML = [["Dolar", "usd", 2], ["Euro", "eur", 2], ["Gram altın", "gra", 0]].map(function (a) {
+        var d = D[a[1]]; if (!d || !(d.v > 0)) return "";
+        var c = d.c, s = !isFinite(c) ? "" : (Math.abs(c) < 0.005 ? "" : c < 0 ? "▼ " : "▲ ") + "%" + tr(Math.abs(c), 2);
+        return "<div><span>" + a[0] + "</span><b>" + tr(d.v, a[2]) + '</b><span class="' + (c <= -0.005 ? "d" : c >= 0.005 ? "u" : "e") + '">' + s + "</span></div>";
+      }).join("");
+    };
+    var al = function (V) { ["usd", "eur", "gra"].forEach(function (k) { if (V[k]) D[k] = { v: Number(V[k].v), c: Number(V[k].c) }; }); yaz(); };
+    document.addEventListener("kurbandi", function (e) { if (e.detail) { bant = true; al(e.detail); } });
+    var v0 = window.KurBandi && KurBandi.deger && KurBandi.deger(); if (v0) { bant = true; al(v0); }
+    Ortak.gunlukKur().then(function (K) {
+      if (!bant) return al(K);
+      Object.keys(K).forEach(function (k) { if (!D[k]) D[k] = K[k]; }); yaz(); // bantta olmayan kalem boş kalmasın
+    }).catch(function () {});
+  })();
 
   // Kampanyalar: dört bölüm (Faiz & Kredi · Yeni gelen · Süresi doluyor · Tarım), her biri bireysel / ticari.
   // Sayım İş Bankası Gündemi ve Açılış kartıyla aynı: üç site birlikte, aynı kampanya bir kez. Düğmeler İş Bankası Gündemi'nde süzülmüş listeyi açar.
