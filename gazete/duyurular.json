@@ -1,5 +1,5 @@
 {
-  "guncelleme": "2026-12-18T07:04:03+03:00",
+  "guncelleme": "2026-12-19T07:05:11+03:00",
   "not": "Düzenleyici kurumların (BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı) bankacılığı ilgilendiren karar ve duyuruları. Kayıtlar mümkünse kurumun resmî duyurusuna, değilse haber kaynağına bağlanır; MASAK yaptırım listelerinde kişi ve kurum adı yazılmaz.",
   "duyurular": [
     {
@@ -33,13 +33,22 @@
       "gazete": "2026-12-18"
     },
     {
+      "tarih": "2026-12-18",
+      "kurum": "TCMB",
+      "baslik": "2027 Para Politikası metni yayımlandı: orta vadeli enflasyon hedefi %5, yılda 8 faiz toplantısı",
+      "ozet": "TCMB, 2027 yılı para politikası metnini 18 Aralık 2026'da yayımladı. Orta vadeli enflasyon hedefi %5 olarak korundu; temel araç bir hafta vadeli repo faizi olmaya devam edecek. Faiz toplantıları 21 Ocak, 18 Mart, 22 Nisan, 10 Haziran, 22 Temmuz, 16 Eylül, 21 Ekim ve 16 Aralık 2027'de yapılacak. Habere göre kredi büyüme sınırları ve istisnaları yıl içinde gözden geçirilecek, TL mevduatı önceleyen çerçeve sürecek.",
+      "etki": "Kredi büyüme sınırlarında yapılabilecek değişikliklerin ayrıntısı henüz açıklanmadı.",
+      "onemli": true,
+      "url": "https://www.bloomberght.com/tcmb-2027-para-politikasi-metni-ni-yayimladi-3798289"
+    },
+    {
       "tarih": "2026-12-17",
       "kurum": "BDDK",
       "baslik": "Kredi kartı ve ihtiyaç kredisi borçlarına 48 aya kadar yapılandırma",
       "ozet": "BDDK'nin 17 Aralık 2026 tarihli ve 11619 sayılı kararına göre dönem borcu kısmen ya da tamamen ödenmemiş bireysel kredi kartları ile ödemesi 30 günden fazla gecikmiş ihtiyaç kredileri (kredili mevduat hesabı dâhil), yapılandırma tarihindeki bakiye üzerinden en çok 48 ay vadeyle yapılandırılabilecek. Talebin karar tarihinden itibaren üç ay içinde yapılması gerekiyor. Haberlere göre daha önce yapılandırılmış borçlar da kapsamda; yapılandırılan kart borcunun yarısı ödenene kadar kart limiti artırılamayacak.",
       "etki": "Yapılandırılan kart borçlarında uygulanacak faizin üst sınırı TCMB'nin 18 Aralık 2026'da yayımlanan 2026/14 sayılı tebliğiyle belirlendi.",
       "onemli": true,
-      "url": "https://www.aa.com.tr/tr/ekonomi/bddkden-kredi-karti-ve-ihtiyac-kredisi-borclarinin-yapilandirilmasina-yonelik-duzenleme/4163260"
+      "url": "https://www.bddk.org.tr/Duyuru/EkGetir/4326?ekId=952"
     },
     {
       "tarih": "2026-12-17",
@@ -47,7 +56,7 @@
       "baslik": "Tüketici kredisinde vade sınırına esas tutarlar artırıldı; taksitli nakit çekime yeni sınır",
       "ozet": "BDDK'nin 17 Aralık 2026 tarihli duyurusuna göre 250 bin TL ve altındaki tüketici kredilerinde vade en çok 36 ay, 250 bin TL'nin üzerindekilerde en çok 24 ay olacak. Kredi kartıyla taksitli nakit çekimde taksit süresi en çok 3 ay; müşteri başına tutar, kart limitinin %25'ini ve 40 bin TL'yi aşamayacak.",
       "onemli": true,
-      "url": "https://www.yenihaberden.com/bddk-dan-duyurdu-taksitli-nakit-cekimde-yeni-sinir-tuketici-kredilerinde-vade-degisikligi/1864702"
+      "url": "https://www.bddk.org.tr/Duyuru/EkGetir/4326?ekId=952#vade-siniri"
     },
     {
       "tarih": "2026-12-16",
@@ -58,6 +67,15 @@
       "onemli": true,
       "url": "https://www.haberturk.com/ekonomi/tcmb-zorunlu-karsilik-uygulamasinin-suresini-uzatti-3935267",
       "gazete": "2026-12-16"
+    },
+    {
+      "tarih": "2026-12-16",
+      "kurum": "SPK",
+      "baslik": "Serbest özel fonlarda alt sınır 2,6 milyar TL; unvanında \"döviz\" geçen serbest fonlarda erteleme",
+      "ozet": "SPK'nın 2026/91 sayılı bülteninde duyurulan 15 Aralık 2026 tarihli kararlara göre, nitelikli yatırımcıların serbest özel fonlara yönlendireceği asgari tutar 2 milyar 600 milyon TL oldu. Bu fonlar bir ihraççının sermayesinin ya da oy haklarının %10'undan fazlasına sahip olamayacak. Unvanında \"döviz\" geçen serbest fonlara ilişkin 26 Ekim 2026 tarihli kararın uygulanması, haberlere göre o tarihte bu fonlarda payı bulunan yatırımcılar için 31 Aralık 2027'ye kadar ertelendi.",
+      "etki": "Asgari tutar, 15 Aralık 2026 ve sonrasında yapılan başvurularda geçerli.",
+      "onemli": false,
+      "url": "https://spk.gov.tr/data/6b21b2748f95db085cb3c92e/2026-91.pdf"
     },
     {
       "tarih": "2026-12-10",
