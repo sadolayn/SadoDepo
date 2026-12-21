@@ -50,6 +50,9 @@
     // HTML'e yazılacak metni zararsız yapar (& < > " '). 22 Kasım 2026'dan beri sitedeki tek kopya; sayfalar buna bağlanır.
     // null ve undefined boş yazı olur (önceki bazı kopyalar "null" ya da 0 için boş yazıyordu).
     esc: function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return ESC[c]; }); },
+    // Veriden gelen bağlantı adresi (22 Aralık 2026): yalnızca https ile başlayan ya da sitenin kendi sayfasına giden adres geçer,
+    // gerisi "#" olur. Sonuç ayrıca esc'ten geçer; href="${Ortak.url(x.u)}" diye doğrudan yazılır.
+    url: function (u) { u = String(u == null ? "" : u).trim(); return /^https:\/\//i.test(u) || /^(\.\/)?[a-z0-9_-]+\.html([?#][^\s]*)?$/i.test(u) ? this.esc(u) : "#"; },
     // Tık tuzağı başlık: ünlem/soru işareti, çoğu büyük harf, hisse/forum/"hızlı olun" kalıpları.
     // İş Bankası haber listelerinde (isbank.html Güncel, haberler.html İş Bankası) elenir; ana sayfanın kendi süzgeci var.
     tikTuzagi: function (t) {

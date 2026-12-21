@@ -48,3 +48,11 @@ siber.html yalnızca **resmî duyuruları** (KVKK veri ihlali bildirimleri) ve *
 - İki veri dosyası ayrıdır: data/siber_kvkk.json günlük görevle, data/siber_haber.json otomatik adımla güncellenir; birbirine karıştırma.
 
 > Neden: Site herkese açık ve sahibi banka çalışanı; suç gruplarının doğrulanmamış iddialarını firma adıyla yayımlamak hem firmaya hem ona zarar verebilir.
+
+## Bağlantı izni kuralı (22 Aralık 2026)
+CSP'de `connect-src` ve `frame-src` artık yalnızca kullanılan sitelere izin verir (önceden "her https adresi"ydi).
+- Sayfaya dışarıdan veri çeken yeni bir adres (fetch, Firebase, harita, video çerçevesi) eklenirse 35 sayfanın CSP satırına da eklenir; yoksa istek sessizce engellenir.
+- Veriden gelen bağlantılar `Ortak.url(…)` ile yazılır: yalnızca https ya da sitenin kendi sayfası geçer.
+- GitHub görevlerindeki hazır adımlar (actions/checkout vb.) sürüm etiketi yerine sabit commit koduyla bağlanır.
+
+> Neden: Açık bir kod hatası olursa verinin yabancı bir adrese gönderilebileceği yolları kapatmak için.

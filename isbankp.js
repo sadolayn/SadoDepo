@@ -285,7 +285,7 @@ function oneHtml() {
       <p>${g.bitis && daysLeft(g.bitis) <= 0 ? g.sonra : g.rehber}${g.bitis && daysLeft(g.bitis) > 0 ? ` <b style="color:#ffb27a">${daysLeft(g.bitis) <= 1 ? "Son gün." : `Son ${sonN(daysLeft(g.bitis))} gün.`}</b>` : ""}</p>
       ${L.map((c) => { const t = `<span>${esc(c.baslik)}${c.url ? '&nbsp;<i class="oarr">↗</i>' : ""}</span><small>${daysLeft(c.bitis) <= 3 ? "🔥 " : ""}${trGun(c.bitis, "short")}</small>`;
         return c.url ? `<a class="omini olnk" href="${esc(c.url)}" target="_blank" rel="noopener">${t}</a>` : `<div class="omini">${t}</div>`; }).join("")}
-      <div class="olinks">${g.link && !(g.bitis && daysLeft(g.bitis) <= 0) ? `<a class="olink" href="${esc(g.link)}" target="_blank" rel="noopener">${g.linkAd || "Kampanya koşulları"} ↗</a>` : ""}${g.link2 ? `<a class="olink" href="${g.link2}" target="_blank" rel="noopener">${g.link2Ad} ↗</a>` : ""}${!g.black && !g.link2 ? `<a class="olink dim" href="${g.tum || "https://www.maximum.com.tr/kampanyalar"}" target="_blank" rel="noopener">${g.tumAd || "maximum.com.tr'de tüm kampanyalar"} ↗</a>` : ""}</div>${g.black ? `<button type="button" class="olink tolink" data-cat="Black" style="background:none;border:none;padding:0">🖤 Black sayfasına git ›</button>` : ""}</div>`;
+      <div class="olinks">${g.link && !(g.bitis && daysLeft(g.bitis) <= 0) ? `<a class="olink" href="${Ortak.url(g.link)}" target="_blank" rel="noopener">${g.linkAd || "Kampanya koşulları"} ↗</a>` : ""}${g.link2 ? `<a class="olink" href="${Ortak.url(g.link2)}" target="_blank" rel="noopener">${g.link2Ad} ↗</a>` : ""}${!g.black && !g.link2 ? `<a class="olink dim" href="${g.tum || "https://www.maximum.com.tr/kampanyalar"}" target="_blank" rel="noopener">${g.tumAd || "maximum.com.tr'de tüm kampanyalar"} ↗</a>` : ""}</div>${g.black ? `<button type="button" class="olink tolink" data-cat="Black" style="background:none;border:none;padding:0">🖤 Black sayfasına git ›</button>` : ""}</div>`;
   }).join("") + `<a class="maxlink" href="https://www.maximum.com.tr/kampanyalar" target="_blank" rel="noopener">Tüm Maximum kampanyaları ↗</a>`;
 }
 // ===== Kartsız öde: Maximum ile temassız ve yeni ödeme yolları =====
@@ -356,12 +356,12 @@ function isplusHtml() {
       <div class="ipt3">${S.map((x) => `<div style="--c:${x.renk}"><em>${esc(x.ad.toUpperCase())}</em><b>${esc(x.kart)}+</b><span>30 günde kart harcaması</span><i>${x.ek === "Ek koşul yok" ? "ek koşul yok" : "+ " + esc(x.ek)}</i></div>`).join("")}</div>
       <p class="iort">✔️ Üç seviyede de ortak koşul: ${esc(J.ortak)}. Hesap hep <b>son 30 güne</b> bakar.</p>
       <table class="iptab"><thead><tr><th>Ayrıcalık</th>${S.map((x) => `<th style="color:${x.renk === "#2a3a9c" ? "#8fa2ff" : x.renk}">${esc(x.ad)}</th>`).join("")}</tr></thead><tbody>
-        ${J.ayricaliklar.map((a) => `<tr><td><a href="${a.u}" target="_blank" rel="noopener">${a.ic} ${esc(a.ad)}</a></td>${a.son && gunIst() > a.son && (!a.son_v || a.son_v.join() === a.v.join())
-          ? `<td colspan="${a.v.length}"><a class="gunO" href="${esc(a.u)}" target="_blank" rel="noopener">bankanın sayfasında ↗</a></td>` // "son" tarihinden sonra eski değer yazılmaz
+        ${J.ayricaliklar.map((a) => `<tr><td><a href="${Ortak.url(a.u)}" target="_blank" rel="noopener">${a.ic} ${esc(a.ad)}</a></td>${a.son && gunIst() > a.son && (!a.son_v || a.son_v.join() === a.v.join())
+          ? `<td colspan="${a.v.length}"><a class="gunO" href="${Ortak.url(a.u)}" target="_blank" rel="noopener">bankanın sayfasında ↗</a></td>` // "son" tarihinden sonra eski değer yazılmaz
           : a.v.map((v) => `<td class="${v === "–" ? "n" : ""}">${esc(v)}</td>`).join("")}</tr>`).join("")}
       </tbody></table>
       <p>📍 Seviyeni gör: <b>${esc(J.nerede)}</b></p>
-      <a href="${J.kaynak}" target="_blank" rel="noopener">İş Plus'ın tüm koşulları ↗</a>
+      <a href="${Ortak.url(J.kaynak)}" target="_blank" rel="noopener">İş Plus'ın tüm koşulları ↗</a>
     </div>
     <div class="ipadim"><b>💡 Seviye nasıl yükselir?</b>
       <div><i style="--c:${S[0].renk}"></i><span><b>Turkuaz → Mavi:</b> kart harcamasını ayda ${esc(S[1].kart)}'ye çıkarıp <b>1 fatura talimatı</b> vermen yeter (ya da hesabına 30 günde 90.000 TL gelmesi). Kazancı: ayda 4 ücretsiz EFT/FAST, markette %10, kitap ve sinemada %10.</span></div>
