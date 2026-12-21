@@ -1,27 +1,27 @@
 {
- "guncelleme": "2026-12-14T21:01Z",
- "kontrol_edilen": 60,
+ "guncelleme": "2026-12-21T11:56Z",
+ "kontrol_edilen": 61,
  "kirik": [],
  "acilamayan": [
   {
    "adres": "https://ekap.kik.gov.tr/ekap/ortak/ksp/kspsonucilaniarama.aspx",
    "durum": "[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] ssl/tls alert handshake failure (_ssl.c:101",
    "sayfalar": [
-    "firma.html"
+    "firma-ic.js"
    ]
   },
   {
    "adres": "https://ggbs.tarim.gov.tr/cis/servlet/StartCISPage?PAGEURL=/FSIS/ggbs.onayliIsletmeSorgu.html&POPUPTITLE=AnaMenu",
    "durum": "_ssl.c:994: The handshake operation timed out",
    "sayfalar": [
-    "firma.html"
+    "firma-ic.js"
    ]
   },
   {
    "adres": "https://www.bddk.org.tr/",
    "durum": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
    "sayfalar": [
-    "firma.html"
+    "firma-ic.js"
    ]
   },
   {
@@ -32,6 +32,13 @@
    ]
   },
   {
+   "adres": "https://www.cnbce.com/borsa/is-yatirimda-yeni-donem-yonetim-kurulu-baskani-degisti-h42547",
+   "durum": 403,
+   "sayfalar": [
+    "anasayfa.js"
+   ]
+  },
+  {
    "adres": "https://www.ekonomim.com/ekonomi/kredi-karti-ve-ihtiyac-kredisi-borclarina-yeni-yapilandirma-hazirligi-haberi-932457",
    "durum": 403,
    "sayfalar": [
@@ -39,17 +46,17 @@
    ]
   },
   {
+   "adres": "https://www.kvkk.gov.tr/veri-ihlali-bildirimi",
+   "durum": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
+   "sayfalar": [
+    "siber.js"
+   ]
+  },
+  {
    "adres": "https://www.sbm.org.tr/upload/sbm/dokumanlar/kaza_tespit_tutanagi.pdf",
    "durum": 504,
    "sayfalar": [
     "kaza.html"
-   ]
-  },
-  {
-   "adres": "https://www.tobb.org.tr/",
-   "durum": "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
-   "sayfalar": [
-    "firma.html"
    ]
   }
  ],
