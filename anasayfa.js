@@ -1466,12 +1466,13 @@ try {
       ["yeni", "🆕", "Yeni gelen", "son 5 günde", function (g) { return g.ilk >= uc; }, ""],
       ["bit", "⏳", "Süresi doluyor", "7 gün içinde bitiyor", function (g) { return g.bit && g.bit <= hf; }, "sic"],
       ["tar", "🌾", "Tarım", "çiftçiye ve tarıma özel", function (g) { return g.nere === "Tarım"; }, "tar"]];
+    var kbIk = function (b) { var s = window.Ortak && Ortak.ikon ? Ortak.ikon({ fk: "faiz", yeni: "yeni", bit: "sure", tar: "tarim" }[b[0]], 23) : ""; return '<span aria-hidden="true"' + (s ? ' class="cz"' : "") + ">" + (s || b[1]) + "</span>"; };
     var n = Object.keys(TUM).length; if (!n) return;
     $("kmN").textContent = n.toLocaleString("tr-TR");
     $("kmK").innerHTML = B4.map(function (b) {
       var bi = say("bireysel", b[4]), ti = say("ticari", b[4]);
       var dg = function (sg, ad, x) { return '<button type="button" data-git="' + b[0] + "|" + sg + '"' + (x ? "" : " disabled") + "><span>" + ad + "</span><b>" + x + "</b></button>"; };
-      return '<div class="kb ' + b[5] + '"><div class="kbu"><span aria-hidden="true">' + b[1] + "</span><b>" + (bi + ti) + '</b></div><div class="kad">' + b[2] + '</div><div class="kal">' + b[3] + "</div>" +
+      return '<div class="kb ' + b[5] + '"><div class="kbu">' + kbIk(b) + "<b>" + (bi + ti) + '</b></div><div class="kad">' + b[2] + '</div><div class="kal">' + b[3] + "</div>" +
         '<div class="ksg">' + (b[0] === "tar" && !bi ? "" : dg("bireysel", "👤 Bireysel", bi)) + dg("ticari", "🏢 Ticari", ti) + "</div></div>";
     }).join("");
     $("kmK").addEventListener("click", function (e) {

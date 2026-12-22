@@ -408,9 +408,9 @@
     ["MOLA"],
     ["oyunlar", "🎮", "Oyunlar", "Oyunlar"]
   ];
-  // Menü ikonları (25 Kasım 2026, önizleme): emoji yerine sitenin kendi çizgi ikonları; her cihazda aynı görünür, renk yazıdan gelir (açık/koyu tema).
-  // Yalnızca ?ikon=1 ile açan cihazda görünür (bu cihazda hatırlanır); ?ikon=0 eski emojilere döndürür. Ziyaretçiler emojileri görmeye devam eder.
-  var IKON_ON = (function () { try { var q = new URLSearchParams(location.search).get("ikon"); if (q === "1") localStorage.setItem("ikonDene", "1"); if (q === "0") localStorage.removeItem("ikonDene"); return localStorage.getItem("ikonDene") === "1"; } catch (e) { return false; } })();
+  // Menü ikonları: emoji yerine sitenin kendi çizgi ikonları; her cihazda aynı görünür, renk yazıdan gelir (açık/koyu tema).
+  // 25 Kasım 2026'da önizlemeydi, 22 Aralık 2026'da herkese açıldı. ?ikon=0 o cihazda eski emojilere döndürür, ?ikon=1 geri alır.
+  var IKON_ON = (function () { try { var q = new URLSearchParams(location.search).get("ikon"); if (q === "0") localStorage.setItem("ikonDene", "0"); if (q === "1") localStorage.removeItem("ikonDene"); return localStorage.getItem("ikonDene") !== "0"; } catch (e) { return true; } })();
   if (IKON_ON) document.documentElement.classList.add("ikonlu");
   // Sadolayn menü ikonları: 24×24, çizgi (stroke) ikon; renk currentColor'dan gelir. Özgün, basit geometrik çizimler.
   var IKON = {
@@ -433,6 +433,13 @@
   oyunlar: '<path d="M7.2 8h9.6a4.2 4.2 0 0 1 4.1 4.9l-.6 3.4a2.5 2.5 0 0 1-4.3 1.3L14.4 15.6H9.6l-1.6 2a2.5 2.5 0 0 1-4.3-1.3l-.6-3.4A4.2 4.2 0 0 1 7.2 8z"/><path d="M8.3 10.6v3.2M6.7 12.2h3.2"/><path d="M15.4 11.3h.01M17.3 13.1h.01" stroke-width="2.4"/>'
   };
   function ikonSvg(k, b) { return IKON[k] ? '<svg viewBox="0 0 24 24" width="' + b + '" height="' + b + '" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + IKON[k] + '</svg>' : ''; }
+  // Kampanya kartları (ana sayfa)
+  IKON.faiz = '<path d="M18.5 5.5l-13 13"/><circle cx="7.5" cy="7.5" r="2.6"/><circle cx="16.5" cy="16.5" r="2.6"/>';
+  IKON.yeni = '<path d="M12 3.5l2.1 6.4 6.4 2.1-6.4 2.1L12 20.5l-2.1-6.4L3.5 12l6.4-2.1z"/>';
+  IKON.sure = '<path d="M6.5 3.5h11M6.5 20.5h11"/><path d="M8 3.5c0 4.5 3 6 4 8.5 1-2.5 4-4 4-8.5M8 20.5c0-4.5 3-6 4-8.5 1 2.5 4 4 4 8.5"/>';
+  IKON.tarim = '<path d="M12 21V9"/><path d="M12 9c-2.4-1.4-2.4-4 0-6 2.4 2 2.4 4.6 0 6zM12 14c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 14c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4zM12 19c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 19c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4z"/>';
+  IKON.acilis = '<path d="M4.500 9.500h12v5.500a4.500 4.500 0 0 1-4.500 4.500H9a4.500 4.500 0 0 1-4.500-4.500z"/><path d="M16.500 11h1.200a2.400 2.400 0 0 1 0 4.800h-1.300"/><path d="M8.500 3.500c-.9 1.200.9 1.900 0 3.200M12.500 3.500c-.9 1.200.9 1.900 0 3.200"/>';
+  if (window.Ortak) window.Ortak.ikon = function (k, b) { return IKON_ON ? ikonSvg(k, b) : ""; };
   var UST = { cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
   function siteMenu() {
     var bd = document.body;
