@@ -10,14 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Eksik ara sertifikayı tamamla (kök sertifikaya göre doğrulanır)
+        run: |
+          openssl s_client -connect www.kvkk.gov.tr:443 -servername www.kvkk.gov.tr </dev/null 2>/dev/null | openssl x509 -out site.pem
+          adres=$(openssl x509 -in site.pem -noout -ext authorityInfoAccess | sed -n 's/.*CA Issuers - URI://p' | head -1)
+          echo "ara sertifika adresi: $adres"
+          curl -sSfL --max-time 20 "$adres" -o ara.bin
+          openssl x509 -inform DER -in ara.bin -out ara.pem 2>/dev/null || openssl x509 -in ara.bin -out ara.pem
+          openssl verify -untrusted ara.pem site.pem
       - shell: python
         run: |
-          import re, urllib.request, urllib.error, urllib.robotparser
+          import re, ssl, urllib.request, urllib.error, urllib.robotparser
+          CTX = ssl.create_default_context()
+          CTX.load_verify_locations("ara.pem")
           UA = "SadoDepo/1.0 (+https://sadolayn.github.io/SadoDepo)"
           KOK = "https://www.kvkk.gov.tr"
           def al(yol):
               try:
-                  r = urllib.request.urlopen(urllib.request.Request(KOK + yol, headers={"User-Agent": UA}), timeout=30)
+                  r = urllib.request.urlopen(urllib.request.Request(KOK + yol, headers={"User-Agent": UA}), timeout=30, context=CTX)
                   return r.status, r.read().decode("utf-8", "replace"), r.geturl()
               except urllib.error.HTTPError as e:
                   return e.code, "", ""
