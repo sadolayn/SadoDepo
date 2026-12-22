@@ -42,10 +42,10 @@ Bütün sayfaların güvenlik kuralı (CSP) satır içi kodu çalıştırmaz: `s
 ## Siber Nabız kuralı (16 Aralık 2026)
 siber.html yalnızca **resmî duyuruları** (KVKK veri ihlali bildirimleri) ve **yayımlanmış haberleri** gösterir.
 - Fidye gruplarının sızıntı sitelerindeki iddialar, "karanlık ağda paylaşıldı" türü doğrulanmamış bilgiler ve ransomware.live gibi izleme sitelerinin kayıtları siteye yazılmaz (site sahibine özel sabah özetinde kalır).
-- KVKK duyurusu özetinde (data/siber_kvkk.json) tarih, kişi sayısı ve veri türleri yalnızca duyuru metninde yazdığı gibi; metinde yoksa alan boş bırakılır ("açıklanmadı" görünür). Yorum, tahmin, "bankalara etkisi" notu eklenmez.
+- KVKK listesinde (data/siber_kvkk.json, 22 Aralık 2026) yalnızca kuruluş adı, yayın tarihi ve KVKK bağlantısı bulunur; kişi sayısı, özet, yorum eklenmez, isteyen KVKK'nin sayfasında okur. Türkiye'deki bankalar listede kalır; İş Bankası ile iştirakleri ve şahıs adına yapılan duyurular alınmaz (scripts/kvkk_duyuru.py süzer).
 - İş Bankası ile ilgili siber haber ya da duyuru bu sayfaya alınmaz (scripts/siber_haber.py bunu süzer; elle de ekleme).
 - Bankalar bölümü (data/siber_banka.json, 18 Aralık 2026) süresizdir ve elle yazılır: yalnızca bankanın kendisinin ya da resmî kurumun doğruladığı, yayımlanmış olaylar; her olayda kaynak bağlantısı. Saldırganların iddiaları ve Türkiye'deki bankalar bu listeye eklenmez (Türkiye için KVKK sekmesi yeterli).
-- İki veri dosyası ayrıdır: data/siber_kvkk.json günlük görevle, data/siber_haber.json otomatik adımla güncellenir; birbirine karıştırma.
+- İki veri dosyası ayrıdır ve ikisini de otomatik adım yazar: data/siber_kvkk.json kvkk.yml ile günde iki kez, data/siber_haber.json haberler.yml ile; birbirine karıştırma, elle düzenleme.
 
 > Neden: Site herkese açık ve sahibi banka çalışanı; suç gruplarının doğrulanmamış iddialarını firma adıyla yayımlamak hem firmaya hem ona zarar verebilir.
 

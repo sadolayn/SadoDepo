@@ -59,7 +59,7 @@
     $("haber").innerHTML = H.length ? H.map(function (x) { return '<a class="hb" href="' + adres(x.u) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(x.t) + "</b><small>" + esc(x.s) + (x.d ? " · " + esc(ne(x.d)) : "") + "</small></a>"; }).join("") : '<div class="bosluk">Bugün siber güvenlik haberi yok.</div>';
     banka(DD);
     var g = DH && DH.guncelleme ? new Date(DH.guncelleme) : null;
-    $("dip").innerHTML = "Kaynak: <a href=\"https://www.kvkk.gov.tr/veri-ihlali-bildirimi\" target=\"_blank\" rel=\"noopener noreferrer\">KVKK veri ihlali bildirimleri</a> ve haber siteleri. Duyuru özetleri KVKK metnindeki bilgilerle sınırlıdır; haber başlıkları alıntıdır." +
+    $("dip").innerHTML = "Kaynak: <a href=\"https://www.kvkk.gov.tr/veri-ihlali-bildirimi\" target=\"_blank\" rel=\"noopener noreferrer\">KVKK veri ihlali bildirimleri</a> ve haber siteleri. Duyurunun ayrıntıları için kuruluş adına dokun, KVKK’nin sayfası açılır. Haber başlıkları alıntıdır." +
       (DK && DK.guncelleme ? " KVKK listesi son kontrol: " + esc(gunAd(DK.guncelleme)) + "." : "") +
       (g && !isNaN(g) ? " Haberler: " + g.getDate() + " " + AY[g.getMonth()] + " " + String(g.getHours()).padStart(2, "0") + "." + String(g.getMinutes()).padStart(2, "0") + "." : "");
   }
@@ -69,7 +69,7 @@
     $("kvkk").hidden = b.dataset.sek !== "kvkk"; $("haber").hidden = b.dataset.sek !== "haber"; $("bankalar").hidden = b.dataset.sek !== "bankalar";
     if (window.Rapor && Rapor.bolum) Rapor.bolum("siber-" + b.dataset.sek);
   });
-  // Dosyalar ayrı güncellenir (KVKK: günlük görev, haberler: otomatik adım); biri gelmezse öteki yine gösterilir.
+  // Dosyalar ayrı güncellenir (ikisi de otomatik adımla: kvkk.yml ve haberler.yml); biri gelmezse öteki yine gösterilir.
   function yukle() {
     var bos = function () { return null; };
     Promise.all([Ortak.json("data/siber_kvkk.json").catch(bos), Ortak.json("data/siber_haber.json").catch(bos), Ortak.json("data/siber_banka.json").catch(bos)]).then(function (r) {
