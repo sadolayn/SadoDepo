@@ -1,0 +1,44 @@
+name: KVKK erişim denemesi
+# Geçici: KVKK duyuru listesi GitHub'dan açılıyor mu? Yalnızca durum ve sayı yazdırır, hiçbir şey kaydetmez.
+on:
+  push:
+    branches: [deneme-kvkk]
+permissions:
+  contents: read
+jobs:
+  dene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - shell: python
+        run: |
+          import re, urllib.request, urllib.error, urllib.robotparser
+          UA = "SadoDepo/1.0 (+https://sadolayn.github.io/SadoDepo)"
+          KOK = "https://www.kvkk.gov.tr"
+          def al(yol):
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request(KOK + yol, headers={"User-Agent": UA}), timeout=30)
+                  return r.status, r.read().decode("utf-8", "replace"), r.geturl()
+              except urllib.error.HTTPError as e:
+                  return e.code, "", ""
+              except Exception as e:
+                  return type(e).__name__ + ": " + str(e)[:120], "", ""
+          d, metin, _ = al("/robots.txt")
+          print("robots.txt:", d, len(metin))
+          izin = d == 404
+          if d == 200:
+              if "<html" in metin.lower():
+                  print("robots.txt yerine HTML geldi")
+              rp = urllib.robotparser.RobotFileParser()
+              rp.parse(metin.splitlines())
+              izin = rp.can_fetch(UA, KOK + "/veri-ihlali-bildirimi") and rp.can_fetch(UA, KOK + "/Icerik/9296/x")
+          print("izin:", izin)
+          if izin:
+              d, s, son = al("/veri-ihlali-bildirimi")
+              nolar = sorted({int(n) for n in re.findall(r"/Icerik/(\d+)/", s)}, reverse=True)
+              print("liste:", d, "| boyut:", len(s), "| duyuru bağlantısı:", len(nolar), "| en yeni no:", nolar[:1])
+              print("9296 listede:", 9296 in nolar)
+              m = re.search(r"/Icerik/9296/[^\"'\s<>]+", s)
+              if m:
+                  d, s, _ = al(m.group(0))
+                  print("duyuru sayfası:", d, "| boyut:", len(s), "| metin var:", "ihlal" in s.lower())
