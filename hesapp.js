@@ -55,6 +55,16 @@ const nf = (n, d = 2) => (isFinite(n) ? n.toLocaleString("tr-TR", { maximumFract
 const rows = (id, list) => ($(id).innerHTML = list.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join(""));
 document.querySelectorAll('input[inputmode="decimal"]').forEach((i) => i.addEventListener("blur", () => { const n = num(i); if (i.value.trim() && Math.abs(n) >= 1000) i.value = n.toLocaleString("tr-TR", { maximumFractionDigits: 6 }); }));
 
+// ===== Maaş hesabının yasal oranları (23 Aralık 2026; hesap maas.js'te) =====
+// 2026: brüt asgari ücret 33.030 TL; ücret tarifesi GVK Genel Tebliği Seri No: 332; prim tavanı asgari ücretin 9 katı.
+// 2027: brüt asgari ücret 42.966 TL (Bakanlık açıklaması, 22 Aralık 2026). 2027 vergi dilimleri henüz açıklanmadı → dilim: null.
+// Dilimler Resmî Gazete'de yayımlanınca 2027'ye aynı biçimde yazılır: [[üst sınır, oran], …, [Infinity, oran]]; ay ay tablo kendiliğinden açılır.
+const MAAS = { sgk: 0.14, issizlik: 0.01, isverenSgk: 0.2175, isverenIssizlik: 0.02, damga: 0.00759 };
+const MAAS_YIL = {
+  2026: { asgari: 33030, tavanKat: 9, dilim: [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]] },
+  2027: { asgari: 42966, tavanKat: 9, dilim: null }
+};
+
 // ===== Hesap makinesi: kesirli (rasyonel) aritmetik, yuvarlama hatası yok =====
 const gcd = (a, b) => { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) [a, b] = [b, a % b]; return a || 1n; };
 const Q = (n, d = 1n) => { if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d); return { n: n / g, d: d / g }; };

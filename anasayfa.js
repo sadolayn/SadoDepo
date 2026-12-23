@@ -988,6 +988,7 @@ try {
 (function () {
   const GUN = 5;
   const YENI = [
+    ["💼", "Maaş Hesabı", "Hesaplamalar'da: brütten nete, netten brüte; 2026 ile 2027 yan yana", "hesap.html#maas", "2026-12-23"],
     ["🛡️", "Siber Nabız", "KVKK veri ihlali duyuruları ve günün siber güvenlik haberleri", "siber.html", "2026-12-16"],
     ["🏢", "Ticari Kazanç Hesabı", "Bankacılık'ta: bakiyeni ve oranı yaz, gecelik getiriyi gör", "banka.html#tkh", "2026-11-18"],
     ["📱", "Kolay Adres", "İşCep ipuçlarında: IBAN yerine cep numaranla para al", "isbank.html#iscep", "2026-11-18"],
@@ -1146,6 +1147,7 @@ try {
     ["Cetvel", "Hesaplamalar", "hesap.html#cetvel", "📏", "ölçü"],
     ["Mesafe Ölçme", "Hesaplamalar", "hesap.html#mesafe", "📐", "uzaklık"],
     ["Faiz Hesabı", "Hesaplamalar", "hesap.html#faiz", "💵", ""],
+    ["Maaş Hesabı", "Hesaplamalar", "hesap.html#maas", "💼", "brütten nete netten brüte asgari ücret net maaş bordro gelir vergisi dilimi sgk işveren maliyeti"],
     ["Tarih Hesabı", "Hesaplamalar", "hesap.html#tarih", "📆", "iki tarih arası gün ekle çıkar"],
     ["Yüzde, KDV & Tapu Harcı", "Hesaplamalar", "hesap.html#yuzde", "％", "ötv vergi tapu harcı"],
     ["Pratik Kısayollar", "Hesaplamalar", "hesap.html#klavye", "💡", "emoji alt kodu altgr klavye"],

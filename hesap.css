@@ -624,3 +624,28 @@ html[data-tema="acik"] .pGraf .pr { fill: rgba(30,150,95,.16); } html[data-tema=
 html[data-tema="acik"] .pl-f { background: #b57514; } html[data-tema="acik"] .pl-e { background: #d2462a; }
 html[data-tema="acik"] .pBilgi .rp, html[data-tema="acik"] .pk.dn .pkD { color: #1d7f52; } html[data-tema="acik"] .pBilgi .rn { color: #c23b20; } html[data-tema="acik"] .pk.up .pkD { color: #9a6a00; }
 @media (prefers-reduced-motion: reduce) { .pGraf .ciz, .pk { animation: none; stroke-dashoffset: 0; } .eSw:active { transform: none; } }
+
+/* ===== Maaş sekmesi (23 Aralık 2026): brütten nete, netten brüte. 13 sekme iki sıraya sığsın diye Enflasyon iki hücre kaplar ===== */
+#tabs [data-t="maas"] { --c: #e58fb0; }
+#tabs [data-t="enf"] { grid-column: span 2; letter-spacing: 0; }
+.tabs { grid-template-columns: repeat(14, 1fr); }
+@media (max-width: 719px) { .tabs { grid-template-columns: repeat(7, minmax(0, 1fr)); } #tabs { gap: 3px; padding: 4px; } }
+@media (max-width: 359px) { #tabs button { letter-spacing: -.6px; } }
+.msIki { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.msIki > div { min-width: 0; padding: 11px 12px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); }
+.msIki > div.yeni { background: rgba(224,162,79,.07); border-color: #3a2c14; }
+.msIki small { display: block; font-size: 12px; color: var(--muted); }
+.msIki b { display: block; margin-top: 3px; font-size: clamp(17px, 5.2vw, 24px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.msIki .yeni b { color: var(--accent); }
+.msFark { margin: 8px 2px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.msFark b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.msTab { margin-top: 10px; }
+.msTab table { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.msTab th, .msTab td { padding: 8px 0 8px 8px; border-top: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.msTab tr > :first-child { padding-left: 0; text-align: left; white-space: normal; font-weight: 500; color: var(--muted); }
+.msTab thead th { border-top: 0; padding-top: 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.msTab tr.net > * { color: var(--accent); font-weight: 800; }
+.msTab tr.guc > * { color: var(--ink); font-weight: 700; }
+.msTab tr.dus td { color: var(--ink); }
+.msUst { margin: -4px 0 0; }
+.msDip { margin: 0 2px 14px; }

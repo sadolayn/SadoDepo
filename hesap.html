@@ -45,6 +45,7 @@
       <button data-t="cetvel" data-yeni="cetvel3|2026-10-24|•"><b>📏</b>Cetvel</button>
       <button data-t="mesafe" data-yeni="t-mesafe|2026-10-17|•"><b>📐</b>Mesafe</button>
       <button data-t="faiz" data-yeni="t-faiz|2026-10-17|•"><b>💵</b>Faiz</button>
+      <button data-t="maas" data-yeni="t-maas|2026-12-23|•" title="Maaş hesabı: brütten nete, netten brüte"><b>💼</b>Maaş</button>
       <button data-t="tarih" data-yeni="t-tarih|2026-10-17|•"><b>📆</b>Tarih</button>
       <button data-t="yuzde" data-yeni="t-yuzde|2026-10-17|•"><b>％</b>Yüzde</button>
       <button data-t="klavye" data-yeni="t-klavye|2026-10-27|•"><b>💡</b>Pratik</button>
@@ -142,6 +143,26 @@
       <div class="warn" id="fWarn" hidden></div>
       <p class="hint" id="fNote"></p>
     </div>
+  </section>
+
+  <!-- ===== Maaş (23 Aralık 2026): brütten nete, netten brüte, işverene maliyet. Oranlar hesapp.js MAAS / MAAS_YIL, hesap maas.js ===== -->
+  <section class="panel" id="maas">
+    <div class="card">
+      <h2>💼 Maaş hesabı</h2>
+      <div class="seg" id="msYon"><button type="button" data-y="bn" class="on">Brütten nete</button><button type="button" data-y="nb">Netten brüte</button></div>
+      <label for="msT" id="msTL">Aylık brüt maaş</label><div class="field"><input id="msT" inputmode="decimal" placeholder="Örn. 75.000"><span>TL</span></div>
+      <div class="chips" id="msCip"><button type="button" data-v="asg" class="on">Asgari ücret</button><button type="button" data-v="50000">50.000</button><button type="button" data-v="75000">75.000</button><button type="button" data-v="100000">100.000</button></div>
+      <div class="msIki" id="msIki" aria-live="polite"></div>
+      <p class="msFark" id="msFark"></p>
+      <div class="msTab" id="msTab"></div>
+      <div class="warn" id="msUyari" hidden></div>
+    </div>
+    <div class="card">
+      <h2>📅 Yıl boyunca net maaş</h2>
+      <p class="hint msUst" id="msAyNot"></p>
+      <div class="msTab ay" id="msAy"></div>
+    </div>
+    <p class="hint msDip" id="msDip"></p>
   </section>
 
   <!-- ===== Tarih ===== -->
@@ -476,5 +497,6 @@
 <script src="yeni.js"></script>
 <script src="faizhatira.js"></script>
 <script src="enflasyon.js"></script>
+<script src="maas.js"></script>
 </body>
 </html>
