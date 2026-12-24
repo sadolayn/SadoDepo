@@ -236,7 +236,7 @@ const today = new Date(); today.setHours(12, 0, 0, 0);
 
 // ===== Faiz =====
 // TL mevduat stopajı (GVK geçici 67; CK 11444 ile 31.12.2026'ya kadar): 6 aya kadar %17,5 · 1 yıla kadar %15 · 1 yıldan uzun %10
-const STOPAJ = [[6, 17.5, "6 aya kadar (vadesiz dahil)"], [12, 15, "1 yıla kadar"], [Infinity, 10, "1 yıldan uzun"]];
+const STOPAJ = [[6, 17.5, "6 aya kadar (vadesiz dâhil)"], [12, 15, "1 yıla kadar"], [Infinity, 10, "1 yıldan uzun"]];
 const VADE = { kredi: [["Aylık", 30], ["3 aylık", 90], ["6 aylık", 180], ["Yıllık", 360], ["2 yıl", 720], ["3 yıl", 1080], ["5 yıl", 1800], ["10 yıl", 3600]],
   mevduat: [["32 gün", 32], ["45 gün", 45], ["60 gün", 60], ["90 gün", 90], ["180 gün", 180], ["1 yıl", "1y"], ["540 gün", 540]] };
 let fMod = "kredi", fTaxAuto = true;
@@ -332,7 +332,7 @@ function calcT() {
     ["Hafta", `${Math.floor(g / 7)} hafta ${g % 7} gün`],
     ["İş günü (başlangıç hariç)", `${c.w}${c.hf ? ` (${c.hf} yarım)` : ""}`],
     ["Hafta sonu / tatil", `${c.we} / ${c.h}`],
-    ["Başlangıç dahil sayılırsa", `${g + 1} gün`],
+    ["Başlangıç dâhil sayılırsa", `${g + 1} gün`],
     ["Saat / dakika", `${(g * 24).toLocaleString("tr-TR")} sa · ${(g * 1440).toLocaleString("tr-TR")} dk`],
   ]);
   let iw = new Date(b); while (isWE(iw) || isHol(iw)) iw = addD(iw, 1);
@@ -433,7 +433,7 @@ function otvOf(m, spec) {
   const d = spec.d.find(([lim]) => m <= lim), t = Math.max(m * d[1] / 100, spec.min || 0);
   return { o: d[1], t, min: spec.min && m * d[1] / 100 < spec.min };
 }
-// Vergiler dahil fiyattan geriye: her dilimi dene, tutarlı olanı al
+// Vergiler dâhil fiyattan geriye: her dilimi dene, tutarlı olanı al
 function fromGross(G, spec, k) {
   if (typeof spec === "number") { const m = G / (1 + k / 100) / (1 + spec / 100); return m; }
   let lo = 0, prev = 0;
@@ -458,8 +458,8 @@ function calcV() {
   if (!P) { $("vOut").textContent = "–"; rows("vRows", []); $("vBar").innerHTML = ""; return; }
   const m = vDir === "in" ? (opt.par ? P / (1 + k / 100 + spec / 100) : fromGross(P, spec, k)) : P;
   const ot = otvOf(m, spec), kdvM = opt.par ? m : m + ot.t, kdv = kdvM * k / 100, G = kdvM + kdv + (opt.par ? ot.t : 0), top = ot.t + kdv;
-  $("vDir").firstElementChild.textContent = opt.n ? "Fatura tutarı (vergiler dahil)" : "Vergiler dahil fiyat"; $("vDir").lastElementChild.textContent = opt.n ? "Vergisiz tüketim bedeli" : "Vergisiz fiyat";
-  $("vBigL").textContent = vDir === "in" ? `${tl(P, 0)} TL'nin içindeki vergiler` : "Vergiler dahil fiyat";
+  $("vDir").firstElementChild.textContent = opt.n ? "Fatura tutarı (vergiler dâhil)" : "Vergiler dâhil fiyat"; $("vDir").lastElementChild.textContent = opt.n ? "Vergisiz tüketim bedeli" : "Vergisiz fiyat";
+  $("vBigL").textContent = vDir === "in" ? `${tl(P, 0)} TL'nin içindeki vergiler` : "Vergiler dâhil fiyat";
   $("vOut").textContent = tl(vDir === "in" ? top : G) + " TL";
   $("vBar").innerHTML = `<i class="va" style="width:${m / G * 100}%"></i><i class="vo" style="width:${ot.t / G * 100}%"></i><i class="vk" style="width:${kdv / G * 100}%"></i>`;
   rows("vRows", [
@@ -468,11 +468,11 @@ function calcV() {
     ...(ot.t && !opt.par ? [[`KDV matrahı (fiyat + ${L})`, tl(kdvM) + " TL"]] : []),
     [`KDV (%${k})`, tl(kdv) + " TL"],
     ["Vergiler toplamı", tl(top) + " TL"],
-    ["Vergiler dahil fiyat", tl(G) + " TL"],
+    ["Vergiler dâhil fiyat", tl(G) + " TL"],
     ["Fiyatın vergi payı", "%" + nf(top / G * 100, 1)],
   ]);
   $("vNote").innerHTML = `<span class="vleg"><span><i style="background:#6f6a62"></i>Ürün</span><span><i style="background:#ef6a4c"></i>${L}</span><span><i style="background:#e0a24f"></i>KDV</span></span>` +
-    (opt.n ? opt.n + " Oranlar Ekim 2026 itibarıyla." : manual ? "" : `${ot.t ? "KDV, ÖTV eklenmiş fiyat üzerinden alınır. " : ""}${typeof spec === "number" || !ot.t ? "" : "ÖTV dilimi vergisiz fiyata (matraha) göre belirlenir. "}Oranlar Ekim 2026 itibarıyla güncel; Cumhurbaşkanı kararıyla değişebilir.${c === "oto" || c === "ev" ? " Engelli, ticari ve özel indirimler dahil değildir." : ""}`);
+    (opt.n ? opt.n + " Oranlar Ekim 2026 itibarıyla." : manual ? "" : `${ot.t ? "KDV, ÖTV eklenmiş fiyat üzerinden alınır. " : ""}${typeof spec === "number" || !ot.t ? "" : "ÖTV dilimi vergisiz fiyata (matraha) göre belirlenir. "}Oranlar Ekim 2026 itibarıyla güncel; Cumhurbaşkanı kararıyla değişebilir.${c === "oto" || c === "ev" ? " Engelli, ticari ve özel indirimler dâhil değildir." : ""}`);
 }
 vSubUI(); calcV();
 

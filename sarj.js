@@ -122,7 +122,7 @@
     cip([`🛣️ +${nf(km, 0)} km`, `⚡ ${nf(eBat)} kWh`, isFinite(yuzKm) ? `💵 100 km ${tl0(yuzKm)}` : null]);
     satir("sjRows", [
       ["Bataryaya girecek enerji", nf(eBat) + " kWh"],
-      [dc ? "İstasyondan çekilecek (kayıp dahil)" : "Şebekeden çekilecek (kayıp dahil)", nf(eSeb) + " kWh"],
+      [dc ? "İstasyondan çekilecek (kayıp dâhil)" : "Şebekeden çekilecek (kayıp dâhil)", nf(eSeb) + " kWh"],
       ["Kazanılan menzil", "≈ " + nf(km, 0) + " km"],
       ["Şarj gücü", `${nf(P)} kW` + (guc > arMax ? ` <small>(araç en çok ${nf(arMax)} kW alır)</small>` : "")],
       isFinite(yuzKm) ? ["100 km maliyeti", tl(yuzKm), "toplam"] : null,
@@ -198,7 +198,7 @@
       isFinite(benzin) ? ["Km başı benzin", tl(benzin / km)] : ["⛽ Yıllık benzin", "<small>tüketim ve yakıt fiyatını yaz</small>"],
       ok ? ["5 yılda (fiyatlar aynı kalırsa)", tl0(fark * 5), "toplam"] : null,
     ]);
-    uyar(""); $("sjNote").textContent = "Bugünkü fiyatlarla yaklaşık hesaptır; fiyatlar değiştikçe sonuç değişir. Bakım, sigorta ve vergi farkları dahil değildir. Ev şarjında %12, DC'de %5 şarj kaybı eklendi.";
+    uyar(""); $("sjNote").textContent = "Bugünkü fiyatlarla yaklaşık hesaptır; fiyatlar değiştikçe sonuç değişir. Bakım, sigorta ve vergi farkları dâhil değildir. Ev şarjında %12, DC'de %5 şarj kaybı eklendi.";
   }
 
   function hesapla() {

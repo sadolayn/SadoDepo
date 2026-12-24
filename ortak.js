@@ -37,7 +37,7 @@
     if (document.body) go(); else document.addEventListener("DOMContentLoaded", go);
   }
 
-  // Hareket azaltma (22 Kasım 2026): telefonda "Animasyonları kaldır" ayarı açıksa her sayfada (oyunlar dahil) hareketler anında biter.
+  // Hareket azaltma (22 Kasım 2026): telefonda "Animasyonları kaldır" ayarı açıksa her sayfada (oyunlar dâhil) hareketler anında biter.
   // Süre 0 değil 0,01 ms: animasyon/geçiş bitişini (animationend, transitionend) bekleyen oyunlar da akmaya devam eder.
   // Kayan yazılar bu kuralın dışında (23 Kasım 2026): bilgisayarda "animasyon efektleri" kapalıyken de yavaşça kaymaya devam eder,
   // üstüne gelince ya da dokununca durur (ana sayfa .kySer ve .ysSer, İş Bankası Gündemi .jt-r). Alttaki canlı kur bandı gölge DOM içinde, bu kural ona ulaşmaz.

@@ -256,7 +256,7 @@ const ONE = [
   { ic: "🛒", kisa: "Market", ad: "Market alışverişi", re: /market|migros|carrefour|a101|şok|bim|getir/i, rehber: "Market kampanyaları ay başında yenilenebilir; birçok kampanyada katılım gerekebilir." },
   { ic: "📱", kisa: "Elektronik", ad: "Elektronik & teknoloji", re: /mediamarkt|samsung|apple|teknosa|vatan|elektronik|telefon|bilgisayar/i, rehber: "Telefon, bilgisayar ve beyaz eşyada MaxiPuan ve taksit fırsatları sık gelir; büyük alışverişten önce buraya bak.", tum: "https://www.maximum.com.tr/kampanyalar/elektronik-kampanyalari", tumAd: "Elektronik kampanyaları" },
   { ic: "🎓", kisa: "Eğitim", ad: "Eğitim · özel okul & dershane", re: /eğitim|egitim|okul|dershane|kurs|üniversite/i, sezon: [7, 8, 9, 0, 1],
-    sonra: "Özel okul ödemelerinde İş Bankası dönem dönem taksit kampanyaları yapıyor; güncel olanlar aşağıda listelenir. Hangi okulların dahil olduğu kampanya sayfasındaki listede yazar.",
+    sonra: "Özel okul ödemelerinde İş Bankası dönem dönem taksit kampanyaları yapıyor; güncel olanlar aşağıda listelenir. Hangi okulların dâhil olduğu kampanya sayfasındaki listede yazar.",
     rehber: "Eğitim ödemelerinde ilave taksit: Aralık 2026 kampanyasında Maximum anlaşmalı seçili eğitim kurumlarında Maximum özellikli kredi kartlarıyla yapılan 2–9 taksitli işlemlere <b>3 ilave taksit</b> ekleniyor (1–31 Aralık 2026). İlave taksit, işlem sırasında POS'ta kurum tarafından seçilmelidir. Kurum listesi, geçerli kartlar ve koşullar kampanya sayfasında.", link: "https://www.isbank.com.tr/kampanyalar/egitim-odemelerinize-ilave-taksit-firsati", bitis: "2026-12-31" },
   { ic: "🇹🇷", kisa: "TROY", ad: "TROY özellikli kartlar", re: /\btroy\b(?!\s*apple)/i, sonra: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir.", rehber: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler var: örneğin D&R'da 1.000 TL ve üzeri alışverişe <b>200 TL indirim</b>, toplamda 1.000 TL'ye kadar (25 Kasım – 31 Aralık 2026). Kapsam dışı mağazalar ve koşullar kampanya sayfasında.", link: "https://www.maximum.com.tr/kampanyalar/is-bankasi-troy-kartina-drcomtr-ve-dr-mobilde-indirim-firsati", bitis: "2026-12-31" },
   { ic: "🎂", kisa: "25. yıl", ad: "Maximum 25. yıla özel", re: /25\.?\s?yıl/i, rehber: "Maximum 2026'da 25. yaşını kutluyor. Yıl boyunca \"25. yıla özel\" MaxiPuan, indirim ve taksit kampanyaları çıkıyor; yenileri listeye eklendikçe burada görünür." },
@@ -409,7 +409,7 @@ function blackHtml() {
       <ul>
         <li>✈️ MaxiMil kazanımı varlığa göre artar (market, akaryakıt, seyahat, restoran, e-ticaret)</li>
         <li>🛋️ Havalimanı lounge ayrıcalığı ve <b>Fast Track</b> ile hızlı geçiş</li>
-        <li>🅿️ Otoparklarda indirim (havalimanları dahil)</li>
+        <li>🅿️ Otoparklarda indirim (havalimanları dâhil)</li>
         <li>🛡️ Alışveriş sigortası</li>
         <li>🌍 Bilet ve konaklama kartla ödenirse yurt dışı seyahat sigortası (limitler kart sayfasında)</li>
         <li>🧭 Seyahat, restoran ve etkinlik için bilgi-organizasyon servisi</li>
@@ -908,7 +908,7 @@ function renderKampanyalar() {
   const V0 = KH[kKay][kSeg], kayp = V0.toplam - L.length, biten = (V0.kategoriler || []).reduce((a, c) => a + (c.biten || 0), 0);
   govde = () => sag + (acil ? `<div class="alarm">⏰ <b>${acil} kampanya</b> 3 gün içinde bitiyor!</div>` : "")
     + (liste.length ? liste.map((k) => kKart(k, renk)).join("") : '<div class="empty">Bu seçimde şu an kampanya yok.</div>')
-    + (kayp > 0 && !kNe && !kNere && !kKim ? `<p class="note" style="text-align:center">${kayDom}'de ${V0.toplam} yazıyor: ${biten && biten >= kayp ? `<b>${L.length} güncel</b> + ${kayp} süresi bitmiş kampanya. Sitedeki sayılara "Bu Kampanya Sona Ermiştir" yazan eski kampanyalar da dahil; burada yalnızca güncel olanlar var.` : `burada <b>${L.length}</b> farklı kampanya var. Aynı kampanyaya giden kartlar burada bir kez sayılır, bitiş günü geçenler de listeden düşer; fark bundan.`}</p>` : "") + tumLink;
+    + (kayp > 0 && !kNe && !kNere && !kKim ? `<p class="note" style="text-align:center">${kayDom}'de ${V0.toplam} yazıyor: ${biten && biten >= kayp ? `<b>${L.length} güncel</b> + ${kayp} süresi bitmiş kampanya. Sitedeki sayılara "Bu Kampanya Sona Ermiştir" yazan eski kampanyalar da dâhil; burada yalnızca güncel olanlar var.` : `burada <b>${L.length}</b> farklı kampanya var. Aynı kampanyaya giden kartlar burada bir kez sayılır, bitiş günü geçenler de listeden düşer; fark bundan.`}</p>` : "") + tumLink;
   yaz(govde());
 }
 // Arama: üç kaynakta, bireysel ve ticaride birden; başlık, açıklama ve gruplarda geçen her kampanya
@@ -1674,7 +1674,7 @@ const gzBas = (t) => { const h = String(t || "").replace(/[^A-Za-zÇĞİÖŞÜç
   const k = trKucuk(t).replace(/(?<!\p{L})(iş bankası|işcep|türkiye|istanbul|ssk|bağ-kur|tl)(?!\p{L})/gu, (w) => ({ "iş bankası": "İş Bankası", işcep: "İşCep", türkiye: "Türkiye", istanbul: "İstanbul", ssk: "SSK", "bağ-kur": "Bağ-Kur", tl: "TL" }[w] || w));
   return k.replace(/(^|[.!?]\s+)(\S)/g, (m, a, c) => a + c.toLocaleUpperCase("tr-TR")); };
 const GZ_GIT = { "Dijital": "💡 Dijital haberler", "👔 Atamalar": "👔 Üst düzey atamalar" };
-// "👔 Atamalar" sekmesi: seçilmiş haberlerden (KAP dahil) ve saatlik haber akışından atama haberleri, yeniden eskiye
+// "👔 Atamalar" sekmesi: seçilmiş haberlerden (KAP dâhil) ve saatlik haber akışından atama haberleri, yeniden eskiye
 function atamaListe() {
   const A = all.filter((h) => ATAMA.test(trKucuk(h.baslik + " " + (h.ozet || ""))));
   const gor = new Set(A.map((h) => h.url));
@@ -1991,7 +1991,7 @@ const TARIH = [
   ["1997", "Bankanın \"İlklerimiz\" sayfasına göre Türkiye'nin ilk internet şubesini kullanıma açtı."],
   ["Mayıs 1998", "Hazine'nin elindeki %12,3'lük pay halka arz edildi."],
   ["2000", "Genel müdürlük Ankara'dan İstanbul Levent'teki İş Kuleleri'ne taşındı."],
-  ["Ulus, Ankara", "Bankanın Ulus'taki tarihi genel müdürlük binası bugün İktisadi Bağımsızlık Müzesi olarak ziyaret edilebiliyor."],
+  ["Ulus, Ankara", "Bankanın Ulus'taki tarihî genel müdürlük binası bugün İktisadi Bağımsızlık Müzesi olarak ziyaret edilebiliyor."],
   ["2007", "Mobil bankacılık uygulaması İşCep yayına girdi."],
   ["2012", "Yurt dışındaki ilk Bankamatik, Irak'taki Erbil Şubesi'nde kuruldu."],
   ["2012", "Türkiye'nin ilk QR kodlu ödeme sistemi Parakod'u hayata geçirdi."],

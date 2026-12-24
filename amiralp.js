@@ -1,7 +1,7 @@
 // ===== Amiral Battı · Sadolayn'a karşı (8 Kasım 2026) =====
-// Kurallar: 10×10 deniz, 5 gemi (5-4-3-3-2), gemiler birbirine değemez (çapraz dahil). Vuran bir daha atar.
+// Kurallar: 10×10 deniz, 5 gemi (5-4-3-3-2), gemiler birbirine değemez (çapraz dâhil). Vuran bir daha atar.
 // Zorluk: Kolay rastgele atar ve vurduğu gemiyi bazen yarım bırakır; Orta dama deseniyle tarar, vurduğunu kovalar;
-// Zor kalan filonun binlerce olası dizilişini (değmeme kuralı, ıska, isabet, batan gemiler dahil) örnekleyip en olası kareye atar.
+// Zor kalan filonun binlerce olası dizilişini (değmeme kuralı, ıska, isabet, batan gemiler dâhil) örnekleyip en olası kareye atar.
 // Yıldız: Kolay 50 · Orta 100 · Zor 200; kazanırsan 2 katı. Oyun her hamlede "amOyun" anahtarına kaydedilir.
 (function () {
   "use strict";
@@ -17,7 +17,7 @@
 
   // ---------- Motor (DOM'suz) ----------
   function hucreler(g) { const o = []; for (let k = 0; k < g.n; k++) o.push(g.yatay ? g.r * N + g.c + k : (g.r + k) * N + g.c); return o; }
-  function hale(cells) { // çevre kareleri (çapraz dahil), geminin kendisi hariç
+  function hale(cells) { // çevre kareleri (çapraz dâhil), geminin kendisi hariç
     const s = new Set(cells), o = [];
     for (const i of cells) { const r = (i / N) | 0, c = i % N;
       for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) { const rr = r + dr, cc = c + dc; if (rr < 0 || cc < 0 || rr >= N || cc >= N) continue; const j = rr * N + cc; if (!s.has(j)) { s.add(j); o.push(j); } } }

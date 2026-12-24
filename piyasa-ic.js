@@ -293,7 +293,7 @@ function renderBasket() {
   BA.forEach((a) => {
     $("r_" + a.k).value = S.w[a.k] || 0; $("n_" + a.k).value = S.w[a.k] || 0;
     const w = (Number(S.w[a.k]) || 0) + (a.k === "try" ? kalan : 0);
-    $("m_" + a.k).textContent = w ? tl(amt * w / Math.max(100, sumAll)) + (a.k === "try" && kalan ? " (kalan dahil)" : "") : "";
+    $("m_" + a.k).textContent = w ? tl(amt * w / Math.max(100, sumAll)) + (a.k === "try" && kalan ? " (kalan dâhil)" : "") : "";
   });
   if (!amt) { $("bres").innerHTML = '<div class="note" style="text-align:center;padding:16px 0">Tutar gir.</div>'; return; }
   // Oranlar %100'den azsa kalan kısım TL olarak durur (ölçeklenmez); fazlaysa %100'e ölçeklenir

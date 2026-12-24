@@ -320,7 +320,7 @@ function stuckModal(force) {
   const kalan = 52 - S.found.reduce((a, f) => a + f.length, 0);
   window.Rapor && Rapor.oyun("solitaire", false);
   $("modal").innerHTML = `<div class="moon">🧩</div><h2>Hamle kalmadı</h2>
-    <p>Destedeki kartlar da dahil oynanabilecek bir kart yok; desteyi boşuna çevirmene gerek yok.${kalan < 52 ? `<br><b style="color:var(--accent)">${52 - kalan}</b> kartı bitişe taşıdın 👏` : ""}</p>
+    <p>Destedeki kartlar da dâhil oynanabilecek bir kart yok; desteyi boşuna çevirmene gerek yok.${kalan < 52 ? `<br><b style="color:var(--accent)">${52 - kalan}</b> kartı bitişe taşıdın 👏` : ""}</p>
     <button class="btn" id="stNew">Yeni oyun</button>
     <button class="btn ghost" id="stUndo">↩️ Birkaç hamle geri al</button>
     <button class="btn ghost" id="stLook">Masaya bakayım</button>${CIKIS()}`;
@@ -405,7 +405,7 @@ function render() {
   const gap = Math.max(3, Math.round(W * 0.009));
   const cw = Math.floor((W - gap * 6) / 7);
   const ch = Math.round(cw * 1.5);
-  document.body.style.setProperty("--cw", cw + "px"); // kart yüzü bu boya göre çizilir (uçan kart dahil)
+  document.body.style.setProperty("--cw", cw + "px"); // kart yüzü bu boya göre çizilir (uçan kart dâhil)
   const x = (i) => i * (cw + gap);
   const topY = 2, tabY = topY + ch + Math.round(ch * 0.2);
   const seen = new Set();

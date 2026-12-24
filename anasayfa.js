@@ -1123,9 +1123,9 @@ try {
 })();
 } catch (e) { console.error("anasayfa: Bölgem'de son bakılan yer varsa satırın açıklamasında görünür (yaln", e); }
 
-// ---- Ana sayfa: anlık arama (alt başlıklar dahil) + Tüm araçlar A-Z + Fa (eski satır 2311) ----
+// ---- Ana sayfa: anlık arama (alt başlıklar dâhil) + Tüm araçlar A-Z + Fa (eski satır 2311) ----
 try {
-/* Ana sayfa: anlık arama (alt başlıklar dahil) + Tüm araçlar A-Z + Favorilerim (en fazla 8, yalnızca bu cihazda saklanır)
+/* Ana sayfa: anlık arama (alt başlıklar dâhil) + Tüm araçlar A-Z + Favorilerim (en fazla 8, yalnızca bu cihazda saklanır)
    Yeni bir sekme/bölüm eklenince ALT listesine bir satır eklemek yeter: [başlık, ana bölüm, adres, simge, ek arama kelimeleri] */
 (function () {
   var nav = document.querySelector("nav.mn"); if (!nav) return;
@@ -1342,7 +1342,7 @@ try {
   }, true);
   ciz();
 })();
-} catch (e) { console.error("anasayfa: Ana sayfa: anlık arama (alt başlıklar dahil) + Tüm araçlar A-Z + Fa", e); }
+} catch (e) { console.error("anasayfa: Ana sayfa: anlık arama (alt başlıklar dâhil) + Tüm araçlar A-Z + Fa", e); }
 
 // ---- C düzeni kutucukları (15 Kasım 2026). Veriler sitenin kendi dosyala (eski satır 2529) ----
 try {
@@ -1367,7 +1367,7 @@ try {
   var hs = function (d) { return d.getDay() === 0 || d.getDay() === 6; };
   var izin = function (d) { return hs(d) || !!TAM[ymd(d)]; };
 
-  // Çeyrek: kalan iş günü (bugün dahil). Arife yarım gündür, 0,5 sayılır (22 Kasım 2026; Açılış kartındaki çeyrek sayısıyla aynı)
+  // Çeyrek: kalan iş günü (bugün dâhil). Arife yarım gündür, 0,5 sayılır (22 Kasım 2026; Açılış kartındaki çeyrek sayısıyla aynı)
   var ay = bugun.getMonth(), cb = new Date(bugun.getFullYear(), ay - ay % 3, 1), cs = new Date(bugun.getFullYear(), ay - ay % 3 + 3, 0), top = 0, kal = 0;
   for (var x = new Date(cb); x <= cs; x = ekle(x, 1)) if (!izin(x)) { var dg = ARIFE[ymd(x)] ? 0.5 : 1; top += dg; if (x >= bugun) kal += dg; }
   $("cyN").innerHTML = tr(kal, kal % 1 ? 1 : 0) + "<small>gün</small>";

@@ -100,7 +100,7 @@ const dayTotal = (k, pid) => (D.days[k] && D.days[k][pid]) || 0;
 // ================= Hesap motoru =================
 // Faz: "gecmis" (çeyrek bitti), "gelecek" (başlamadı), "simdi"
 function phase() { if (qEnd() < today) return "gecmis"; if (new Date(qy, qn * 3, 1, 12) > today) return "gelecek"; return "simdi"; }
-// Zaman: tamamlanan iş günü (bugün hariç), bugünün değeri, kalan (bugün dahil)
+// Zaman: tamamlanan iş günü (bugün hariç), bugünün değeri, kalan (bugün dâhil)
 function timeInfo() {
   let total = 0, past = 0, left = 0;
   eachQuarterDay((d) => { const w = workVal(d); total += w; if (keyOf(d) < TK) past += w; else left += w; });
@@ -162,7 +162,7 @@ function stats(p) {
   const timeFrac = T.total ? elapsed / T.total : 0;
   const planNow = tgt * timeFrac;
   const pct = tgt ? (done / tgt) * 100 : 0;
-  // Gereken tempo: kalan hedef / kalan iş günü (bugün dahil)
+  // Gereken tempo: kalan hedef / kalan iş günü (bugün dâhil)
   const rest = Math.max(0, tgt - before);
   const perDay = ph === "simdi" && T.left > 0 ? rest / T.left : 0;
   const todayNeed = ph === "simdi" && T.todayWork ? Math.max(0, Math.ceil(perDay * T.todayWork - 1e-9) - todayDone) : 0;

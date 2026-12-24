@@ -49,9 +49,9 @@ function calcBCH() {
     ["Günlük maliyet", tl(g ? top / g : 0)],
     ["Dönem sonu borç", tl(P + top), "total"],
     ["Aylık faiz karşılığı", pct(aylik)],
-    ["Yıllık efektif maliyet (vergiler dahil)", pct(efektif)],
+    ["Yıllık efektif maliyet (vergiler dâhil)", pct(efektif)],
   ]);
-  bchOzet = P ? ozetMetni("BCH ROTATİF KREDİ ÖZETİ", [[`Kullanılan tutar: ${tl(P)}`, `Kullanım süresi: ${g} gün (gün esası ${esas})`, `Yıllık faiz oranı: ${pct(ry * 100)}`], [`Faiz: ${tl(faiz)}`, `BSMV (${pct(bsmv * 100)}): ${tl(vB)}`, ...(vK ? [`KKDF (${pct(kkdf * 100)}): ${tl(vK)}`] : []), `Toplam maliyet: ${tl(top)}`, `Dönem sonu borç: ${tl(P + top)}`], [`Aylık faiz karşılığı: ${pct(aylik)}`, `Yıllık efektif maliyet (vergiler dahil): ${pct(efektif)}`]]) : "";
+  bchOzet = P ? ozetMetni("BCH ROTATİF KREDİ ÖZETİ", [[`Kullanılan tutar: ${tl(P)}`, `Kullanım süresi: ${g} gün (gün esası ${esas})`, `Yıllık faiz oranı: ${pct(ry * 100)}`], [`Faiz: ${tl(faiz)}`, `BSMV (${pct(bsmv * 100)}): ${tl(vB)}`, ...(vK ? [`KKDF (${pct(kkdf * 100)}): ${tl(vK)}`] : []), `Toplam maliyet: ${tl(top)}`, `Dönem sonu borç: ${tl(P + top)}`], [`Aylık faiz karşılığı: ${pct(aylik)}`, `Yıllık efektif maliyet (vergiler dâhil): ${pct(efektif)}`]]) : "";
 }
 let bchOzet = "";
 
@@ -329,11 +329,12 @@ function addMonthsC(d, m) { // ay sonunu aşarsa ayın son günü
 }
 const shortD = (d) => d.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit", year: "numeric" });
 let tIlkManual = false, tkSummary = "";
-// BDDK (13.02.2025, 11152 sayılı karar) ihtiyaç kredisi azami vadeleri; yapılandırmalarda da geçerli
-const tkMaxVade = (P) => (P <= 125000 ? 36 : P <= 250000 ? 24 : 12);
+// BDDK (17.12.2026, 11620 sayılı karar) ihtiyaç kredisi azami vadeleri: 250.000 TL ve altı 36 ay, üzeri 24 ay; yapılandırmalarda da geçerli
+// (24 Aralık 2026'ya kadar 13.02.2025 tarihli 11152 sayılı karardaki 125.000 / 250.000 TL → 36 / 24 / 12 ay kademeleri kullanılıyordu)
+const tkMaxVade = (P) => (P <= 250000 ? 36 : 24);
 const tkVadeUyari = (P, n) => {
   const m = tkMaxVade(P);
-  return n > m ? `⚠️ <b>Vade sınırı:</b> ${P <= 125000 ? "125.000 TL'ye kadar" : P <= 250000 ? "125.000 – 250.000 TL arası" : "250.000 TL üzeri"} ihtiyaç kredilerinde azami vade <b>${m} ay</b> (BDDK). Hesap bilgi amaçlı yapıldı.` : "";
+  return n > m ? `⚠️ <b>Vade sınırı:</b> ${P <= 250000 ? "250.000 TL ve altındaki" : "250.000 TL'nin üzerindeki"} ihtiyaç kredilerinde azami vade <b>${m} ay</b> (BDDK, 17.12.2026 tarihli 11620 sayılı karar). Hesap bilgi amaçlı yapıldı.` : "";
 };
 // Plan dönemleri: per = [{d, fac, g}] — fac: ay oranı (tam ay = 1), g: gösterilen gün
 // Taksit, kırık dönem dikkate alınmadan standart eşit taksit formülüyle bulunur.
@@ -403,7 +404,7 @@ function calcTK() {
   let tF = 0, tB = 0, tK = 0, toplam = 0;
   plan.forEach((x) => { tF += x.f; tK += x.kk; tB += x.bs; toplam += x.t; });
   $("t_plan").innerHTML = planHead + plan.map((x, j) => planRow(x, j + 1)).join("") + planTot(plan);
-  // Yıllık maliyet oranı: masraf dahil, gerçek günlerle iç verim oranı
+  // Yıllık maliyet oranı: masraf dâhil, gerçek günlerle iç verim oranı
   const net = P - ucret;
   const cum = []; per.reduce((a, x, j) => (cum[j] = a + x.fac), 0);
   const irr = (net) => { const pv = (m) => plan.reduce((a, x, j) => a + x.t / Math.pow(1 + m, cum[j]), 0);
@@ -446,16 +447,16 @@ function calcTK() {
     ["Toplam KKDF", tl(tK)],
     ["Toplam BSMV", tl(tB)],
     ["Toplam vergi ve fon", tl(tK + tB)],
-    ["Aylık efektif faiz (vergiler dahil)", pct(i * 100)],
+    ["Aylık efektif faiz (vergiler dâhil)", pct(i * 100)],
     ["Yıllık maliyet oranı (ücretler hariç)", pct((Math.pow(1 + aylikSade, 12) - 1) * 100)],
-    ["Yıllık maliyet oranı (ücretler dahil)", pct((Math.pow(1 + aylikMaliyet, 12) - 1) * 100)],
+    ["Yıllık maliyet oranı (ücretler dâhil)", pct((Math.pow(1 + aylikMaliyet, 12) - 1) * 100)],
   ]);
   calcAO({ per, P, r, n, bsmv, kkdf, taksit, bas, dues, plan });
 }
 
 // Ara ödeme (tarihli)
 let aoTManual = false, ysTManual = false, ysRManual = false;
-// İşlem günündeki durum: ödenmiş taksit, kalan anapara, işlemiş faiz (gün/30, KKDF+BSMV dahil)
+// İşlem günündeki durum: ödenmiş taksit, kalan anapara, işlemiş faiz (gün/30, KKDF+BSMV dâhil)
 function tkState(c, at) {
   const { r, n, bsmv, kkdf, bas, dues, plan, P } = c;
   if (!at || dayDiff(bas, at) <= 0) return { err: "Tarih kullandırım tarihinden sonra olmalı." };
@@ -520,7 +521,7 @@ function calcAO(c) {
       ["Faiz tasarrufu", tl(eski - X - sumT(p)), "pos"],
     ]);
     $("ao_plan").innerHTML = planHead + p.map((x, j) => planRow(x, f0 + j + 1)).join("") + planTot(p);
-    $("ao_note").textContent = (st.onDue ? "Ara ödeme taksit gününe denk geldi: o günün taksidi ödenmemiş sayıldı, faizi ara ödemeden kapatıldı ve yeni plan bir sonraki taksit gününden başlar. " : "") + "Ara ödeme önce işlemiş faizi (gün/30, KKDF+BSMV dahil) kapatır, kalanı anaparadan düşer. Yeni planın ilk taksidi, ara ödeme gününden taksit gününe kadar olan günlerin faiziyle hesaplanır.";
+    $("ao_note").textContent = (st.onDue ? "Ara ödeme taksit gününe denk geldi: o günün taksidi ödenmemiş sayıldı, faizi ara ödemeden kapatıldı ve yeni plan bir sonraki taksit gününden başlar. " : "") + "Ara ödeme önce işlemiş faizi (gün/30, KKDF+BSMV dâhil) kapatır, kalanı anaparadan düşer. Yeni planın ilk taksidi, ara ödeme gününden taksit gününe kadar olan günlerin faiziyle hesaplanır.";
   })();
 
   // ---- Yapılandırma
@@ -557,7 +558,7 @@ function calcAO(c) {
     ]);
     $("ys_plan").innerHTML = planHead + p.map((x, j) => planRow(x, j + 1)).join("") + planTot(p);
     const yw = tkVadeUyari(BC, yn).replace(" ihtiyaç kredilerinde", " yapılandırmalarda");
-    $("ys_note").innerHTML = (yw ? `<span style="color:#ef8a5d">${yw}</span><br>` : "") + (eksik ? `Peşin tutar en az işlemiş faiz + vergiler (${tl(acc)}) kadar olmalı; hesap bu tutarla yapıldı. ` : "") + "Peşin tutar önce işlemiş faizi kapatır, kalanı anaparadan düşer. Yeni planın ilk taksidi bir sonraki taksit günüdür. Yapılandırmada alınabilecek ücretler dahil değildir.";
+    $("ys_note").innerHTML = (yw ? `<span style="color:#ef8a5d">${yw}</span><br>` : "") + (eksik ? `Peşin tutar en az işlemiş faiz + vergiler (${tl(acc)}) kadar olmalı; hesap bu tutarla yapıldı. ` : "") + "Peşin tutar önce işlemiş faizi kapatır, kalanı anaparadan düşer. Yeni planın ilk taksidi bir sonraki taksit günüdür. Yapılandırmada alınabilecek ücretler dâhil değildir.";
   })();
 }
 
@@ -701,7 +702,7 @@ function calcKonut() {
   $("k2_plan").innerHTML = html;
   $("k2_mplan").innerHTML = "<tr><th>#</th><th>Tarih</th><th>Gün</th><th>Taksit</th><th>Anapara</th><th>Faiz</th><th>Kalan</th></tr>" +
     plan.map((x, j) => `<tr><td>${j + 1}</td><td>${shortD(x.d)}</td><td>${x.g}</td><td>${fmt2(x.t)}</td><td>${fmt2(x.ana)}</td><td>${fmt2(x.f)}</td><td>${fmt2(x.bal)}</td></tr>`).join("") + `<tr style="font-weight:700"><td></td><td>Toplam</td><td></td><td>${fmt2(toplam)}</td><td>${fmt2(P)}</td><td>${fmt2(tF)}</td><td></td></tr>`;
-  // Masraf dahil yıllık maliyet oranı (gerçek dönemlerle)
+  // Masraf dâhil yıllık maliyet oranı (gerçek dönemlerle)
   const cum = []; per.reduce((a, x, j) => (cum[j] = a + x.fac), 0);
   const net = P - tahsis - masraf;
   const pv = (m) => plan.reduce((a, x, j) => a + x.t / Math.pow(1 + m, cum[j]), 0);
@@ -716,7 +717,7 @@ function calcKonut() {
     ["Tahsis ücreti", tl(tahsis)],
     ...(masraf ? [["Diğer masraf", tl(masraf)]] : []),
     ["Hesaba geçecek tutar", tl(P - tahsis - masraf)],
-    ["Yıllık maliyet oranı (masraf dahil)", pct((Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100)],
+    ["Yıllık maliyet oranı (masraf dâhil)", pct((Math.pow(1 + (lo + hi) / 2, 12) - 1) * 100)],
   ]);
   $("k2s_taksit").textContent = tl(R2(taksit));
   $("k2s_ilk").textContent = `${n} ay · ${n % 12 ? nfx(n / 12) : n / 12} yıl` + (ilkF ? ` · ilk taksit ${tl(plan[0].t)}` : "");
@@ -839,7 +840,7 @@ function calcTasit() {
     ["Hesaba geçecek", tl(P - ucret), "total"],
   ]);
   const i = r * (1 + bsmv + kkdf);
-  rows("ta_prows", [["Toplam faiz", tl(tF)], ["Toplam KKDF", tl(tK)], ["Toplam BSMV", tl(tB)], ["Toplam vergi ve fon", tl(tK + tB)], ["Aylık efektif faiz (vergiler dahil)", pct(i * 100)]]);
+  rows("ta_prows", [["Toplam faiz", tl(tF)], ["Toplam KKDF", tl(tK)], ["Toplam BSMV", tl(tB)], ["Toplam vergi ve fon", tl(tK + tB)], ["Aylık efektif faiz (vergiler dâhil)", pct(i * 100)]]);
   $("ta_plan").innerHTML = planHead + plan.map((x, j) => planRow(x, j + 1)).join("") + planTot(plan);
   taPdf = { tur: "Taşıt Kredisi", bas, P, r, n, bsmv, kkdf, tF, tV: tB, tFo: tK, top: toplam, T: taksit, rows: plan.map((x) => ({ d: x.d, a: x.ana, f: x.f, fo: x.kk, v: x.bs, t: x.t, b: x.bal })) };
   taSummary = krediOzet({ tur: `Taşıt Kredisi (${taIkinci ? "ikinci el" : "sıfır km"})`, P, n, r, taksit, plan, bsmv, kkdf, tF, tB, tK, toplam, d0: plan[0].d, d1: plan[plan.length - 1].d, tek }) +
@@ -943,7 +944,7 @@ function ozetBagla(pre, getT) {
 }
 // ---------- Ödeme planı PDF (üç kredide ortak) ----------
 let tkPdf = null, k2Pdf = null, tcPdf = null;
-const PDF_NOTE = "Bu belge tahmini bir hesaplamadır; bankanın resmî ödeme planı değildir. Kesin tutarlar ve tarihler işlem günü banka tarafından belirlenir. Ücret, masraf, komisyon ve sigorta dahil edilmemiştir.";
+const PDF_NOTE = "Bu belge tahmini bir hesaplamadır; bankanın resmî ödeme planı değildir. Kesin tutarlar ve tarihler işlem günü banka tarafından belirlenir. Ücret, masraf, komisyon ve sigorta dâhil edilmemiştir.";
 // Özet kutuları: ilk satır kredi, ikinci satır ödeme bilgisi
 function planKutular(o) {
   const f = fmt2, pc = (x) => "%" + x.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 3 });
@@ -1050,7 +1051,7 @@ function planPdf(o, btn) {
 }
 
 // ---------- Hesap özeti: üç kredide ortak şablon ----------
-// Ücret, masraf, komisyon ve sigorta bu özete bilerek dahil edilmez.
+// Ücret, masraf, komisyon ve sigorta bu özete bilerek dâhil edilmez.
 function krediOzet(o) {
   const L = "──────────────────", pc = (x) => "%" + nfx(x * 100);
   const first = o.plan[0].t, last = o.plan[o.plan.length - 1].t;
@@ -1076,7 +1077,7 @@ function krediOzet(o) {
     `İlk taksit tarihi: ${shortD(o.d0)}`,
     `Son taksit tarihi: ${shortD(o.d1)}`,
     L,
-    "Bilgi amaçlıdır; kesin tutar işlem günü belirlenir. Krediye ilişkin ücret, masraf ve komisyon bilgileri dahil edilmemiştir.",
+    "Bilgi amaçlıdır; kesin tutar işlem günü belirlenir. Krediye ilişkin ücret, masraf ve komisyon bilgileri dâhil edilmemiştir.",
   ].join("\n");
 }
 
@@ -1282,7 +1283,7 @@ function calcCek() {
     const n = dayDiff(isl, val);
     if (n <= 0) { warns.push(`🔴 ${i + 1}. çek: valör tarihi kullandırımdan sonra olmalı.`); return; }
     if (dayDiff(isl, v) > 365) warns.push(`🔴 ${i + 1}. çek: vade 1 yılı aşıyor (${dayDiff(isl, v)} gün). Çek iskontosunda en fazla 1 yıl vadeli çek alınır.`);
-    const A = T * oran, nf = ic ? n : n + 1; // banka tablosu: valör günü dahil (+1)
+    const A = T * oran, nf = ic ? n : n + 1; // banka tablosu: valör günü dâhil (+1)
     const F = ic ? A * ry * nf / (B + ry * nf) : A * ry * nf / B;
     res.push({ i, T, A, v, vIs, val, n, nf, nv: dayDiff(isl, v), F, bs: F * bsmv, kk: F * kkdf });
     const why = dayWhy(v);
@@ -1335,7 +1336,7 @@ function calcCek() {
   $("c_tab").innerHTML = "<tr><th>#</th><th>Tutar</th><th>Vade</th><th>Vade gün</th><th>Valör</th><th>Gün</th><th>Faiz</th><th>BSMV</th></tr>" +
     res.map((x) => `<tr><td>${x.i + 1}</td><td>${fmt2(x.T)}</td><td>${shortD(x.v)}</td><td>${x.nv}</td><td>${shortD(x.val)}</td><td>${x.nf}</td><td>${fmt2(x.F)}</td><td>${fmt2(x.bs)}</td></tr>`).join("");
   $("c_warn").innerHTML = warns.some((w) => !w.startsWith("ℹ️")) ? `<div class="ckwarn">${warns.map((w) => `<div>${w}</div>`).join("")}</div>` : `<div class="ckwarn" style="border-color:#1f6f4a;background:rgba(31,111,74,.12);color:#9fe0bf">✅ Vade ve valör tarihleri iş gününe denk geliyor.${warns.map((w) => `<div>${w}</div>`).join("")}</div>`;
-  $("c_note").textContent = !ic ? `Hesap yöntemi: Faiz = Kullandırılan tutar × yıllık faiz × gün ÷ ${B}; gün = valör − kullandırım + 1 (valör günü dahil). Ortalama vade gün sayısı tutar ağırlıklıdır. Faiz kullandırımda peşin alınır.` : `Reeskont: Faiz = Kullandırılan tutar × yıllık faiz × gün ÷ (${B} + yıllık faiz × gün). Faiz kullandırımda peşin alınır; gün sayısı kullandırımdan valör (hesaba geçiş) tarihine kadardır.`;
+  $("c_note").textContent = !ic ? `Hesap yöntemi: Faiz = Kullandırılan tutar × yıllık faiz × gün ÷ ${B}; gün = valör − kullandırım + 1 (valör günü dâhil). Ortalama vade gün sayısı tutar ağırlıklıdır. Faiz kullandırımda peşin alınır.` : `Reeskont: Faiz = Kullandırılan tutar × yıllık faiz × gün ÷ (${B} + yıllık faiz × gün). Faiz kullandırımda peşin alınır; gün sayısı kullandırımdan valör (hesaba geçiş) tarihine kadardır.`;
   const sum = [ozetMetni("TL ÇEK İSKONTO ÖZETİ", [[`İşlem (kullandırım) tarihi: ${shortD(isl)}`, `Çek adedi: ${res.length}`, `Yıllık faiz oranı: %${nfx(ry * 100)}`],
     res.map((x) => `${x.i + 1}) ${fmt2(x.T)} TL · vade ${shortD(x.v)} · valör ${shortD(x.val)} · ${x.nf} gün`),
     [`Toplam çek: ${tl(TT)}`, ...(oran < 1 ? [`Kullandırılan (%${nfx(oran * 100)}): ${tl(AA)}`] : []), `İskonto faizi: ${tl(FF)}`, `BSMV (%${nfx(bsmv * 100)}): ${tl(BS)}`, ...(KK ? [`KKDF: ${tl(KK)}`] : []), ...(kom ? [`Kullandırım komisyonu + BSMV: ${tl(kom + komBS)}`] : []), `Ortalama vade: ${shortD(ortVD)} · valör ${shortD(ortVV)}`, `Hesaba geçecek net tutar: ${tl(net)}`]],
@@ -1474,7 +1475,7 @@ renderCekList();
 
 // ---------- Ek Hesap (bireysel) ----------
 // Faiz = tutar × aylık oran × gün / 30; KKDF %15 + BSMV %15 faize eklenir.
-// Taksitli Ek Hesap: vergi dahil aylık oranla eşit taksit (isbank.com.tr örnek ödeme tablosuyla birebir).
+// Taksitli Ek Hesap: vergi dâhil aylık oranla eşit taksit (isbank.com.tr örnek ödeme tablosuyla birebir).
 (function () {
   let EK = { aylik: 4.08, maasli: null, maasli_bas: "2026-01-01", maasli_bit: "2026-11-30", isplus: { Turkuaz: 4.06, Mavi: 4.04, Lacivert: 4.02 }, black: { Black: 3.98, "Black Plus": 3.93 }, kontrol: "2026-12-10", link: "https://www.isbank.com.tr/ek-hesap",
     link_maasli: "https://www.isbank.com.tr/kampanyalar/maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap",

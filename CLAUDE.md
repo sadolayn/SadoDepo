@@ -25,7 +25,8 @@ Site herkese açık ve sahibi İş Bankası çalışanı; yanlış ya da abartı
 ## Yazım kuralı (25 Kasım 2026)
 Sitede görünen kendi metinlerimizde (özet, açıklama, başlık, duyuru, kayan yazı) TDK yazımı kullanılır.
 - **Resmî Gazete** şapkalı î ile yazılır; "resmî", "millî" gibi kelimeler de öyle. Türkçe karakterler (ç, ğ, ı, İ, ö, ş, ü) eksiksiz olmalı.
-- Haber sitelerinden alınan başlıklar ve kaynak adları olduğu gibi kalır; onlar alıntıdır.
+- Şapkalı yazılanlar (24 Aralık 2026 taramasında düzeltildi, yeni metinlerde de böyle yazılır): **dâhil**, **nakdî / gayrinakdî** (sıfat olarak; "fonun nakdi" gibi iyelik ekli kullanım şapkasız kalır), **tarihî** (tarihî bina), **dinî**, **hâlâ**, **kâr**, **zekâ**, **imkân**, **mekân**.
+- Haber sitelerinden alınan başlıklar, kaynak adları ve mevzuatın kendi adı olduğu gibi kalır; onlar alıntıdır.
 
 > Neden: Günlük Resmî Gazete özetlerinde "Resmi Gazete" yazılıyordu. Site sahibi her metinde TDK yazımını istiyor.
 

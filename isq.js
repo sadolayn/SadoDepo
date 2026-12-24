@@ -31,7 +31,7 @@ const ISQ_ALL = [].concat(
     ["İş Bankası'nın kuruluş sermayesi ne kadardı?", ["100 bin lira", "500 bin lira", "1 milyon lira", "10 milyon lira"], 2],
     ["Atatürk, İş Bankası'nın 1 milyon liralık kuruluş sermayesinin ne kadarını karşıladı?", ["100 bin lira", "250 bin lira", "500 bin lira", "Tamamını"], 1],
     ["Atatürk'ün İş Bankası hisselerinin kâr payları hangi kurumlara gider?", ["TÜBİTAK ve YÖK", "Türk Dil Kurumu ve Türk Tarih Kurumu", "Kızılay ve Darüşşafaka", "Millî Eğitim ve Diyanet"], 1],
-    ["İş Bankası İktisadi Bağımsızlık Müzesi, bankanın Ankara'daki tarihi genel müdürlük binasındadır. Bu bina hangi semttedir?", ["Kızılay", "Çankaya", "Ulus", "Bahçelievler"], 2],
+    ["İş Bankası İktisadi Bağımsızlık Müzesi, bankanın Ankara'daki tarihî genel müdürlük binasındadır. Bu bina hangi semttedir?", ["Kızılay", "Çankaya", "Ulus", "Bahçelievler"], 2],
     izmirQ(),
     ["İş Bankası kurulduğunda kaç şubesi vardı?", ["1", "2", "5", "10"], 1],
     ["İş Bankası kurulduğunda kaç çalışanı vardı?", ["12", "37", "100", "250"], 1],
@@ -140,9 +140,9 @@ const ISQ_ALL = [].concat(
 
   // --- İş Black ve Maximiles Black (isbank.com.tr/is-black, 21 Ekim 2026'da yeniden kontrol edildi) ---
   K("black", [
-    ["İş Black programına dahil olmak için İş Bankası'ndaki aylık ortalama varlık en az ne kadar olmalı?", ["250 bin TL", "500 bin TL", "1 milyon TL", "4 milyon TL"], 2],
+    ["İş Black programına dâhil olmak için İş Bankası'ndaki aylık ortalama varlık en az ne kadar olmalı?", ["250 bin TL", "500 bin TL", "1 milyon TL", "4 milyon TL"], 2],
     ["İş Black Plus kademesi için aylık ortalama varlık en az ne kadar olmalı?", ["1 milyon TL", "2 milyon TL", "4 milyon TL", "10 milyon TL"], 2],
-    ["İş Black programına nasıl dahil olunur?", ["Şubeye dilekçeyle başvurulur", "Yıllık üyelik ücreti ödenir", "Varlığa göre kendiliğinden tanımlanır", "Sadece davetle"], 2],
+    ["İş Black programına nasıl dâhil olunur?", ["Şubeye dilekçeyle başvurulur", "Yıllık üyelik ücreti ödenir", "Varlığa göre kendiliğinden tanımlanır", "Sadece davetle"], 2],
     ["İş Black müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%0,5", "+%1", "+%2", "+%3"], 1],
     ["İş Black Plus müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%1", "+%2", "+%3", "+%5"], 2],
     ["İş Black Plus müşterileri ayda kaç kez ücretsiz yurt dışı para transferi yapabilir?", ["1", "2", "5", "Sınırsız"], 1],

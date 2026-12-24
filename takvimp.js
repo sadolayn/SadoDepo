@@ -139,7 +139,7 @@ function workValue(d, halfVal) {
   return 1;
 }
 const inRange = (d) => YEARS.includes(d.getFullYear());
-// İki tarih arası (dahil) gün dağılımı: iş günü (yarım günler dahil), hafta içi tatil, yarım gün, hafta sonu
+// İki tarih arası (dâhil) gün dağılımı: iş günü (yarım günler dâhil), hafta içi tatil, yarım gün, hafta sonu
 function sayGun(a, b) {
   const o = { work: 0, hol: 0, half: 0, we: 0, total: 0 };
   for (let d = new Date(a); d <= b; d.setDate(d.getDate() + 1)) {
@@ -195,7 +195,7 @@ function renderMonth() {
   $("sHalf").textContent = halfC;
   const weC = days - work - hol;
   $("sWe").textContent = weC;
-  $("sTot").innerHTML = `${work} iş günü + ${hol} hafta içi tatil + ${weC} hafta sonu = <b>${days} gün</b>${halfC ? ` · yarım günler iş gününe dahil` : ""}`;
+  $("sTot").innerHTML = `${work} iş günü + ${hol} hafta içi tatil + ${weC} hafta sonu = <b>${days} gün</b>${halfC ? ` · yarım günler iş gününe dâhil` : ""}`;
   const mEnd = new Date(y, m + 1, 0, 12), mStart = new Date(y, m, 1, 12);
   $("sKalan").innerHTML = mEnd < today ? "" : `⏳ ${mStart > today ? "Ayın tamamı" : "Bugünden ay sonuna"} (${sayGun(mStart > today ? mStart : today, mEnd).total} gün): ${ozetHTML(sayGun(mStart > today ? mStart : today, mEnd))}`;
   $("sumTitle").textContent = `${MONTHS[m]} ${y} özeti`;
@@ -392,7 +392,7 @@ function renderYear() {
   $("yWork").textContent = tw; $("yHol").textContent = th; $("yHalf").textContent = thf;
   const yDays = (new Date(yYear + 1, 0, 1) - new Date(yYear, 0, 1)) / 864e5, yWe = Math.round(yDays) - tw - th;
   $("yWe").textContent = yWe;
-  $("yTot").innerHTML = `${tw} iş günü + ${th} hafta içi tatil + ${yWe} hafta sonu = <b>${Math.round(yDays)} gün</b>${thf ? ` · ${thf} yarım gün iş gününe dahil` : ""}`;
+  $("yTot").innerHTML = `${tw} iş günü + ${th} hafta içi tatil + ${yWe} hafta sonu = <b>${Math.round(yDays)} gün</b>${thf ? ` · ${thf} yarım gün iş gününe dâhil` : ""}`;
   const yEnd = new Date(yYear, 11, 31, 12), yStart = new Date(yYear, 0, 1, 12);
   if (yEnd < today) $("yKalan").innerHTML = "";
   else { const st = yStart > today ? yStart : today, o = sayGun(st, yEnd); $("yKalan").innerHTML = `⏳ ${yStart > today ? "Yılın tamamı" : "Bugünden yıl sonuna"} (${o.total} gün): ${ozetHTML(o)}`; }

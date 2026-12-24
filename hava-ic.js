@@ -119,7 +119,7 @@ if (hvGenis.addEventListener) hvGenis.addEventListener("change", hvDiz);
 
 // ---- Önemli hava olayları ve tatil tahmini ----
 const POLLEN = [["grass_pollen", "Çimen", 50], ["olive_pollen", "Zeytin", 200], ["birch_pollen", "Huş", 100], ["alder_pollen", "Kızılağaç", 100], ["mugwort_pollen", "Pelin", 50], ["ragweed_pollen", "Ambrosia", 50]];
-// Resmî ve dinî tatiller (yarım gün arife dahil)
+// Resmî ve dinî tatiller (yarım gün arife dâhil)
 const HOL_FIXED = { "01-01": "Yılbaşı", "04-23": "23 Nisan", "05-01": "1 Mayıs", "05-19": "19 Mayıs", "07-15": "15 Temmuz", "08-30": "Zafer Bayramı", "10-28": "Cumhuriyet Bayramı", "10-29": "Cumhuriyet Bayramı" };
 const HOL_REL = {
   2026: { "03-19": "Ramazan Bayramı", "03-20": "Ramazan Bayramı", "03-21": "Ramazan Bayramı", "03-22": "Ramazan Bayramı", "05-26": "Kurban Bayramı", "05-27": "Kurban Bayramı", "05-28": "Kurban Bayramı", "05-29": "Kurban Bayramı", "05-30": "Kurban Bayramı" },
