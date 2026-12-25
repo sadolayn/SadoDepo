@@ -1,5 +1,5 @@
 {
- "guncelleme": "2026-12-25T06:13",
+ "guncelleme": "2026-12-25T14:09",
  "isbank": {
   "bireysel": {
    "toplam": 201,
@@ -1592,7 +1592,7 @@
    ]
   },
   "ticari": {
-   "toplam": 92,
+   "toplam": 93,
    "kategoriler": [
     {
      "ad": "Ticari Kredi Kartı Kampanyaları",
@@ -2364,7 +2364,7 @@
     {
      "ad": "POS/Yazarkasa/ÖKC Kampanyaları",
      "slug": "pos-yazarkasa-okc-kampanyalari",
-     "adet": 3,
+     "adet": 4,
      "url": "https://www.isbank.com.tr/kampanyalar/pos-yazarkasa-okc-kampanyalari?v=ticari",
      "kampanyalar": [
       {
@@ -2393,6 +2393,15 @@
        "ilk": "2026-11-02",
        "ne": "İndirim",
        "nere": "Elektronik & Beyaz Eşya"
+      },
+      {
+       "baslik": "Taksi Mali Cihazınız ile İş Bankası’ndan POS alın, cihazınızı ücretsize getirin!",
+       "bitis": "2027-01-10",
+       "ozet": "10 Ocak 2027 tarihine kadar Taksi Mali Cihazınız (TMC) ile İş Bankası’ndan POS alın, 15.000 TL’ye varan MaxiPuan kazanın. Üstelik POS Kullanım Ücreti ödemeyin.",
+       "url": "https://www.isbank.com.tr/kampanyalar/is-bankasindan-pos-alin-cihazinizi-ücretsize-getirin",
+       "ilk": "2026-12-25",
+       "ne": "İndirim",
+       "nere": "Market & Yemek"
       }
      ],
      "biten": 0
@@ -2564,7 +2573,7 @@
  },
  "maximum": {
   "bireysel": {
-   "toplam": 224,
+   "toplam": 232,
    "kampanyalar": [
     {
      "baslik": "ETS'deki seçili otellerde 2027 yaz dönemi için yapacağınız rezervasyonlarınızda anında %8'e varan ek indirim kazanın!",
@@ -2952,6 +2961,28 @@
      "nere": "Araç & Akaryakıt"
     },
     {
+     "baslik": "Bershka'da %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Geçmiş Kampanyalarımız 25 Ekim 2026 Bershka'da %10 İndirim!",
+     "url": "https://www.maximum.com.tr/kampanyalar/bershkada-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
+     "baslik": "Massimo Dutti'de %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Geçmiş Kampanyalarımız 24 Kasım 2026 Massimo Dutti'de %10 İndirim!",
+     "url": "https://www.maximum.com.tr/kampanyalar/massimo-duttide-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
      "baslik": "Trendyol'da Peşin Fiyatına 6 Taksit Fırsatı!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart'ınız ile Trendyol‘dan yapacağınız alışverişlerinizde taksit fırsatı!",
@@ -3207,6 +3238,17 @@
      "nere": "Eğlence & Spor"
     },
     {
+     "baslik": "Pull&Bear'da %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınızla Pull&Bear’da yapacağınız alışverişlerde indirim fırsatı! İşCep veya Maximum Mobil’den kampanyaya katılın.",
+     "url": "https://www.maximum.com.tr/kampanyalar/pull-and-bearda-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
      "baslik": "Dyson Mağazalarında 1.500 TL MaxiPuan!",
      "bitis": "2026-12-31",
      "ozet": "Geçmiş Kampanyalarımız 22 Nisan 2025 Dyson’da 3.000 TL’ye varan MaxiPuan Fırsatı!",
@@ -3297,6 +3339,17 @@
      "oz": 1,
      "ilk": "2000-01-01",
      "ne": "Taksit",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
+     "baslik": "Zara'da %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Geçmiş Kampanyalarımız 24 Kasım 2026 Zara'da %10 İndirim! Kampanya katılımlı olup katılımınızın kampanya dönemi içinde alışverişinizden önce yapılması gerekmektedir.",
+     "url": "https://www.maximum.com.tr/kampanyalar/zarada-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
      "nere": "Giyim & Kozmetik"
     },
     {
@@ -4167,6 +4220,39 @@
      "nere": "Giyim & Kozmetik"
     },
     {
+     "baslik": "Zara Home'da %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınız ile 25-31 Aralık tarihleri arasında Zara Home mağazalarından tek seferde yapacağınız 6.500 TL ve üzeri alışverişlerinize %10 indirim!",
+     "url": "https://www.maximum.com.tr/kampanyalar/zara-homeda-indirim",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Ev & Yaşam"
+    },
+    {
+     "baslik": "Lefties'de %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınız ile 25-31 Aralık tarihleri arasında Lefties mağazalarından tek seferde yapacağınız 3.250 TL ve üzeri alışverişlerinize %10 indirim!",
+     "url": "https://www.maximum.com.tr/kampanyalar/leftiesde-indirim-firsati",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
+     "baslik": "Oysho'da %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Maximum Kart’ınız ile 25-31 Aralık tarihleri arasında Oysho mağazalarından yapacağınız tek seferde 6.500 TL ve üzeri alışverişlerinize %10 indirim!",
+     "url": "https://www.maximum.com.tr/kampanyalar/oyshoda-indirim",
+     "oz": 1,
+     "bt": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
      "baslik": "Eleventy'de %10 İndirim!",
      "bitis": "2026-12-31",
      "ozet": "Maximum Kart’ınız ile 11-31 Aralık tarihleri arasında Eleventy mağazalarından tek seferde yapacağınız 20.000 TL ve üzeri alışverişlerinize %10 indirim!",
@@ -4636,6 +4722,16 @@
      "oz": 1,
      "ilk": "2000-01-01",
      "ne": "Taksit",
+     "nere": "Giyim & Kozmetik"
+    },
+    {
+     "baslik": "Stradivarius'ta %10 İndirim!",
+     "bitis": "2026-12-31",
+     "ozet": "Kredi kartı kampanyaları ile harcamalarınızdan tasarruf etmek için Maximum dünyasına katılın. Maximum kredi kartı kampanya fırsatlarından yararlanın.",
+     "url": "https://www.maximum.com.tr/kampanyalar/maximumdan-stradivariusda-indirim",
+     "oz": 1,
+     "ilk": "2026-12-25",
+     "ne": "İndirim",
      "nere": "Giyim & Kozmetik"
     },
     {
