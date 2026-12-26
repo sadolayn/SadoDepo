@@ -1,0 +1,20 @@
+/* kar.css — yılbaşı karı; yalnızca 27 Aralık – 3 Ocak arasında kar.js tarafından yüklenir. Yalnızca transform canlandırılır. */
+#gok .krC, #gok .krB, #gok .krK { opacity: 0; }
+#gok.krVar .krC { fill: #0d2a26; opacity: 1; } #gok.krVar .krB { fill: #f4f7fd; opacity: .9; }
+#gok.krVar :is(.c1, .c2, .c3) { stroke: #f4f7fd; stroke-width: 3; stroke-linecap: round; } #gok.krVar .c1 { opacity: .5; } #gok.krVar :is(.c2, .c3) { opacity: .85; }
+#gok.krVar .gkP { animation: none; }
+#gok .krK { inset: 0; overflow: hidden; pointer-events: none; transition: opacity 1.2s ease; } #gok.krVar .krK { opacity: 1; }
+#gok .krS { position: absolute; left: 0; top: -420px; animation: krS 9s ease-in-out infinite alternate; }
+#gok .krS svg { display: block; fill: #fff; animation: krY 36s linear infinite; }
+#gok .kr1 { opacity: .6; }
+#gok .kr2 { opacity: .85; animation-duration: 7s; } #gok .kr2 svg { animation-duration: 24s; }
+#gok .kr3 { opacity: .7; animation-duration: 11s; } #gok .kr3 svg { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; stroke-linejoin: round; animation-duration: 19s; }
+@keyframes krY { to { transform: translateY(420px); } }
+@keyframes krS { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+#gok.krDur :is(.krS, .krS svg) { animation-play-state: paused; }
+/* açık tema: beyaz tane açık gökte kaybolmasın diye mavi gölgeli */
+html[data-tema="acik"] #gok.krVar .krC { fill: #3f7567; } html[data-tema="acik"] #gok.krVar .krB { opacity: 1; }
+html[data-tema="acik"] #gok.krVar :is(.c1, .c2, .c3) { stroke: #fff; opacity: .95; }
+html[data-tema="acik"] #gok :is(.kr1, .kr2) svg { stroke: #7fa3cf; stroke-width: .7; } html[data-tema="acik"] #gok .kr1 { opacity: .8; } html[data-tema="acik"] #gok .kr2 { opacity: 1; }
+html[data-tema="acik"] #gok .kr3 { opacity: .9; } html[data-tema="acik"] #gok .kr3 svg { stroke: #6f97c8; }
+@media (prefers-reduced-motion: reduce) { #gok .krS, #gok .krS svg { animation: none; } #gok .krK { transition: none; } }
