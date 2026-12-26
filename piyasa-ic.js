@@ -402,7 +402,8 @@ function renderGelecek() {
 function build() {
   const last = D.dates[N - 1];
   if (!S.date) S.date = shiftYears(last, -5);
-  $("upd").textContent = `Son veri: ${fdate(last)} · güncelleme ${D.updated.slice(11)}`;
+  const eskiN = Ortak.eski("piyasa", D.updated) || Ortak.eski("piyasaGun", last); // veri beklenenden eskiyse işaret, güncelse güncelleme saati
+  $("upd").innerHTML = `Son veri: ${fdate(last)}${eskiN || " · güncelleme " + Ortak.esc(D.updated.slice(11))}`;
   $("app").innerHTML = `
   <div class="card"><div class="ghead"><h2>Güncel</h2><small id="gAralik"></small></div>
     <div class="seg" id="gDon" role="group" aria-label="Değişim dönemi">${DONEM.map((d) => `<button type="button" data-d="${d[0]}" class="${d[0] === donem ? "on" : ""}" aria-pressed="${d[0] === donem}">${d[3]}</button>`).join("")}</div>

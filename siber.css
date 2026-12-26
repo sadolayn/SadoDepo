@@ -93,7 +93,7 @@ section { display: flex; flex-direction: column; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .dy, .hb, .yay { animation: none; } .tabs button:active, .hb:active { transform: none; } }
 @media (max-width: 360px) { .kunye { grid-template-columns: 1fr 1fr; } }
 /* Geniş ekran (720 px ve üstü): duyurular iki sütun */
-@media (min-width: 720px) { .wrap { max-width: 880px; } #kvkk, #haber { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } #kvkk .gun, #kvkk .sade, #kvkk .bosluk, #haber .bosluk { grid-column: 1 / -1; } #kvkk[hidden], #haber[hidden], #bankalar[hidden] { display: none !important; } }
+@media (min-width: 720px) { .wrap { max-width: 880px; } #kvkk, #haber { display: grid; grid-template-columns: 1fr 1fr; align-items: start; } #kvkk .gun, #kvkk .sade, #kvkk .bosluk, #haber .bosluk, #kvkk .ortakYas, #haber .ortakYas { grid-column: 1 / -1; } #kvkk[hidden], #haber[hidden], #bankalar[hidden] { display: none !important; } }
 /* Bankalar geniş ekranda iki sütuna akar: açık kartın yanında boşluk kalmaz */
 @media (min-width: 720px) { #bankalar { display: block; columns: 2; column-gap: 10px; } #bankalar .yay, #bankalar .not, #bankalar .bosluk { column-span: all; } #bankalar .yay { margin-bottom: 10px; } #bankalar .ulk { break-inside: avoid; margin-bottom: 10px; } }
 @media (max-width: 520px) { .tabs button i { display: none; } }

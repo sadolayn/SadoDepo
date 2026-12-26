@@ -6,6 +6,7 @@
    2) Veri çekme ve hata kartı:
       Ortak.json(url)                 → no-store ile çeker; olmazsa son kaydedilen kopyaya düşer
       Ortak.hata(el, {ne, tekrar})    → tüm sayfalarda aynı görünen "alınamadı" kartı
+      Ortak.eski(tur, zaman)          → veri beklenenden eskiyse küçük "Yenisi bekleniyor" işareti (güncelse boş yazı)
    3) Bilgisayardan açanlara sol altta "📱 Telefonda aç" düğmesi: o sayfanın karekodunu gösterir.
       Karekod yalnızca sayfanın adresini içerir (lib/qrcode.js, MIT, Kazuhiko Arase). İstemeyen sayfa: <body data-karekod="yok">
 */
@@ -19,11 +20,19 @@
     ".ortakHata small{display:block;color:#8a8a8a;font-size:12.5px;margin-top:6px}" +
     ".ortakHata button{margin-top:12px;padding:10px 18px;border-radius:12px;border:0;background:#e0a24f;color:#1a1205;font:700 14px system-ui,sans-serif;cursor:pointer}" +
     ".ortakEski{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9999;max-width:92vw;padding:9px 14px;border-radius:99px;background:#2a2410;border:1px solid #6b5520;color:#f3d79c;font:13px system-ui,sans-serif;box-shadow:0 6px 18px rgba(0,0,0,.5);display:flex;gap:10px;align-items:center}" +
-    ".ortakEski button{background:none;border:0;color:#bba06a;font-size:15px;cursor:pointer;padding:0}";
+    ".ortakEski button{background:none;border:0;color:#bba06a;font-size:15px;cursor:pointer;padding:0}" +
+    ".ortakYas{display:block;width:fit-content;max-width:100%;box-sizing:border-box;margin:8px auto;padding:6px 13px;border-radius:14px;background:#17130a;border:1px solid #5a4320;color:#e8d3a4;font-weight:500;font-size:12.5px;line-height:1.4;letter-spacing:normal;text-align:center}" +
+    ".ortakYas i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e8b52b;margin-right:7px;vertical-align:1px}.ortakYas b{font-weight:700}" +
+    "html[data-tema=\"acik\"] .ortakYas{background:#fbf4e6;border-color:#d8b77a;color:#6b4510}";
   document.head.appendChild(css);
 
   function abs(u) { try { return new URL(u, location.href).href.split("?")[0]; } catch (e) { return u; } }
   var HAFIZA = {};
+  // Hangi veri kaç saat sonra "eski" sayılır (27 Aralık 2026). Olağan aralıkların biraz üstünde: kur ve haberler gündüz 20 dakikada,
+  // gece saatte bir; KVKK ve kampanyalar günde iki, medya günde bir yenilenir. hs: cumartesi ve pazar sayılmaz (piyasa kapalı).
+  // Site sahibine mail atan sınırlar ayrıdır: scripts/tazelik.py.
+  var YAS = { piyasa: { saat: 3, hs: 1 }, piyasaGun: { saat: 72, hs: 1 }, haber: { saat: 3 }, siber: { saat: 6 }, kvkk: { saat: 48 }, kampanya: { saat: 48 }, medya: { saat: 72 } };
+  var AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
   var ESC = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
   var eskiGosterildi = false;
   function eskiVeri() {
@@ -103,6 +112,20 @@
         });
         return R;
       });
+    },
+    /** Veri beklenenden eskiyse işaretin HTML'i, güncelse "" döner. zaman: dosyadaki saat; saat dilimi yazmıyorsa İstanbul,
+        yalnızca gün yazıyorsa o günün sonu sayılır. Kaynak susunca eski dosya sitede kalır; ziyaretçi verinin ne zamandan olduğunu görsün. */
+    eski: function (tur, zaman) {
+      var k = YAS[tur], z = String(zaman || "").trim().replace(" ", "T"), gun = /^\d{4}-\d\d-\d\d$/.test(z), SA = 36e5, G = 24 * SA;
+      var t = Date.parse(gun ? z + "T23:59:59+03:00" : /(Z|[+-]\d\d:?\d\d)$/.test(z) ? z : z + "+03:00"), son = Date.now(), ms = son - t;
+      if (!k || !(ms > 0)) return "";
+      if (k.hs) for (var g = Math.floor((t + 3 * SA) / G); g * G - 3 * SA < son; g++) {
+        if ((g + 4) % 7 === 0 || (g + 4) % 7 === 6) ms -= Math.min(son, (g + 1) * G - 3 * SA) - Math.max(t, g * G - 3 * SA); // 1.1.1970 perşembe
+      }
+      if (ms <= k.saat * SA) return "";
+      var d = new Date(t + 3 * SA), iki = function (n) { return (n < 10 ? "0" : "") + n; };
+      return '<span class="ortakYas" role="note"><i aria-hidden="true"></i>Yenisi bekleniyor · son güncelleme <b>' + d.getUTCDate() + " " + AYLAR[d.getUTCMonth()] +
+        (gun ? "" : " " + iki(d.getUTCHours()) + "." + iki(d.getUTCMinutes())) + "</b></span>";
     },
     /** el: kutu ya da id; o: { ne: "Haberler", tekrar: fonksiyon (yoksa sayfa yenilenir), not: ek açıklama } */
     hata: function (el, o) {

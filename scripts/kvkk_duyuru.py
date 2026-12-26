@@ -4,10 +4,12 @@
 Kaynak: KVKK'nin veri ihlali bildirimleri sayfası (resmî duyurular). Yalnızca kuruluş adı, yayın tarihi ve bağlantı yazılır;
 duyuru metni, kişi sayısı ya da özet alınmaz, isteyen KVKK'nin sayfasında okur. Ham sayfa kaydedilmez, kayda yalnızca sayılar basılır.
 Sayfa açılmazsa ya da yapısı değişmişse eski dosyaya dokunulmaz, adım hata verir.
+KVKK sunucusu kimi zaman birkaç dakika yanıt vermiyor (23-25 Aralık 2026: iki kez ad çözülemedi, bir kez bağlantı zaman aşımı).
+Geçici aksamada istek aralıklı olarak en çok 4 kez denenir; yine olmazsa çıkış kodu 75, sayfa yapısı değiştiyse 1.
 
 Deneme: python scripts/kvkk_duyuru.py --goster  (dosyaya yazmaz, listeyi ekrana basar)
 """
-import datetime as dt, html, json, os, re, ssl, subprocess, sys, tempfile, time, urllib.error, urllib.request
+import datetime as dt, html, http.client, json, os, re, socket, ssl, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 KOK = "https://www.kvkk.gov.tr"
 LISTE = KOK + "/veri-ihlali-bildirimi"
@@ -15,6 +17,8 @@ DOSYA = "data/siber_kvkk.json"
 UA = {"User-Agent": "SadoDepo/1.0 (+https://sadolayn.github.io/SadoDepo)"}
 GUN = 60          # bundan eski duyurular listeden düşer
 EN_COK_SAYFA = 10
+BEKLE = (15, 45, 90)  # geçici aksamada denemeler arası (saniye)
+SURE = 7 * 60         # bu süre dolduktan sonra yeni deneme yapılmaz (görev süresi 12 dakika)
 AY = {"ocak": 1, "şubat": 2, "mart": 3, "nisan": 4, "mayıs": 5, "haziran": 6, "temmuz": 7, "ağustos": 8, "eylül": 9, "ekim": 10, "kasım": 11, "aralık": 12}
 
 # Site sahibi İş Bankası çalışanı: banka ve iştirakleriyle ilgili duyurular alınmaz (CLAUDE.md, Siber Nabız kuralı).
@@ -35,6 +39,35 @@ def kucuk(s):
 def alinir(ad):
     k = kucuk(ad)
     return not ISB.search(k) and not (UNVAN.search(k) and not SIRKET.search(k))
+
+
+def gecici(e):
+    """Kendiliğinden geçebilecek aksama mı? Sertifika hatası ve "sayfa yok" gibi yanıtlar geçici sayılmaz, yeniden denenmez."""
+    if isinstance(e, urllib.error.HTTPError):
+        return e.code == 429 or e.code >= 500
+    if isinstance(e, ssl.SSLCertVerificationError) or isinstance(getattr(e, "reason", None), ssl.SSLCertVerificationError):
+        return False
+    return isinstance(e, (urllib.error.URLError, socket.gaierror, TimeoutError, ConnectionError, ssl.SSLError, http.client.HTTPException))
+
+
+def dene(is_, *a):
+    for bekle in BEKLE + (None,):
+        try:
+            return is_(*a)
+        except Exception as e:
+            if bekle is None or not gecici(e) or time.monotonic() + bekle > BASLA + SURE:
+                raise
+            print("KVKK: %s, %d sn sonra yeniden denenecek" % (type(e).__name__, bekle))
+            time.sleep(bekle)
+
+
+BASLA = time.monotonic()
+
+
+def sayfa(n, ctx):
+    ist = urllib.request.Request(LISTE + ("" if n == 1 else "?page=%d" % n), headers=UA)
+    with urllib.request.urlopen(ist, timeout=40, context=ctx) as r:
+        return r.read().decode("utf-8")
 
 
 def baglam():
@@ -101,10 +134,9 @@ def main():
     goster = "--goster" in sys.argv
     bugun = dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date()
     sinir = (bugun - dt.timedelta(days=GUN)).isoformat()
-    ctx, hepsi, gor, eksik = baglam(), [], set(), 0
+    ctx, hepsi, gor, eksik = dene(baglam), [], set(), 0
     for n in range(1, EN_COK_SAYFA + 1):
-        s = urllib.request.urlopen(urllib.request.Request(LISTE + ("" if n == 1 else "?page=%d" % n), headers=UA), timeout=40, context=ctx).read().decode("utf-8")
-        L, e = coz(s)
+        L, e = coz(dene(sayfa, n, ctx))
         eksik += e
         if not L:
             raise RuntimeError("%d. sayfada duyuru okunamadı; sayfa yapısı değişmiş olabilir" % n)
@@ -134,4 +166,4 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as e:
         print("KVKK listesi güncellenmedi, eski dosya duruyor:", type(e).__name__, str(e)[:160])
-        sys.exit(1)
+        sys.exit(75 if gecici(e) else 1)

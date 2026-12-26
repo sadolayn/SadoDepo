@@ -793,7 +793,7 @@ function kOneHtml(L, renk) {
 function renderKampanyalar() {
   if (!KH || !KH.isbank) return renderCamps(); // veri gelene kadar eski düzen
   const fd = (t) => new Date(t).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
-  $("upd").innerHTML = `🔄 isbank.com.tr, maximum.com.tr ve maximiles.com.tr'den günde iki kez kendiliğinden alınır · son: <b>${fd(KH.guncelleme)}</b><br>ℹ️ Liste, bankaların kendi kampanya sayfalarında o gün yayında olanları gösterir; katılım koşulları ve süresi için kampanyanın kendi sayfası esastır.`;
+  $("upd").innerHTML = `🔄 isbank.com.tr, maximum.com.tr ve maximiles.com.tr'den günde iki kez kendiliğinden alınır${Ortak.eski("kampanya", KH.guncelleme) || ` · son: <b>${fd(KH.guncelleme)}</b><br>`}ℹ️ Liste, bankaların kendi kampanya sayfalarında o gün yayında olanları gösterir; katılım koşulları ve süresi için kampanyanın kendi sayfası esastır.`;
   const sb = (attr, v, ic, ad, n, on, cls) => `<button type="button" ${attr}="${esc(v)}" class="${on ? "on" : ""}${cls ? " " + cls : ""}"><span class="ka"><i>${ic}</i>${esc(ad)}</span>${n != null ? `<b>${n} adet</b>` : ""}</button>`;
   const say = (kay, seg) => { const l = kListe(kay, seg); return l ? l.length : null; };
   const L = kListe(kKay, kSeg) || [], [, kayAd, kayDom, renk] = K_KAY[kKay];
@@ -1777,7 +1777,7 @@ function renderMedya() {
       .map((x) => ({ id: kimlik(x.u), baslik: x.t, d: x.d.slice(0, 10), ky: 1 }));
     const film = (x) => `<div class="vdV rkV"><button type="button" class="vdTh rkTh" data-yt="${esc(x.id)}" aria-label="Oynat: ${esc(x.baslik || "Reklam filmi")}"><img src="https://i.ytimg.com/vi/${esc(x.id)}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" data-hata="sil">${x.d && gun(x.d) <= (x.ky ? 7 : 14) ? '<span class="newtag">YENİ</span>' : ""}<span class="vdOyna"></span></button><div class="vdTx"><b>${esc(x.baslik || "Reklam filmi")}</b>${x.d ? `<small>${ayYil(x.d)}</small>` : ""}<a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">YouTube'da aç ↗</a></div></div>`;
     if (R.length) {
-      $("upd").innerHTML = MED.guncelleme ? `🔄 Film listesi günde bir kez derlenir · son: <b>${fd(MED.guncelleme)}</b>` : "";
+      $("upd").innerHTML = MED.guncelleme ? `🔄 Film listesi günde bir kez derlenir${Ortak.eski("medya", MED.guncelleme) || ` · son: <b>${fd(MED.guncelleme)}</b>`}` : "";
       $("list").innerHTML = `<div class="mdHero"><b>🎬 Reklam filmleri</b><span>Televizyonda yayımlanan filmler: bankanın kendi "Reklam Videoları" sayfasından ve YouTube kanalındaki reklam listesinden. Dokun, burada oynasın.</span></div>`
         + (KY.length ? `<div class="vdBas">🆕 KANALDA YENİ</div>${KY.map(film).join("")}<div class="vdBas">🎬 REKLAM FİLMLERİ · en yeni üstte</div>` : "")
         + R.map(film).join("")
@@ -1797,7 +1797,7 @@ function renderMedya() {
     return;
   }
   if (medSec === "sosyal") {
-    $("upd").innerHTML = MED && MED.guncelleme ? `🔄 Hesaplar bankanın kendi sayfasından günde bir kez alınır · son: <b>${fd(MED.guncelleme)}</b>` : "";
+    $("upd").innerHTML = MED && MED.guncelleme ? `🔄 Hesaplar bankanın kendi sayfasından günde bir kez alınır${Ortak.eski("medya", MED.guncelleme) || ` · son: <b>${fd(MED.guncelleme)}</b>`}` : "";
     const L = MED && MED.sosyal && MED.sosyal.length ? MED.sosyal : RESMI.map(([n, u]) => ({ platform: n.replace(/^\S+\s/, ""), ad: "Türkiye İş Bankası", url: u }));
     const gruplar = []; L.forEach((x) => { let g = gruplar.find((y) => y.ad === x.ad); if (!g) gruplar.push((g = { ad: x.ad, L: [] })); g.L.push(x); });
     const sira = (pl) => { const i = MED_PSIRA.indexOf(pl); return i < 0 ? 99 : i; };
@@ -1816,7 +1816,7 @@ function renderMedya() {
     $("list").querySelectorAll("[data-pf]").forEach((b) => (b.onclick = () => { mdPf = b.dataset.pf; try { localStorage.setItem("isbankMedyaPf", mdPf); } catch (x) {} renderMedya(); }));
     return;
   }
-  $("upd").innerHTML = MED && MED.guncelleme ? `🔄 Başlıklar bankanın kendi sitesinden günde bir kez alınır · son: <b>${fd(MED.guncelleme)}</b>` : "";
+  $("upd").innerHTML = MED && MED.guncelleme ? `🔄 Başlıklar bankanın kendi sitesinden günde bir kez alınır${Ortak.eski("medya", MED.guncelleme) || ` · son: <b>${fd(MED.guncelleme)}</b>`}` : "";
   const H = (MED && MED.haberler) || [];
   $("list").innerHTML = `<div class="mdHero"><b>📰 İş Bankası'ndan haberler</b><span>Bankanın kendi sitesindeki duyurular. Başlığa dokun, resmî sayfası açılsın.</span></div>`
     + (H.length ? "" : `<div class="mdYapim">🚧 <b>Yapım aşamasında</b><span>Haber başlıklarının buraya kendiliğinden gelmesi üzerinde çalışılıyor. O zamana kadar aşağıdaki kartlar bankanın kendi haber sayfasını açar.</span></div>`)

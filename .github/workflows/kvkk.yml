@@ -1,6 +1,7 @@
 name: KVKK duyuruları
 # Siber Nabız sayfasının KVKK listesi (data/siber_kvkk.json): KVKK'nin resmî veri ihlali duyurularının adı, tarihi ve bağlantısı.
-# Günde iki kez (GitHub zamanlı turları geciktirebilir). Kayda yalnızca sayılar basılır. Sayfa açılmazsa eski liste kalır, adım kırmızı olur.
+# Günde iki kez (GitHub zamanlı turları geciktirebilir). Kayda yalnızca sayılar basılır. Sayfa açılmazsa aralıklarla yeniden denenir, olmazsa eski liste kalır.
+# Adım, liste iki tam gündür yenilenemiyorsa ya da KVKK sayfasının yapısı değiştiyse kırmızı olur (çıkış kodu 75: geçici aksama).
 on:
   schedule:
     - cron: "11 5 * * *"
@@ -14,16 +15,15 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: python scripts/kvkk_duyuru.py
-      - name: Commit
+      - name: KVKK listesi
         run: |
-          git config user.name "sadolayn-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/siber_kvkk.json
-          git diff --cached --quiet || (git commit -q -m "KVKK duyuruları güncellendi" && git pull --rebase -q && git push -q)
+          k=0; python scripts/kvkk_duyuru.py || k=$?
+          if [ "$k" = 75 ]; then python scripts/tazelik.py kvkk; else exit "$k"; fi
+      - name: Commit
+        run: bash scripts/kaydet.sh "KVKK duyuruları güncellendi" data/siber_kvkk.json

@@ -4,7 +4,7 @@ Kur: Avrupa Merkez Bankası referans kurları (frankfurter.app) — USD/TRY, EUR
 Madenler: Yahoo Finance GC=F, SI=F, PL=F, PA=F (USD/ons) -> TL/gram (1 ons = 31.1034768 gr).
 Petrol: Yahoo Finance BZ=F (Brent vadeli, USD/varil) -> TL/varil; alınamazsa sayfada kutusu çıkmaz.
 Haftalık geçmiş (2020-11'den beri) + son 21 gün günlük."""
-import json, urllib.request, datetime as dt, sys, os
+import json, urllib.request, urllib.error, datetime as dt, sys, os, time
 from concurrent.futures import ThreadPoolExecutor
 
 OZ = 31.1034768
@@ -15,7 +15,8 @@ TODAY = dt.date.today()
 
 def get(url, tries=3):
     last = None
-    for _ in range(tries):
+    for i in range(tries):
+        if i: time.sleep(5 * i)  # peş peşe değil, aralıklı dene
         try:
             req = urllib.request.Request(url, headers=UA)
             with urllib.request.urlopen(req, timeout=30) as r:
@@ -61,15 +62,28 @@ def metal(d):
 
 # 1) Madenler: Yahoo Finance vadeli ons fiyatları (USD)
 lb = {}
-import http.cookiejar, time
-def yahoo_series(sym):
-    cj = http.cookiejar.CookieJar()
-    op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(cj))
+import http.cookiejar
+_yahoo = None
+def yahoo_oturum():
+    """Beş kalem için tek oturum (27 Aralık 2026; önceden her kalem ayrı oturum açıyordu). Yahoo "çok istek" (429) derse
+    20 ve 60 saniye bekleyip yeniden dener: 18 Aralık'ta güncelleme bu yüzden aksamıştı."""
+    global _yahoo
+    if _yahoo: return _yahoo
     h = {"User-Agent": UA["User-Agent"]}
+    for bekle in (20, 60, None):
+        op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+        try:
+            try: op.open(urllib.request.Request("https://fc.yahoo.com", headers=h), timeout=20)
+            except Exception: pass
+            _yahoo = op, h, op.open(urllib.request.Request("https://query2.finance.yahoo.com/v1/test/getcrumb", headers=h), timeout=20).read().decode()
+            return _yahoo
+        except Exception as e:
+            print(f"::warning::yahoo oturumu: {str(e)[:80]}")
+            if bekle is None: raise
+            time.sleep(bekle)
+def yahoo_series(sym):
     try:
-        try: op.open(urllib.request.Request("https://fc.yahoo.com", headers=h), timeout=20)
-        except Exception: pass
-        crumb = op.open(urllib.request.Request("https://query2.finance.yahoo.com/v1/test/getcrumb", headers=h), timeout=20).read().decode()
+        op, h, crumb = yahoo_oturum()
         p1 = int(dt.datetime(2020, 10, 1).timestamp()); p2 = int(time.time())
         for attempt in range(4):
             try:
@@ -79,13 +93,14 @@ def yahoo_series(sym):
             except Exception as e:
                 print(f"::warning::yahoo {sym} deneme {attempt}: {str(e)[:80]}"); time.sleep(8)
     except Exception as e:
-        print(f"::warning::yahoo crumb {sym}: {str(e)[:100]}")
+        print(f"::warning::yahoo {sym}: {str(e)[:100]}")
     return None
 for m, sym in {"xau": "GC=F", "xag": "SI=F", "xpt": "PL=F", "xpd": "PA=F"}.items():
     if m not in lb:
         r = yahoo_series(sym)
         if r and len(r) > 500:
             lb[m] = r; print(f"::notice::Yahoo {sym}: {len(r)} gün")
+        elif not _yahoo: break  # oturum üç denemede açılmadı: kaynağı öteki kalemler için yormadan bu turu bitir
 if len(lb) < 4: sys.exit("::error::Maden verisi eksik: " + ",".join(lb))
 
 # Brent petrol (isteğe bağlı: alınamazsa diğer veriler yine yazılır)

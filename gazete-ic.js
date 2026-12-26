@@ -16,7 +16,7 @@ async function renderStatus() {
   const today = todayIso(), have = dates.includes(today);
   const last = k && k.son_kontrol ? new Date(k.son_kontrol) : null;
   const ageH = last ? (Date.now() - last) / 36e5 : 99;
-  $("status").innerHTML = `<span><span class="dot${ageH > 12 ? " old" : ""}"></span>Son kontrol: <b>${last ? esc(fmtTime(k.son_kontrol)) : "—"}</b></span>
+  $("status").innerHTML = `<span><span class="dot${ageH > 27 ? " old" : ""}"></span>Son kontrol: <b>${last ? esc(fmtTime(k.son_kontrol)) : "—"}</b></span>
     <span>Her sabah 07:00 civarı güncellenir</span>`;
   if (!have) {
     const h = new Date().getHours();

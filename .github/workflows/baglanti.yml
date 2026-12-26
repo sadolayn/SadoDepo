@@ -26,8 +26,4 @@ jobs:
       - name: Bağlantıları dene
         run: python scripts/baglanti.py
       - name: Sonucu kaydet
-        run: |
-          git config user.name "sadolayn-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/baglanti.json
-          git diff --cached --quiet || (git commit -q -m "Haftalık bağlantı kontrolü" && git pull --rebase -q && git push -q)
+        run: bash scripts/kaydet.sh "Haftalık bağlantı kontrolü" data/baglanti.json

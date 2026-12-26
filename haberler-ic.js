@@ -151,6 +151,6 @@ $("src").onchange = render;
 $("q").addEventListener("input", render);
 Ortak.json("data/ppk.json").then((j) => { PPKJ = j; if (typeof D !== "undefined" && D) render(); }).catch(() => {});
 Ortak.json("data/haberler.json")
-  .then((j) => { D = j; $("upd").textContent = "Son güncelleme: " + new Date(j.updated).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); analyze(); render(); })
+  .then((j) => { D = j; $("upd").innerHTML = Ortak.eski("haber", j.updated) || "Son güncelleme: " + new Date(j.updated).toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); analyze(); render(); })
   .catch(() => { Ortak.hata("list", { ne: "Haberler" }); $("upd").textContent = ""; });
 setInterval(() => D && render(), 60000);

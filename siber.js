@@ -55,8 +55,8 @@
       h += '<div class="gun">' + esc(gunAd(g)) + "<small>" + L.length + " duyuru</small></div>" + dolu.map(kart).join("");
       if (sade.length) h += '<div class="sade">' + sade.map(function (k) { return '<a href="' + adres(k.url) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(k.ad) + "</span><em>↗</em></a>"; }).join("") + "</div>";
     });
-    $("kvkk").innerHTML = h || '<div class="bosluk">Şu an listelenecek duyuru yok.</div>';
-    $("haber").innerHTML = H.length ? H.map(function (x) { return '<a class="hb" href="' + adres(x.u) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(x.t) + "</b><small>" + esc(x.s) + (x.d ? " · " + esc(ne(x.d)) : "") + "</small></a>"; }).join("") : '<div class="bosluk">Bugün siber güvenlik haberi yok.</div>';
+    $("kvkk").innerHTML = Ortak.eski("kvkk", DK && DK.guncelleme) + (h || '<div class="bosluk">Şu an listelenecek duyuru yok.</div>');
+    $("haber").innerHTML = Ortak.eski("siber", DH && DH.guncelleme) + (H.length ? H.map(function (x) { return '<a class="hb" href="' + adres(x.u) + '" target="_blank" rel="noopener noreferrer"><b>' + esc(x.t) + "</b><small>" + esc(x.s) + (x.d ? " · " + esc(ne(x.d)) : "") + "</small></a>"; }).join("") : '<div class="bosluk">Bugün siber güvenlik haberi yok.</div>');
     banka(DD);
     var g = DH && DH.guncelleme ? new Date(DH.guncelleme) : null;
     $("dip").innerHTML = "Kaynak: <a href=\"https://www.kvkk.gov.tr/veri-ihlali-bildirimi\" target=\"_blank\" rel=\"noopener noreferrer\">KVKK veri ihlali bildirimleri</a> ve haber siteleri. Duyurunun ayrıntıları için kuruluş adına dokun, KVKK’nin sayfası açılır. Haber başlıkları alıntıdır." +

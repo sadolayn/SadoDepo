@@ -1,4 +1,6 @@
 name: Piyasa verisi
+# Aynı veriyi "Güncel haberler" görevi de gün boyu yazar; bu görev yedektir. Kaynak yanıt vermezse ve eldeki veri
+# 24 saatten yeniyse uyarı yazıp biter, daha eskiyse kırmızı olur (27 Aralık 2026).
 on:
   schedule:
     - cron: "15 7 * * *"     # 10:15 İstanbul
@@ -9,15 +11,12 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
-      - run: python scripts/piyasa.py
+      - run: python scripts/piyasa.py || python scripts/tazelik.py piyasa
       - name: Commit
-        run: |
-          git config user.name "sadolayn-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/piyasa.json
-          git diff --cached --quiet || (git commit -m "Piyasa verisi güncellendi" && git pull --rebase -q && git push)
+        run: bash scripts/kaydet.sh "Piyasa verisi güncellendi" data/piyasa.json
