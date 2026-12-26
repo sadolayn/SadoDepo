@@ -1659,9 +1659,9 @@ const GZ_KONU = [
   ["dijital", "📲", "İşCep ve dijital", /işcep|iscep|mobil|dijital|uygulama|yapay zek|ajan|visa direct/, "Dijital"],
   ["kredi", "💰", "Kredi, faiz ve mevduat", /kredi|faiz|konut|taşıt|mevduat|vadeli|altın hesab/],
   ["kart", "💳", "Kartlar", /maximum|maximiles|kart\b|kartı|kartla/],
-  ["finans", "📈", "Hisse ve finansallar", /isctr|hisse|bilanço|finansal|net kâr|net kar|temettü|çeyrek|kap açıklama|halka arz|tahvil|sermaye/, "Finans"],
+  ["finans", "📈", "Hisse ve finansallar", /[iı]sctr|hisse|borsa|bist ?\d|bilanço|finansal|net kâr|net kar|temettü|çeyrek|kap açıklama|halka arz|tahvil|sermaye/, "Finans"],
   ["odul", "🏆", "Ödüller", /^(?!.*\d ?tl\b)(?=.*(?:ödül|birinci seçil|en iyi))/], // "750 TL ödül" gibi kampanya ödülleri Ödüller konusuna girmez (9 Kasım 2026)
-  ["iklim", "🌱", "Sürdürülebilirlik", /iklim|cop\d|sürdürülebilir|yeşil|çevre|karbon|enerji/],
+  ["iklim", "🌱", "Sürdürülebilirlik", /iklim|cop\d|sürdürülebilir|yeşil|çevre|karbon|enerji(?!sa|\s*(?:\(|a\.? ?ş|holding|hisse))/],
   ["girisim", "🤝", "KOBİ, girişim ve üretici", /kobi|girişim|kadın|çiftçi|tarım|üretici|ihracat|esnaf/],
   ["kultur", "🎭", "Kültür, sanat ve spor", /maraton|sergi|müze|konser|festival|sponsor|sanat|tiyatro|kültür|spor|koşu/],
   ["egitim", "📚", "Eğitim ve toplum", /eğitim|okul|çocuk|burs|bilim fabrika|öğrenci|gençlik|bağış/],
@@ -1701,14 +1701,22 @@ function gundemOzet() {
   const tarihler = [], gorT = new Set();
   H.concat(all.filter((h) => gun(h.tarih) <= 14 && !H.some((x) => x.u === h.url)).map((h) => ({ t: h.baslik, u: h.url, metin: h.baslik + ". " + (h.ozet || "") }))).forEach((x) => {
     const m = trKucuk(x.metin);
-    for (const e of m.matchAll(new RegExp(`(?<![\\d–-])(\\d{1,2})\\s+(${GZ_AY.join("|")})(?:\\s+(20\\d\\d))?`, "g"))) {
-      const ay = GZ_AY.indexOf(e[2]); let y = e[3] ? +e[3] : bugun.getFullYear();
-      if (!e[3] && ay < bugun.getMonth() - 6) y++;
-      const t = new Date(y, ay, +e[1]), fark = (t - bugun) / 864e5;
-      if (fark < 0 || fark > 45 || +e[1] > 31) continue;
+    // "19-31 Aralık" gibi aralıklarda başlangıç geçtiyse son gün yazılır; "1 Ocak'ta kapalı olacak" gibi kapalı günler yaklaşan tarih sayılmaz (27 Aralık 2026)
+    const ekle = (t, son) => {
+      const fark = Math.round((t - bugun) / 864e5); if (!(fark >= 0 && fark <= 45)) return;
       const k = GZ_KONU.find((g) => g[3].test(m)), anah = t.toDateString() + (k ? k[0] : x.t.slice(0, 20));
-      if (gorT.has(anah)) continue; gorT.add(anah);
-      tarihler.push({ t, fark, x, son: /son gün|son tarih|sona er|kadar/.test(m) });
+      if (gorT.has(anah)) return; gorT.add(anah); tarihler.push({ t, fark, x, son });
+    };
+    const yil = (ay, y) => y ? +y : bugun.getFullYear() + (ay < bugun.getMonth() - 6 ? 1 : 0);
+    for (const e of m.matchAll(new RegExp(`(?<!\\d)(\\d{1,2})\\s*[-–]\\s*(\\d{1,2})\\s+(${GZ_AY.join("|")})(?:\\s+(20\\d\\d))?`, "g"))) {
+      const ay = GZ_AY.indexOf(e[3]), y = yil(ay, e[4]), bas = new Date(y, ay, +e[1]), bit = new Date(y, ay, +e[2]);
+      if (+e[2] > 31 || +e[1] >= +e[2]) continue;
+      if (bas >= bugun) ekle(bas, false); else ekle(bit, true);
+    }
+    for (const e of m.matchAll(new RegExp(`(?<![\\d–-])(\\d{1,2})\\s+(${GZ_AY.join("|")})(?:\\s+(20\\d\\d))?`, "g"))) {
+      const ay = GZ_AY.indexOf(e[2]);
+      if (+e[1] > 31 || /^[^.!?;]{0,30}(?<!\p{L})(?:kapalı|kapanacak|hizmet vermeyecek)/u.test(m.slice(e.index + e[0].length))) continue;
+      ekle(new Date(yil(ay, e[3]), ay, +e[1]), /son gün|son tarih|sona er|kadar/.test(m));
     }
   });
   tarihler.sort((a, b) => a.t - b.t);

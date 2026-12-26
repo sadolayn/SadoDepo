@@ -66,6 +66,12 @@ def parse_date(s):
     if d.tzinfo is None: d = d.replace(tzinfo=dt.timezone(dt.timedelta(hours=3)))
     return d
 
+# Gazetelerin akışlarına karışan resmî ilanlar (mahkeme tebligatı, ihale) haber değildir, hiçbir sekmeye alınmaz (27 Aralık 2026).
+# Yalnızca bağlantının bölüm adına ve tamamı büyük harfli "T.C. … MAHKEMESİ / MÜDÜRLÜĞÜ" başlığına bakılır; ilan hakkında yazılmış haberler kalır.
+ILAN_URL = re.compile(r"^https?://[^/]+/(?:[^/?#]+/)*(?:resmi-?ilan(?:lar(?:i)?)?|ilanlar)/", re.I)
+ILAN_BAS = re.compile(r"^T\.? ?C\.? .*(?:MAHKEME|HAKİMLİ|HÂKİMLİ|İCRA|İFLAS|MÜDÜRLÜĞÜ|SATIN ALMA)")
+ilan_mi = lambda t, u: bool(ILAN_URL.search(u) or (t == t.upper().replace("i", "İ") and ILAN_BAS.search(t)))
+
 def fetch(args):
     cat, src, url = args[:3]
     max_age = args[3] if len(args) > 3 else MAX_AGE
@@ -89,7 +95,7 @@ def fetch(args):
             if not link:
                 l = it.find(f"{ns}link"); link = l.get("href") if l is not None else ""
             d = parse_date(text(it.find("pubDate")) or text(it.find(f"{ns}published")) or text(it.find(f"{ns}updated")) or text(it.find("{http://purl.org/dc/elements/1.1/}date")))
-            if not t or not link.startswith("http"): continue
+            if not t or not link.startswith("http") or ilan_mi(t, link): continue
             if d and (d > NOW + dt.timedelta(hours=1) or NOW - d > max_age): continue
             out.append({"t": t[:220], "s": src_name, "u": link, "d": d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if d else None})
         return cat, src, out, None
