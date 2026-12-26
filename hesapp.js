@@ -235,7 +235,7 @@ const isLeap = (y) => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const today = new Date(); today.setHours(12, 0, 0, 0);
 
 // ===== Faiz =====
-// TL mevduat stopajı (GVK geçici 67; CK 11444 ile 31.12.2026'ya kadar): 6 aya kadar %17,5 · 1 yıla kadar %15 · 1 yıldan uzun %10
+// TL mevduat stopajı (GVK geçici 67; CK 10041, RG 9.7.2025/32951, bitiş tarihi yok): 6 aya kadar %17,5 · 1 yıla kadar %15 · 1 yıldan uzun %10
 const STOPAJ = [[6, 17.5, "6 aya kadar (vadesiz dâhil)"], [12, 15, "1 yıla kadar"], [Infinity, 10, "1 yıldan uzun"]];
 const VADE = { kredi: [["Aylık", 30], ["3 aylık", 90], ["6 aylık", 180], ["Yıllık", 360], ["2 yıl", 720], ["3 yıl", 1080], ["5 yıl", 1800], ["10 yıl", 3600]],
   mevduat: [["32 gün", 32], ["45 gün", 45], ["60 gün", 60], ["90 gün", 90], ["180 gün", 180], ["1 yıl", "1y"], ["540 gün", 540]] };
@@ -272,7 +272,7 @@ function calcF() {
   fMarkChip();
   let st = null;
   if (!kr && g) { st = fStopaj(g); if (fTaxAuto) $("fTax").value = String(st[1]).replace(".", ","); $("fTaxL").textContent = `Stopaj — güncel oran %${nf(st[1], 1)} · ${st[2]}`; }
-  $("fStNote").innerHTML = `Güncel TL mevduat stopajı: 6 aya kadar <b>%17,5</b> · 1 yıla kadar <b>%15</b> · 1 yıldan uzun <b>%10</b> (31.12.2026'ya kadar geçerli karar). Vadeye göre kendiliğinden gelir, istersen değiştirebilirsin.`;
+  $("fStNote").innerHTML = `Güncel TL mevduat stopajı: 6 aya kadar <b>%17,5</b> · 1 yıla kadar <b>%15</b> · 1 yıldan uzun <b>%10</b> (9 Temmuz 2025 tarihli Resmî Gazete'deki karar; bitiş tarihi yok, yeni bir karar çıkarsa değişir). Vadeye göre kendiliğinden gelir, istersen değiştirebilirsin.`;
   // Oran girilmeden sonuç gösterilmez; hazır bir oran bankanın oranı sanılmasın
   if (!P || !r || !g) { $("fOut").textContent = "–"; rows("fRows", []); $("fNote").innerHTML = $("fR").value.trim() ? "" : "✍️ <b>Faiz oranını gir</b>, hesap burada görünsün. Oran bankaya ve kişiye göre değişir; hesap bilgi amaçlıdır."; ["fDay", "fTot"].forEach((id) => ($(id).textContent = "–")); $("fDay2").textContent = $("fTot2").textContent = ""; $("fWarn").hidden = true; return; }
   const gun = (P * r) / base, faiz = gun * g;

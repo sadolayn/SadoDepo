@@ -58,10 +58,12 @@ let bchOzet = "";
 // ---------- Mevduat ----------
 let stopajManual = false, mevOzet = "";
 $("m_stopaj").addEventListener("input", () => (stopajManual = true));
-// Mevduat stopajı (TL vadeli): 6 aya kadar / 1 yıla kadar / 1 yıldan uzun. Oranların bilinen geçerlilik sonu "gecerli";
-// bu tarihten sonra başlayan mevduatta sayfada "kontrol et" uyarısı çıkar (başlangıç boşsa bugün sayılır).
-// Yeni Cumhurbaşkanı Kararı gelince: oranları ve gecerli tarihini güncelle (7 Kasım 2026 kontrolü).
-const STOPAJ = { oran: [17.5, 15, 10], gecerli: "2026-12-31" };
+// Mevduat stopajı (TL vadeli): 6 aya kadar / 1 yıla kadar / 1 yıldan uzun. Dayanak: Cumhurbaşkanı Kararı 10041
+// (RG 9.7.2025/32951); kararda bitiş tarihi yok (27 Aralık 2026'da Resmî Gazete'den okundu). 31.12.2026'da biten
+// 11444 sayılı karar (RG 20.6.2026/33286) yalnızca Hazine kâğıtları içindir, mevduatı ilgilendirmez.
+// Yeni karar gelince oranları güncelle; karar bitiş tarihi verirse "gecerli"ye yaz ("YYYY-AA-GG"): o tarihten sonra başlayan
+// mevduatta sayfada "kontrol et" uyarısı çıkar (başlangıç boşsa bugün sayılır). null = bitiş tarihi yok, uyarı çıkmaz.
+const STOPAJ = { oran: [17.5, 15, 10], gecerli: null };
 function autoStopaj(g) {
   if (g <= 182) return STOPAJ.oran[0];
   if (g <= 365) return STOPAJ.oran[1];
@@ -69,9 +71,9 @@ function autoStopaj(g) {
 }
 function stopajUyari(start) {
   // Yalnızca o tarihten sonra başlayan mevduat: öncesinde açılan mevduata bilinen oran doğru uygulanır
-  const son = new Date(STOPAJ.gecerli + "T12:00:00"), el = $("m_stopajUyari");
+  const son = STOPAJ.gecerli ? new Date(STOPAJ.gecerli + "T12:00:00") : null, el = $("m_stopajUyari");
   if (!el) return;
-  el.hidden = !(start && dayDiff(son, start) > 0);
+  el.hidden = !(son && start && dayDiff(son, start) > 0);
   if (el.hidden) return;
   const o = STOPAJ.oran.map((x) => "%" + String(x).replace(".", ","));
   el.innerHTML = `⚠️ <b>Stopaj oranlarını kontrol et:</b> Buradaki oranlar (6 aya kadar ${o[0]} · 1 yıla kadar ${o[1]} · daha uzun ${o[2]}) ${fdt(son)} tarihine kadar geçerli bilgisiyle girildi. Bu mevduat o tarihten sonra başlıyor; oranlar değişmiş olabilir. Güncel oranı biliyorsan <b>Stopaj</b> kutusuna elle yaz.`;
