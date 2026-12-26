@@ -448,6 +448,7 @@
   firma: '<circle cx="12" cy="12" r="8.7"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/>',
   gunce: '<rect x="5.5" y="3.5" width="13" height="17" rx="1.6"/><path d="M9 3.5v17"/><path d="M12 8h3.5M12 11.5h3.5"/>',
   takvim: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.6h17"/><path d="M8 3v4M16 3v4"/><path d="M7.6 13.4h.01M12 13.4h.01M16.4 13.4h.01M7.6 17h.01M12 17h.01" stroke-width="2.4"/>',
+  2027: '<path d="M5 4.5h14v11l-4.5 5H5z"/><path d="M19 15.5h-4.5v5"/><path d="M5 8.6h14"/><path d="M9 3v3M15 3v3"/><path d="M8.6 13l2.1 2.1 3.6-3.8"/>', // köşesi kıvrık takvim yaprağı
   piyasa: '<path d="M4 8.2h14.5"/><path d="M15 4.7l3.5 3.5-3.5 3.5"/><path d="M20 15.8H5.5"/><path d="M9 12.3l-3.5 3.5L9 19.3"/>',
   hesap: '<rect x="5" y="3" width="14" height="18" rx="2.2"/><path d="M8.2 6.8h7.6v2.8H8.2z"/><path d="M8.6 13.2h.01M12 13.2h.01M15.4 13.2h.01M8.6 17h.01M12 17h.01M15.4 17h.01" stroke-width="2.4"/>',
   yakin: '<circle cx="12" cy="12" r="6.6"/><circle cx="12" cy="12" r="2.1"/><path d="M12 2.6v3M12 18.4v3M2.6 12h3M18.4 12h3"/>',
@@ -463,7 +464,7 @@
   IKON.tarim = '<path d="M12 21V9"/><path d="M12 9c-2.4-1.4-2.4-4 0-6 2.4 2 2.4 4.6 0 6zM12 14c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 14c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4zM12 19c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 19c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4z"/>';
   IKON.acilis = '<path d="M4.500 9.500h12v5.500a4.500 4.500 0 0 1-4.500 4.500H9a4.500 4.500 0 0 1-4.500-4.500z"/><path d="M16.500 11h1.200a2.400 2.400 0 0 1 0 4.800h-1.300"/><path d="M8.500 3.500c-.9 1.200.9 1.900 0 3.200M12.500 3.500c-.9 1.200.9 1.900 0 3.200"/>';
   if (window.Ortak) window.Ortak.ikon = function (k, b) { return IKON_ON ? ikonSvg(k, b) : ""; };
-  var UST = { cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
+  var UST = { 2027: "takvim", cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
   function siteMenu() {
     var bd = document.body;
     if (!bd || OYUNLAR.test(SAYFA) || bd.getAttribute("data-footer") === "yok" || bd.getAttribute("data-menu") === "yok") { document.documentElement.classList.remove("smVar"); return; }

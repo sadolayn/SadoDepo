@@ -1,0 +1,137 @@
+/* y2027-veri.js — "2027’de ne değişti?" sayfasının (2027.html) bütün rakamları burada durur.
+   KURAL: Buraya yalnızca resmî metinde (Resmî Gazete, TCMB, GİB) okunan rakam yazılır. Basın tahmini yazılmaz.
+   Açıklanmayan her şeyin 2027 değeri null’dır; sayfa onu kendiliğinden "Henüz açıklanmadı" diye gösterir.
+
+   AÇIKLANINCA NE YAPILIR?
+   1) İlgili "y27: null" yerine, yanındaki y26 ile AYNI biçimde 2027 rakamlarını yaz.
+   2) Aynı yerdeki "k27: null" yerine kaynağını yaz: { ad, t: "YYYY-AA-GG", s: Resmî Gazete sayısı, u: "https://…" }.
+   3) En alttaki "kontrol" tarihini güncelle, sw.js sürümünü 1 artır. Sayaçlar, mühürler ve karşılaştırmalar kendiliğinden değişir.
+   Gelir vergisi dilimleri çıkınca hesapp.js içindeki MAAS_YIL[2027].dilim de doldurulur (Maaş Hesabı oradan okur). */
+(function () {
+  var RG = "https://www.resmigazete.gov.tr/eskiler/";
+  function rg(t, s, yol, ad) { return { ad: ad, t: t, s: s, u: RG + yol }; }
+
+  window.Y2027 = {
+    kontrol: "2026-12-27", // Resmî Gazete’nin en son bakılan sayısı
+
+    // ---------- 1) Asgari ücret ----------
+    asgari: {
+      y26: { gun: 1101, brut: 33030, net: 28075.5 },
+      y27: { gun: 1432.2, brut: 42966, net: 36521.1 },
+      k26: rg("2025-12-26", 33119, "2025/12/20251226-6.pdf", "Asgari Ücret Tespit Komisyonu Kararı"),
+      k27: rg("2026-12-25", 33471, "2026/12/20261225-6-1.pdf", "Asgari Ücret Tespit Komisyonu Kararı")
+    },
+
+    // ---------- 2) Gelir vergisi dilimleri: [üst sınır, oran]; son dilimin üst sınırı null ----------
+    gelir: {
+      y26: {
+        ucret: [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]],
+        diger: [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]]
+      },
+      y27: null,
+      k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-30.pdf", "Gelir Vergisi Genel Tebliği (Seri No: 332)"),
+      k27: null
+    },
+
+    // ---------- 3) Motorlu taşıtlar vergisi (yıllık, TL) ----------
+    // Sütunlar taşıt yaşı: 1-3, 4-6, 7-11, 12-15, 16 ve üstü
+    mtv: {
+      y26: {
+        // Tescili 1.1.2018 ve sonrası: her motor grubu için [taşıt değeri üst sınırı (null = üstü), [5 yaş grubu]]
+        yeni: [
+          [[309100, [5750, 4010, 2238, 1689, 593]], [541500, [6319, 4409, 2459, 1861, 655]], [null, [6902, 4807, 2693, 2032, 706]]],
+          [[309100, [10016, 7510, 4354, 3077, 1181]], [541500, [11023, 8264, 4794, 3375, 1290]], [null, [12028, 9012, 5220, 3685, 1408]]],
+          [[775100, [19472, 15226, 8948, 5458, 2113]], [null, [21251, 16600, 9775, 5964, 2307]]],
+          [[775100, [30679, 23625, 13886, 8264, 3248]], [null, [33474, 25784, 15147, 9012, 3547]]],
+          [[968100, [46027, 33413, 20874, 12465, 4930]], [null, [50217, 36448, 22768, 13606, 5378]]],
+          [[1937500, [64175, 55837, 34878, 18758, 6875]], [null, [70018, 60905, 38053, 20466, 7503]]],
+          [[1937500, [97744, 87954, 52976, 26443, 9684]], [null, [106641, 95940, 57791, 28839, 10578]]],
+          [[3101800, [153684, 132712, 78152, 34878, 13886]], [null, [167671, 144770, 85271, 38053, 15147]]],
+          [[3683200, [251554, 188627, 111714, 50206, 19472]], [null, [274415, 205781, 121873, 54769, 21251]]]
+        ],
+        // Tescili 31.12.2017 ve öncesi: her motor grubu için [5 yaş grubu]
+        eski: [
+          [5750, 4010, 2238, 1689, 593], [10016, 7510, 4354, 3077, 1181], [17705, 13829, 8145, 4957, 1917],
+          [27898, 21478, 12624, 7510, 2958], [41840, 30372, 18977, 11333, 4479], [58347, 50754, 31704, 17044, 6255],
+          [88859, 79955, 48158, 24031, 8813], [139721, 120647, 71048, 31704, 12624], [228681, 171485, 101555, 45632, 17705]
+        ],
+        moto: [[1069, 799, 589, 362, 136], [2214, 1676, 1069, 589, 362], [5719, 3398, 1676, 1069, 589], [13876, 9167, 5719, 4540, 2214]]
+      },
+      y27: null,
+      k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58)"),
+      k27: null,
+      // Yalnızca elektrik motoru olan otomobil: aynı satırın %25’i, motor gücüne göre
+      kElektrik: { ad: "GİB, MTV rehberi (2025)", u: "https://gib.gov.tr/sites/default/files/fileadmin/beyannamerehberi/2025/2025_MTV_TPC.pdf" }
+    },
+
+    // ---------- 4) Harçlar (TL) ----------
+    harc: [
+      { id: "pasaport", ad: "Pasaport", not: "Yalnızca harç tutarı; pasaport defterinin bedeli ayrıca ödenir.",
+        satir: ["6 aya kadar", "1 yıl", "2 yıl", "3 yıl", "3 yıldan uzun"],
+        y26: [2806.5, 4103, 6698.5, 9516, 13410.4], y27: null,
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: null },
+      { id: "ehliyet", ad: "Ehliyet", not: "Yalnızca harç tutarı; belge bedeli ayrıca ödenir.",
+        satir: ["A sınıfı (A1 ve A2 dâhil)", "B sınıfı", "F ve H sınıfı", "Uluslararası sürücü belgesi", "Diğer sınıflar"],
+        y26: [2239.9, 6754.6, 2239.9, 4500.1, 11271.2], y27: null,
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: null },
+      { id: "cikis", ad: "Yurt dışı çıkış", not: "Yurt dışına her çıkışta kişi başı alınır.",
+        satir: ["Yurt dışı çıkış harcı"],
+        y26: [1250], y27: null,
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-17.pdf", "Yurt dışı çıkış harcı düzenlemesi"), k27: null }
+    ],
+
+    // ---------- 5) Diğer değişiklikler ----------
+    // k26: 2026 rakamının ayrı kaynağı (değişiklik metni eski rakamı da yazıyorsa gerekmez).
+    // g: maas | vergi | arac | banka | gunluk.  y27 null ise kart "Henüz açıklanmadı" olur.
+    kalem: [
+      { id: "degerleme", g: "vergi", ik: "📈", ad: "Yeniden değerleme oranı", y26: "%25,49", y27: "%27,83",
+        ac: "Vergi, harç ve cezaların çoğunda yeni yıl artışının başlangıç noktası. Bazı kalemlerde Cumhurbaşkanı kararıyla farklı oran uygulanabilir.",
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "MTV Genel Tebliği (Seri No: 58), madde 3"),
+        k27: rg("2026-11-24", 33440, "2026/11/20261124-3.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)") },
+      { id: "dogum", g: "maas", ik: "👶", ad: "Doğum yardımı, ikinci çocuk", y26: "1.880 TL", y26not: "Aralık 2026", y27: "2.000 TL", y27not: "aylık, Ocak’tan itibaren",
+        ac: "İkinci çocuk için her ay ödenen tutar iki adımda yükseldi.",
+        k27: rg("2026-12-24", 33470, "2026/12/20261224-15.pdf", "Cumhurbaşkanı Kararı (12143)") },
+      { id: "kart", g: "banka", ik: "💳", ad: "Kredi kartı faizinde borç basamakları", y26: "30 ve 180 bin", y27: "40 ve 200 bin", birim: "TL",
+        ac: "Azami faiz oranı dönem borcuna göre üç basamakta uygulanıyor; basamakların sınırları yükseldi. Daha çok borç, düşük oranlı basamakta kalıyor.",
+        k27: rg("2026-12-18", 33464, "2026/12/20261218-8.htm", "TCMB Tebliği (2026/14)") },
+      { id: "mevduat", g: "banka", ik: "🏦", ad: "Mevduat sigortası sınırı", y26: "1,2 milyon TL", y27: "1,6 milyon TL",
+        ac: "Bir kişinin bir bankadaki sigortalı mevduatının üst sınırı.",
+        k27: rg("2026-12-18", 33464, "2026/12/20261218-12.pdf", "TMSF Kurul Kararı (2026/880)") },
+      { id: "eft", g: "banka", ik: "💸", ad: "EFT, FAST ve havale ücretleri", y26: "7,97 · 15,96 · 199,41", birim: "TL", y26not: "mobil ve internetten EFT/FAST üst sınırı, gönderilen tutara göre", y27: null,
+        ac: "Yöntem değişti: üst sınırları artık her aralıkta TCMB, enflasyon hedefine bakarak belirleyip kendi sitesinde ilan edecek. 2027 tutarları orada ilan edilince buraya yazılacak.",
+        k26: { ad: "TCMB uygulama talimatı, sayfa 10", u: "https://www.tcmb.gov.tr/wps/wcm/connect/9fcd654e-65a7-4c42-8292-06ec3846e751/2023-39+say%C4%B1l%C4%B1+FT+Tebli%C4%9Fi+Uygulama+Talimat%C4%B1+-13+Ocak+2026.pdf?MOD=AJPERES" },
+        kural: rg("2026-12-18", 33464, "2026/12/20261218-9.htm", "TCMB Tebliği (2026/15)"), k27: null },
+      { id: "trafik", g: "arac", ik: "🛡️", ad: "Trafik sigortası, araç başına maddi teminat", y26: "400.000 TL", y27: "550.000 TL",
+        ac: "Kişi başına sağlık ve sakatlanma-ölüm teminatları da ayrı ayrı 3,6 milyondan 5 milyon TL’ye çıktı.",
+        k26: rg("2025-12-27", 33120, "2025/12/20251227-10.htm", "SEDDK Yönetmeliği"),
+        k27: rg("2026-12-15", 33461, "2026/12/20261215-2.htm", "SEDDK Yönetmeliği") },
+      { id: "plaka", g: "arac", ik: "🔢", ad: "Araç plakaları", y26: "Karekodsuz", y27: "Karekodlu",
+        ac: "1 Ocak’tan sonra basılan plakalarda karekod ve seri numarası olacak. Eski plakan geçerli; yeniden basım gerektiren bir işlem olmadıkça değiştirmen gerekmiyor.",
+        k27: rg("2026-12-11", 33457, "2026/12/20261211-9.htm", "Karayolları Trafik Yönetmeliği değişikliği") },
+      { id: "ikinciel", g: "arac", ik: "🚙", ad: "Sıfıra yakın aracın ikinci el satışı", y26: "6 ay ve 6.000 km", y27: "4 ay",
+        ac: "Araç ticareti yapanların yeni tescilli aracı satabilmesi için beklenen süre kısaldı, kilometre şartı kalktı. Kural 1 Temmuz 2027’ye kadar sürecek.",
+        k27: rg("2026-12-25", 33471, "2026/12/20261225-4.htm", "Motorlu Kara Taşıtlarının Ticareti Yönetmeliği değişikliği") },
+      { id: "hakem", g: "gunluk", ik: "⚖️", ad: "Tüketici hakem heyetine başvuru sınırı", y26: "186.000 TL", y27: "237.000 TL",
+        ac: "Bu tutarın altındaki tüketici uyuşmazlıklarında mahkemeye değil, hakem heyetine başvurulur.",
+        k26: rg("2025-12-23", 33116, "2025/12/20251223-5.htm", "Ticaret Bakanlığı Tebliği"),
+        k27: rg("2026-12-25", 33471, "2026/12/20261225-8.htm", "Ticaret Bakanlığı Tebliği") },
+      { id: "poset", g: "gunluk", ik: "🛍️", ad: "Plastik poşet geri kazanım payı", y26: "107 kuruş", y27: "130 kuruş",
+        ac: "Satış noktalarının poşet başına ödediği pay.",
+        k26: rg("2025-12-30", 33123, "2025/12/20251230-6.htm", "Çevre Bakanlığı Tebliği (2026/1)"),
+        k27: rg("2026-12-18", 33464, "2026/12/20261218-6.htm", "Çevre Bakanlığı Tebliği (2027/1)") },
+      { id: "zam", g: "maas", ik: "🧓", ad: "Memur ve emekli maaş artışı", y26: null, y27: null,
+        ac: "Aralık enflasyonu açıklanmadan kesinleşmiyor. Kira artışındaki 12 aylık ortalama da aynı gün belli olacak.", k27: null }
+    ],
+
+    // ---------- 6) Sırada ne var? ----------
+    sirada: [
+      { t: "2026-12-31", ad: "Vergi dilimleri, MTV ve harçlar", ac: "Geçen yıl hepsi 31 Aralık’ta, Resmî Gazete’nin mükerrer sayısında çıktı. Bu yılın günü duyurulmadı.", olasi: 1 },
+      { t: "2027-01-04", ad: "Aralık enflasyonu", ac: "Memur ve emekli zammı ile kira artışındaki ortalama belli olur." },
+      { t: "2027-01-21", ad: "TCMB faiz kararı", ac: "Yılın ilk Para Politikası Kurulu toplantısı." },
+      { t: "2027-02-01", ad: "MTV birinci taksit için son gün", ac: "31 Ocak pazara geldiği için süre pazartesiye uzar." }
+    ],
+
+    // Geçen yılın örneği: neden tahmin yazmıyoruz?
+    ornek: { oran: "%25,49", uygulanan: "%18,95", k: rg("2025-12-31", 33124, "2025/12/20251231-30.pdf", "Cumhurbaşkanı Kararı (10783)") }
+  };
+})();

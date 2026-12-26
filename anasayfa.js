@@ -988,6 +988,7 @@ try {
 (function () {
   const GUN = 5;
   const YENI = [
+    ["🗓️", "2027’de ne değişti?", "asgari ücret, vergi, MTV ve harçlar resmî kaynağıyla", "2027.html", "2026-12-27"],
     ["💼", "Maaş Hesabı", "Hesaplamalar'da: brütten nete, netten brüte; 2026 ile 2027 yan yana", "hesap.html#maas", "2026-12-23"],
     ["🛡️", "Siber Nabız", "KVKK veri ihlali duyuruları ve günün siber güvenlik haberleri", "siber.html", "2026-12-16"],
     ["🏢", "Ticari Kazanç Hesabı", "Bankacılık'ta: bakiyeni ve oranı yaz, gecelik getiriyi gör", "banka.html#tkh", "2026-11-18"],
@@ -1176,6 +1177,9 @@ try {
     ["Ajanda", "Takvim & Ajanda", "takvim.html#ajanda", "📝", "ziyaret toplantı izin"],
     ["Vergi Takvimi", "Takvim & Ajanda", "takvim.html#vergi", "🧾", "beyanname son gün"],
     ["İş Günü Hesabı", "Takvim & Ajanda", "takvim.html#hesap", "🗓️", "iki tarih arası"],
+    ["Motorlu Taşıtlar Vergisi", "2027’de ne değişti?", "2027.html#mtv", "🚗", "mtv araba vergisi elektrikli motosiklet taksit"],
+    ["Pasaport ve Ehliyet Harcı", "2027’de ne değişti?", "2027.html#harc", "🛂", "yurt dışı çıkış harcı sürücü belgesi"],
+    ["Gelir Vergisi Dilimleri", "2027’de ne değişti?", "2027.html#gelir", "🪜", "vergi dilimi matrah oran"],
     ["Yıllık Takvim", "Takvim & Ajanda", "takvim.html#yil", "📅", "tatil bayram"],
     ["Eczane", "En Yakınımda", "yakin.html#eczane", "💊", "nöbetçi"],
     ["Hastane", "En Yakınımda", "yakin.html#hastane", "🏥", "acil"],
