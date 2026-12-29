@@ -1,0 +1,54 @@
+{
+  "guncelleme": "2026-12-25",
+  "kaynak": "Konut: isbank.com.tr; ihtiyaç: HesapKurdu",
+  "ihtiyac": {
+    "12": 5.01,
+    "24": 4.89,
+    "36": 4.79
+  },
+  "konut": {
+    "36": 3.15,
+    "60": 3.15,
+    "120": 3.15
+  },
+  "konut_not": "Ev Kredisi Kampanyası, hayat sigortalı (isbank.com.tr), en düşük oran",
+  "link_ihtiyac": "https://www.isbank.com.tr/ihtiyac-kredisi",
+  "link_konut": "https://www.isbank.com.tr/konut-kredisi",
+  "ek_hesap": {
+    "aylik": 4.08,
+    "maasli": null,
+    "maasli_bas": "2026-01-01",
+    "maasli_bit": "2026-11-30",
+    "isplus": {
+      "Turkuaz": 4.06,
+      "Mavi": 4.04,
+      "Lacivert": 4.02
+    },
+    "kontrol": "2026-12-28",
+    "link": "https://www.isbank.com.tr/ek-hesap",
+    "taksit_max": 12,
+    "kampanya": {
+      "ad": "Taksitli Ek Hesap Kullanma Fırsatı",
+      "bas": "2026-12-23",
+      "bit": "2026-12-31",
+      "oran": "%2,99'dan başlayan indirimli oranlarla, 2–3 ay",
+      "url": "https://www.isbank.com.tr/kampanyalar/indirimli-taksitli-ek-hesap-kampanyasi"
+    },
+    "black": {
+      "Black": 3.98,
+      "Black Plus": 3.93
+    },
+    "link_maasli": "https://www.isbank.com.tr/kampanyalar/maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap",
+    "link_isplus": "https://www.isbank.com.tr/kampanyalar/ek-hesap-faiz-oraninda-indirim-ayricaligi",
+    "link_black": "https://www.isbank.com.tr/kampanyalar/is-black-ek-hesap-faiz-oraninda-indirim-ayricaligi",
+    "ekler": [
+      {
+        "ad": "Emekli maaşı İş Bankası'na yatanlar",
+        "oran": 4.19,
+        "bas": "2026-01-01",
+        "bit": "2026-11-30",
+        "url": "https://www.isbank.com.tr/kampanyalar/emekli-maasini-is-bankasindan-alan-musterilerimize-ozel-indirimli-faiz-orani-ile-ek-hesap"
+      }
+    ]
+  }
+}

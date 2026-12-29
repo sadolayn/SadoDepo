@@ -1,0 +1,2 @@
+// Yana kayan alt filtrede seçili kutucuk görünür kalsın (sayfa dikey kaymaz)
+(function(){var cb=document.getElementById("altkutu");if(!cb)return;var f=function(){cb.querySelectorAll(".tfil.mtiles").forEach(function(r){var on=r.querySelector(".mt.on");if(!on)return;var x=on.offsetLeft-(r.clientWidth-on.offsetWidth)/2;r.scrollTo({left:Math.max(0,x),behavior:"smooth"});});};new MutationObserver(f).observe(cb,{childList:true,subtree:true});f();})();

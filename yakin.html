@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En Yakınımda</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="En Yakınımda · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/yakin.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<style>
+  :root { --bg:#000; --card:#0d0d0d; --field:#161616; --ink:#f2f2f2; --muted:#8a8a8a; --accent:#e0a24f; --line:#262626; --red:#e0473a; --green:#3fc283; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 12px 16px 32px; }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .stick { position: sticky; top: 0; z-index: 1000; background: #000; margin: 0 -16px 12px; padding: 10px 16px; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  .stick.stuck { border-bottom-color: #222; box-shadow: 0 8px 18px rgba(0,0,0,.55); }
+  .search { display: flex; gap: 8px; position: relative; }
+  .search input { flex: 1; min-width: 0; padding: 12px 14px; font-size: 16px; background: var(--field); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; outline: none; }
+  .search input:focus { border-color: var(--accent); }
+  .search button { width: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 20px; cursor: pointer; }
+  .results { background: var(--card); border: 1px solid var(--line); border-radius: 12px; margin-top: 8px; display: none; overflow: hidden; }
+  .results.show { display: block; }
+  .results div { padding: 11px 14px; border-top: 1px solid var(--line); cursor: pointer; font-size: 15px; }
+  .results div:first-child { border-top: none; }
+  .results div small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .place { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .place b { color: var(--ink); font-size: 14px; }
+  .rad { display: flex; gap: 4px; }
+  #plabel { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .rad button { white-space: nowrap; padding: 5px 9px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--muted); font-size: 12px; cursor: pointer; }
+  .rad button.on { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+  h2 { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 16px 2px 8px; font-weight: 600; }
+  .grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+  /* 25 Kasım 2026: 424 px'ten dar telefonda 4 sütun (kutu 62 px'in altına inince "Veterine-r", "Kütüpha-ne" diye bölünüyordu).
+     5 değil 4: 6'lı ve 8'li gruplar 4+2 / 4+4 dizilir, alt satırda tek kutu yalnız kalmaz. */
+  @media (max-width: 423px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  /* 720–843 px: kategoriler iki sütun olunca her sütun daralıyor; kutular burada da 4'lü */
+  @media (min-width: 720px) and (max-width: 843px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .tile { min-width: 0; background: linear-gradient(160deg, color-mix(in srgb, var(--c, #444) 22%, #0d0d0d), #0d0d0d); border: 1px solid color-mix(in srgb, var(--c, #444) 40%, #1a1a1a); border-radius: 11px; padding: 6px 1px 5px; text-align: center; cursor: pointer; color: var(--ink); font: inherit; }
+  .tile .e { font-size: 17px; line-height: 1.1; }
+  .tile .n { font-size: 11px; margin-top: 3px; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; color: color-mix(in srgb, var(--c, #fff) 25%, #fff); }
+  .tile.on { border-color: var(--accent); background: #1a1408; }
+  .sos { display: flex; gap: 8px; margin: 4px 0 2px; }
+  .sos a { flex: 1; text-align: center; text-decoration: none; padding: 10px; border-radius: 12px; font-weight: 700; font-size: 14px; }
+  .sos .r { background: rgba(224,71,58,.15); border: 1px solid #7a2e28; color: #ffb3aa; }
+  .pstat { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; margin: 2px 0 8px; }
+  .pstat span:empty { display: none; }
+  .pstat span { padding: 5px 10px; border-radius: 99px; background: #161616; border: 1px solid #262626; color: #cfcfcf; }
+  .pstat .ld { border-color: #6b5326; color: #f3d19a; }
+  .pstat .ok { border-color: #1f6f4a; color: #9fe0bf; }
+  .pstat .er { border-color: #7a2e28; color: #ffb3aa; }
+  .pstat a { color: inherit; font-weight: 700; }
+  .sos .e { background: rgba(224,71,58,.12); border: 1px solid #7a2e28; color: #ffc9c2; }
+  .sos .g { background: rgba(224,162,79,.1); border: 1px solid #6b5326; color: #f3d19a; }
+  #panel { display: none; scroll-margin-top: var(--stickH, 150px); }
+  #panel.show { display: block; }
+  .phead { display: flex; align-items: center; justify-content: space-between; margin: 16px 2px 8px; }
+  .phead b { font-size: 17px; }
+  .phead small { color: var(--muted); font-size: 12px; }
+  #fs { position: fixed; inset: 0; z-index: 5000; background: #000; display: none; flex-direction: column; }
+  #fs.show { display: flex; }
+  .fsbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; background: #000; border-bottom: 1px solid #222; }
+  .fsbar b { font-size: 16px; }
+  .fsrad { justify-content: center; padding: 8px 10px; background: #000; border-bottom: 1px solid #222; }
+  .fsrad button, .prad button { flex: 1; padding: 8px 4px; font-size: 13px; }
+  .prad { margin: -2px 0 10px; }
+  .fsbar button { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #000; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .mw { position: relative; }
+  .fsmw { flex: 1; }
+  #fsmap { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .gmw { margin-bottom: 10px; }
+  .gmw #gmap { margin-bottom: 0; }
+  .mload { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; background: #0b0b0b; color: #cfcfcf; font-size: 14px; text-align: center; padding: 20px; border-radius: inherit; z-index: 2; }
+  .gmw .mload { border-radius: 16px; border: 1px solid var(--line); }
+  .mload.show { display: flex; }
+  .mload .sp { width: 34px; height: 34px; border: 3px solid #333; border-top-color: var(--accent); border-radius: 50%; animation: spn .8s linear infinite; }
+  @keyframes spn { to { transform: rotate(360deg); } }
+  .mload a { color: var(--accent); font-weight: 700; }
+  .fsbot { display: flex; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: #000; border-top: 1px solid #222; }
+  .fsbot a { flex: 1; text-align: center; text-decoration: none; padding: 11px 4px; border-radius: 11px; font-weight: 700; font-size: 13px; }
+  .fsbot .r { background: #1d2a6b; border: 1px solid #3a50f0; color: #dfe4ff; }
+  .fsbot .e { background: rgba(224,71,58,.12); border: 1px solid #7a2e28; color: #ffc9c2; flex: .8; }
+  .fsbot .g { background: rgba(224,162,79,.12); border: 1px solid #6b5326; color: #f3d19a; }
+  .fsbot .b { background: #1a2a4a; border: 1px solid #2f4f8f; color: #b9cdff; }
+  .fssearch { margin: 0; padding: 8px 12px 6px; } .fssearch input { padding: 9px 12px; font-size: 15px; } .fssearch button { width: 44px; }
+  .fsres { position: relative; z-index: 5; margin: 0 12px 6px; }
+  .fsopen { width: 100%; margin: -2px 0 10px; padding: 9px; border-radius: 10px; border: 1px dashed var(--accent); background: transparent; color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+  .mtog { display: flex; gap: 6px; margin-bottom: 8px; }
+  .mtog button { flex: 1; padding: 7px; border-radius: 10px; border: 1px solid var(--line); background: var(--field); color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .mtog button.on { background: var(--accent); color: #000; border-color: var(--accent); }
+  #gmap { width: 100%; height: 300px; border: 1px solid var(--line); border-radius: 16px; margin-bottom: 10px; background: #111; display: block; }
+  #map { height: 300px; border-radius: 16px; border: 1px solid var(--line); margin-bottom: 10px; background: #111; }
+  .info { background: rgba(224,162,79,.08); border: 1px solid #4a3a14; color: #f0d9a8; border-radius: 12px; padding: 9px 12px; font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  .info a { color: var(--accent); }
+  .list { display: grid; gap: 6px; }
+  .it { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .it .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .it .nm { font-weight: 600; font-size: 15px; }
+  .it .ds { color: var(--accent); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  .it .ad { color: var(--muted); font-size: 12px; margin-top: 2px; line-height: 1.35; }
+  .it .act { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .it .act a { text-decoration: none; font-size: 12px; padding: 6px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--field); color: var(--ink); }
+  .it .act a.p { border-color: var(--accent); color: var(--accent); }
+  .msg { text-align: center; color: var(--muted); padding: 24px 0; font-size: 14px; }
+  .note { font-size: 11px; color: var(--muted); text-align: center; margin-top: 16px; line-height: 1.5; }
+  .note a { color: var(--muted); }
+  .leaflet-container { font: inherit; }
+  .leaflet-popup-content { font-size: 13px; }
+  .grp h2 { display: inline-flex; align-items: center; gap: 4px; margin: 14px 0 7px; padding: 4px 11px; border-radius: 99px; background: linear-gradient(135deg, color-mix(in srgb, var(--c) 45%, #000), color-mix(in srgb, var(--c) 18%, #000)); border: 1px solid color-mix(in srgb, var(--c) 60%, #000); color: color-mix(in srgb, var(--c) 30%, #fff); font-size: 11px; font-weight: 800; letter-spacing: 1px; }
+  .grp .tile.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 30%, #0d0d0d); }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>/* Geniş ekran (PC, 1000 px ve üstü): telefonda hiçbir şey değişmez */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .wrap { max-width: 1000px; }
+  #stick form.search, #stick .place { max-width: 640px; }
+  #cats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; align-items: start; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stick" id="stick">
+    <header>
+      <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+      <h1>📍 En Yakınımda</h1>
+      <span style="width:52px"></span>
+    </header>
+    <form class="search" id="form">
+      <input id="q" type="search" placeholder="İl, ilçe, mahalle ara (ör. Bornova, İzmir)" autocomplete="off">
+      <button type="button" id="loc" aria-label="Konumumu kullan" title="Konumumu kullan">📍</button>
+    </form>
+    <div class="results" id="results"></div>
+    <div class="place"><span id="plabel">Konum seçilmedi</span>
+      <div class="rad" id="rad" data-rad><button data-r="1000">1 km</button><button data-r="3000">3 km</button><button data-r="5000">5 km</button><button data-r="10000">10 km</button></div></div>
+  </div>
+
+  <div id="fs"><div class="fsbar"><b id="fstitle"></b><button type="button" id="fsclose">✕ Kapat</button></div>
+    <form class="search fssearch" data-gonderme="yok"><input id="fsq" type="search" placeholder="Başka yer ara (ör. Aydın, Efeler)" autocomplete="off"><button type="button" id="fsloc" aria-label="Konumumu kullan">📍</button></form>
+    <div class="results fsres" id="fsres"></div>
+    <div class="fsrad rad" data-rad><button data-r="1000">1 km</button><button data-r="3000">3 km</button><button data-r="5000">5 km</button><button data-r="10000">10 km</button></div>
+    <div class="mw fsmw"><iframe id="fsmap" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe><div class="mload" id="fsload"></div></div>
+    <div class="fsbot"><a class="b" id="fsgm" href="#" target="_blank" rel="noopener">🗺️ Google Haritalar'da aç</a></div></div>
+  <div id="panel">
+    <div class="phead"><b id="ptitle"></b><small id="pcount"></small></div>
+    <div class="rad prad" data-rad><button data-r="1000">1 km</button><button data-r="3000">3 km</button><button data-r="5000">5 km</button><button data-r="10000">10 km</button></div>
+    <div class="mtog" id="mtog"><button data-m="g" class="on">🗺️ Google Haritalar</button><button data-m="o">📋 Listedeki yerler</button></div>
+    <div class="mw gmw" id="gmw"><iframe id="gmap" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><div class="mload" id="gload"></div></div>
+    <button type="button" class="fsopen" id="fsopen">⛶ Haritayı tam ekran aç</button>
+    <div id="map"></div>
+    <div id="pinfo"></div>
+    <div class="list" id="plist"></div>
+  </div>
+
+  <div id="cats"></div>
+
+  <p class="note">Harita ve yerler Google Haritalar'dan gösterilir; konum arama <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (Nominatim) ile yapılır.</p>
+</div>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="yakin-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>

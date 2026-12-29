@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<script src="isimler.js"></script>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>King</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="King · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/king.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --felt: #0b2a1c;
+    --felt-line: #164a33;
+    --card: #0d0d0d;
+    --ink: #f2f2f2;
+    --muted: #8a8a8a;
+    --accent: #e0a24f;
+    --red: #e0473a;
+    --win: #3fc283;
+    --line: #262626;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh; min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 8px 10px 10px;
+    user-select: none; -webkit-user-select: none;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 7px; }
+  header .home { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #161616; border: 1px solid #e0a24f !important; font-size: 20px; line-height: 1; text-decoration: none; }
+  header h1 { white-space: nowrap; }
+  footer.copyright { margin-top: auto !important; padding-top: 10px !important; }
+  header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .info { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.3; }
+  .info b { color: var(--accent); }
+  .scores {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    margin: 8px 0; font-size: 12px; text-align: center;
+  }
+  .scores div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px; }
+  .scores b { display: block; font-size: 15px; }
+
+  .table {
+    --cw: 54px;
+    flex: 1;
+    min-height: 300px;
+    position: relative;
+    border-radius: 22px;
+    border: 1px solid #3a50f0;
+    overflow: hidden;
+  }
+  /* Arka planda SADOLAYN gölgesi */
+  .table::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: url("img/logo.webp") center 77% / 70% auto no-repeat;
+    opacity: .2; filter: grayscale(1) brightness(2.4);
+  }
+  .seat, .slot { z-index: 1; }
+  .seat {
+    position: absolute;
+    background: rgba(0,0,0,.55);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px 8px;
+    font-size: 12px;
+    text-align: center;
+    min-width: 64px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .seat .nm { font-weight: 700; font-size: 13px; }
+  .seat .bd { color: var(--muted); }
+  .seat .mini { display: flex; flex-direction: column; align-items: center; gap: 1px; margin-top: 2px; }
+  .seat .mini span { display: flex; gap: 1px; }
+  .seat .bd { line-height: 1.3; white-space: nowrap; }
+  .seat .kc { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); }
+  .seat .kc .kb { width: 10px; height: 14px; border-radius: 2px; border-width: 1px; }
+  .seat .kc .kb::after { inset: 1px; }
+  .seat.turn { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224,162,79,.35); }
+  /* Taç köşede durur: isim kutusunu genişletip yandaki karta değmez */
+  .seat.bidder::after { content: "👑"; position: absolute; top: -9px; right: -5px; font-size: 16px; line-height: 1; }
+  .seat-n { top: 8px; left: 50%; transform: translateX(-50%); }
+  .seat-w { left: 6px; top: 50%; transform: translateY(-50%); }
+  .seat-e { right: 6px; top: 50%; transform: translateY(-50%); }
+  .seat-s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+  /* Geniş ama basık masa: üstteki ve alttaki isim, kartın üstünde/altında değil yanında durur; kartlara yer açılır */
+  .table.basik .seat-n { left: auto; right: calc(50% + var(--mcw, 56px) / 2 + 14px); transform: none; }
+  .table.basik .seat-s { left: calc(50% + var(--mcw, 56px) / 2 + 14px); transform: none; }
+
+  .slot { position: absolute; width: var(--cw); height: calc(var(--cw) * 1.45); }
+  /* Şu an ne oynanıyor (22 Kasım 2026, arkadaş önerisi): masanın sol altında, büyük */
+  .oyunR { position: absolute; left: 8px; bottom: 8px; z-index: 2; max-width: calc(50% - 52px); padding: 6px 10px 7px; border-radius: 12px; background: rgba(0,0,0,.62); border: 1px solid #5a4320; pointer-events: none; line-height: 1.2; }
+  .oyunR:empty { display: none; }
+  .oyunR .ot { display: block; font: 800 11px system-ui, sans-serif; letter-spacing: .12em; color: #9a9a9a; }
+  .oyunR .ot.ceza { color: #ff8f78; } .oyunR .ot.koz { color: #7fe0b0; }
+  .oyunR .oad { display: block; margin-top: 1px; font: italic 700 19px Georgia, "Times New Roman", serif; color: #f3d38a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .oyunR .oad .su { font-style: normal; font-size: 22px; vertical-align: -1px; } .oyunR .oad .su.red { color: #ff6b6b; } .oyunR .oad .su.blk { color: #fff; }
+  .oyunR .oa { display: block; margin-top: 2px; font-size: 11.5px; line-height: 1.3; color: #c9c9c9; }
+  .oyunR.yeni { animation: oyunRGel .45s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes oyunRGel { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .oyunR.yeni { animation: none; } }
+  html[data-tema="acik"] .oyunR { background: rgba(255,255,255,.9); border-color: #e6cf9f; }
+  html[data-tema="acik"] .oyunR .oad { color: #8a5a12; } html[data-tema="acik"] .oyunR .oa { color: #3d4653; }
+  html[data-tema="acik"] .oyunR .ot.ceza { color: #b8442a; } html[data-tema="acik"] .oyunR .ot.koz { color: #1a7a4c; } html[data-tema="acik"] .oyunR .oad .su.blk { color: #10151c; }
+  .slot-n { top: calc(50% - var(--cw) * 1.45 - 6px); left: calc(50% - var(--cw) / 2); }
+  .slot-s { top: calc(50% + 6px); left: calc(50% - var(--cw) / 2); }
+  /* Dört kart kare bir artı oluşturur: yandaki kartlar ortadaki kartlara yaslanır (eskiden 12px açıktaydı) */
+  .slot-w { top: calc(50% - var(--cw) * .725); left: calc(50% - var(--cw) * 1.42 - 3px); z-index: 1; }
+  .slot-e { top: calc(50% - var(--cw) * .725); left: calc(50% + var(--cw) * .42 + 3px); z-index: 1; }
+
+  .card.win { box-shadow: 0 0 0 3px var(--win), 0 4px 12px rgba(0,0,0,.4); }
+  .pop { animation: pop .18s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .status {
+    min-height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 15px; padding: 6px 4px;
+  }
+  .panel { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .panel.show { display: flex; }
+  .panel button, .btn {
+    min-width: 44px; padding: 10px 12px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .panel button.pass { border-color: var(--red); color: var(--red); }
+  .panel button.suit { font-size: 26px; padding: 6px 16px; }
+  .panel button.suit.red { color: var(--red); }
+
+  .hand { --cw: 58px; position: relative; height: calc(var(--cw) * 1.45 + var(--cw) * .3 + 16px); }
+  .hand .card .r { left: 4%; }
+  .hand .card .r.ten { transform: scaleX(calc(.64 * var(--kx, 1))); letter-spacing: -3px; }
+  /* Yelpaze: kartlar alttaki bir noktanın çevresinde dönerek oval dizilir; ortadakiler yukarıda, kenardakiler aşağıda */
+  .hand { touch-action: none; }
+  .hand .card { position: absolute; top: 12px; transform-origin: 50% 115%; transform: rotate(var(--rot, 0deg)); transition: transform .12s, filter .12s, left .2s, top .2s; cursor: pointer; }
+  .hand .card.ok { transform: rotate(var(--rot, 0deg)) translateY(-10px); box-shadow: 0 0 0 2px var(--accent), 0 6px 12px rgba(0,0,0,.45); }
+  .hand .card.no { filter: brightness(.5); cursor: default; }
+  /* Parmağın altındaki kart: büyür ve kalkar; bırakınca atılır */
+  .hand .card.sec { transform: rotate(var(--rot, 0deg)) translateY(-26px) scale(1.1); z-index: 40; box-shadow: 0 0 0 3px var(--accent), 0 12px 22px rgba(0,0,0,.6); }
+  .hand .card.no.sec { transform: rotate(var(--rot, 0deg)) translateY(-6px); box-shadow: 0 0 0 2px var(--red); }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.8);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px; width: 100%; max-width: 360px; text-align: center;
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .modal table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+  .modal td, .modal th { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .modal th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .pos { color: var(--win); }
+  .neg { color: var(--red); }
+  .modal .btn { width: 100%; background: var(--accent); border-color: var(--accent); color: #000; }
+  .rules { font-size: 13px; color: var(--muted); text-align: left; line-height: 1.5; margin: 0 0 14px; padding-left: 18px; }
+  /* Pencere, tarayıcının araç çubukları arasında kalan görünür alana sığar; sığmazsa kaydırılır (vh yerine dvh) */
+  .overlay, .ov { overflow-y: auto; overscroll-behavior: contain; }
+  .modal { margin: auto; max-height: 92vh; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .ykSec { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; padding: 9px 12px; background: #141414; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left; }
+  .ykSec input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ykSec i { width: 42px; height: 24px; border-radius: 999px; background: #3a3a3a; flex: none; position: relative; transition: background .2s; }
+  .ykSec i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #bdbdbd; transition: transform .2s, background .2s; }
+  .ykSec input:checked + i { background: var(--accent); }
+  .ykSec input:checked + i::after { transform: translateX(18px); background: #fff7e6; }
+  .ykSec input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ykSec span { font-size: 14.5px; line-height: 1.35; }
+  .ykSec small { display: block; font-size: 12px; color: #9a9a9a; margin-top: 2px; }
+  .mDet { text-align: left; margin: 0 0 8px; background: #141414; border: 1px solid var(--line); border-radius: 12px; padding: 5px 12px; }
+  .mDet summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 5px 0; color: var(--accent); }
+  .mDet .rules { margin: 6px 0 6px; }
+  .mDet .isimler, .mDet > div { margin-bottom: 6px; }
+  .panel button small { font-weight: 400; }
+  #ctPanel button { font-size: 14px; padding: 10px; }
+  #ctPanel button.locked { opacity: .35; cursor: not-allowed; }
+  .pens { display: none; flex-wrap: wrap; justify-content: center; gap: 3px; margin: -2px 0 8px; align-items: center; }
+  .pens.show { display: flex; }
+  .pens .pl { font-size: 11px; color: var(--muted); margin-right: 4px; }
+  .pc { min-width: 30px; padding: 3px 4px 2px; border-radius: 6px; background: #f7f4ee; color: #111; font-weight: 800; font-size: 13px; text-align: center; line-height: 1.05; border: 1px solid #bbb; }
+  .pc.red { color: var(--red); }
+  .pc i { display: block; font-style: normal; font-size: 9px; font-weight: 700; color: #fff; background: #555; border-radius: 3px; margin-top: 2px; padding: 0 2px; }
+  .pc.out { opacity: .55; background: #cfcac0; }
+  .pc.out i { background: var(--red); }
+  .pc.me i { background: #b3261e; }
+  .pc.wait i { background: transparent; color: #999; }
+  .cetbtn { background: #161616; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  #overlay2 { z-index: 20; }
+  #overlay2 { padding: 8px; }
+  #overlay2 { padding: 6px; }
+  #overlay2 .modal { max-width: 400px; max-height: 97vh; max-height: calc(100dvh - 12px); overflow-y: auto; padding: 8px 8px 10px; }
+  #overlay2 .modal h2 { font-size: 15px; margin-bottom: 0; }
+  #overlay2 .modal p { font-size: 11px; margin-bottom: 4px; }
+  #overlay2 .modal .btn { padding: 7px; font-size: 14px; margin-top: 4px; }
+  .cet { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 6px; }
+  .cet th, .cet td { padding: 2px 2px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+  .cet th { color: var(--muted); font-weight: 600; font-size: 11px; position: sticky; top: -16px; background: var(--card); }
+  .cet td.oy { text-align: left; white-space: normal; }
+  .cet tr.tot td { font-weight: 700; font-size: 13px; border-top: 2px solid var(--accent); }
+  .cet tr.next td { color: var(--muted); }
+  .grid4 { display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 6px; }
+  .grid4 .blk { padding: 3px 3px 4px; text-align: center; }
+  .grid4 .blk:nth-child(1) { border-right: 2px solid #3a50f0; border-bottom: 2px solid #3a50f0; }
+  .grid4 .blk:nth-child(2) { border-bottom: 2px solid #3a50f0; }
+  .grid4 .blk:nth-child(3) { border-right: 2px solid #3a50f0; }
+  .grid4 .blk.cur .bn::after { content: " 👑"; }
+  .blk .bn { font-weight: 700; font-size: 12px; margin-bottom: 1px; }
+  .blk .syms { display: flex; justify-content: center; gap: 1px; }
+  .blk .syms .sp { width: 4px; }
+  .blk .sym { display: flex; flex-direction: column; align-items: center; width: 22px; }
+  .blk .sym i { font-style: normal; font-size: 7.5px; color: var(--muted); line-height: 1.1; height: 9px; overflow: hidden; white-space: nowrap; }
+  .blk .bt2 { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 10px; color: var(--muted); padding: 1px 4px 0; border-top: 1px solid var(--line); margin-top: 2px; }
+  .blk .bt2 b { font-size: 10.5px; }
+  .blk .bt2 .pp { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .blk .bt2 .pp.neg { color: #e0473a; } .blk .bt2 .pp.pos { color: var(--win); }
+  .blk .bt { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); padding: 1px 6px; }
+  .blk .bt b { font-size: 12px; }
+  .blk .bt.tot { border-top: 1px solid var(--line); margin-top: 3px; padding-top: 3px; color: var(--ink); }
+  .blk .bt.tot b { font-size: 15px; }
+  .czl { display: grid; grid-template-columns: 1fr 1fr; gap: 1px 10px; text-align: left; font-size: 11px; margin-bottom: 5px; }
+  .czl .cz { display: flex; align-items: center; gap: 5px; }
+  .czl .cn { flex: 1; }
+  .czl .cz.done .cn { text-decoration: line-through; text-decoration-color: #e0473a; text-decoration-thickness: 2px; color: var(--muted); }
+  .czl .mk { width: 9px; height: 9px; border: 1.5px solid #666; border-radius: 3px; }
+  .czl .mk.on { background: #e0473a; border-color: #e0473a; }
+  .potk { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 5px; }
+  .potk div { background: #111; border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; font-size: 9.5px; color: var(--muted); line-height: 1.3; }
+  .potk b { color: var(--ink); font-size: 12px; margin: 0 3px; }
+  .potk i { font-style: normal; }
+  .hak { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; text-align: left; font-size: 12px; margin-bottom: 12px; }
+  .hak div { background: #111; border: 1px solid var(--line); border-radius: 10px; padding: 7px 8px; }
+  .hak b { color: var(--ink); }
+  .hak .ok { color: var(--win); }
+  .hak .no { color: var(--muted); }
+
+  /* ===== Tablet, katlanır telefonun iç ekranı ve bilgisayar (Aralık 2026): masa, kartlar ve yazılar ekranla birlikte büyür ===== */
+  @media (min-width: 700px) and (min-height: 601px) {
+    body { max-width: min(940px, 128vh); padding: 12px 16px 12px; }
+    .table::before { background-position: center; background-size: auto 82%; }
+    body > header h1 { font-size: 24px; }
+    .info { font-size: 15px; }
+    .scores { gap: 8px; margin: 10px 0; font-size: 14px; }
+    .scores div { padding: 6px 4px; border-radius: 10px; }
+    .scores b { font-size: 18px; }
+    .seat { font-size: 14px; padding: 7px 14px; min-width: 104px; border-radius: 14px; }
+    .seat .nm { font-size: 16px; }
+    .status { min-height: 44px; font-size: 17px; }
+    .panel { gap: 9px; }
+    .panel button { min-width: 54px; padding: 11px 14px; font-size: 18px; }
+    .modal { max-width: 420px; }
+    .pc { min-width: 36px; font-size: 15px; } .pc i { font-size: 11px; } .pens .pl { font-size: 13px; }
+    .oyunR { left: 12px; bottom: 12px; padding: 9px 15px 10px; } .oyunR .ot { font-size: 12.5px; } .oyunR .oad { font-size: 24px; } .oyunR .oad .su { font-size: 27px; } .oyunR .oa { font-size: 13.5px; }
+    .seat .kc .kb { width: 13px; height: 18px; } .seat .mini { flex-direction: row; justify-content: center; gap: 7px; margin-top: 4px; } .seat .mini svg { width: 16px; height: 15px; } .seat .bd { display: inline-block; margin: 2px 3px 0; }
+    #ctPanel button { font-size: 16px; padding: 11px 13px; }
+  }
+  /* ===== Yan mod (telefon yatay; Kasım 2026): masa solda tam boy, sağda başlık, puanlar, durum, düğmeler ve el.
+     Dik düzene dokunulmaz; yalnızca alçak yatay ekranda (telefon) devreye girer, tablet ve bilgisayar aynı kalır. ===== */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #telAc { display: none !important; } /* bilgisayardaki "Telefonda aç" düğmesi alçak pencerede tahtanın üstüne binmesin */
+    body { display: grid; max-width: none; width: 100%; min-height: 0; height: 100vh; height: 100dvh; overflow-y: auto; padding: 6px 12px 4px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto; column-gap: 14px; }
+    body > header { grid-column: 2; grid-row: 1; }
+    body > header h1 { font-size: 18px; }
+    .scores { grid-column: 2; grid-row: 2; margin: 6px 0 2px; }
+    .pens { grid-column: 2; grid-row: 3; }
+    .table { grid-column: 1; grid-row: 1 / -1; min-height: 0; height: auto; }
+    .status { grid-column: 2; grid-row: 4; min-height: 30px; font-size: 14px; padding: 4px 2px; }
+    .panel { grid-column: 2; grid-row: 5; align-self: start; margin: 0; }
+    .panel button { padding: 8px 10px; font-size: 15px; }
+    .hand { grid-column: 2; grid-row: 6; --cw: 50px; }
+    .seat .mini { flex-direction: row; justify-content: center; gap: 5px; } .seat .bd { display: inline-block; margin: 0 2px; } /* alçak masada isim kutusu kısalır, üstteki kart altına girmez */
+    footer.copyright { grid-column: 2; grid-row: 7; margin: 0 !important; padding: 2px 0 0 !important; font-size: 11px; }
+    .panel { gap: 5px; min-height: 0; max-height: 100%; overflow-y: auto; align-content: flex-start; }
+  }
+  /* Çok alçak yatay ekran (tarayıcı çubukları açık): alt bilgi gizlenir, düğmeler küçülür; el hep görünür kalır */
+  @media (orientation: landscape) and (max-height: 400px) {
+    footer.copyright { display: none; }
+    .status { font-size: 13px; min-height: 0; }
+    .panel button { padding: 6px 9px; font-size: 14px; min-width: 40px; }
+    .scores { margin: 4px 0 0; font-size: 11px; } .scores div { padding: 2px; } .scores b { font-size: 13px; }
+    body > header .home, body > header > a, body > header .kmBtn { transform: scale(.85); }
+    .hand { --cw: 44px; }
+    #ctPanel { display: none; } #ctPanel.show { display: grid; grid-template-columns: repeat(4, 1fr); }
+    #ctPanel button { padding: 4px 3px; font-size: 12px; min-height: 30px; } #ctPanel button small { display: none; }
+  }
+</style>
+<script src="cardsound.js?v=3"></script>
+<script src="kartmasa.js?v=9" data-oyun="king"></script>
+<script src="isq.js"></script>
+<script src="token.js?v=3"></script>
+<script src="kingai.js?v=2"></script>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-ses-dugmesi="yok">
+<script src="oyunsaat.js" data-kilit="sayfa"></script>
+<header>
+  <a class="home" href="oyunlar.html" title="Oyunlar" aria-label="Oyunlar">🎮</a>
+  <h1>👑 King</h1>
+  <button class="cetbtn" id="cetBtn" type="button">📋 Cetvel</button>
+  <div class="info" id="info">El: –<br>Oyun: –</div>
+  <button class="kmBtn" id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+</header>
+
+<div class="scores" id="scores"></div>
+<div class="pens" id="pens"></div>
+
+<div class="table" id="table">
+  <div class="seat seat-n" id="seat2"></div>
+  <div class="seat seat-w" id="seat3"></div>
+  <div class="seat seat-e" id="seat1"></div>
+  <div class="seat seat-s" id="seat0"></div>
+  <div class="slot slot-s" id="slot0"></div>
+  <div class="slot slot-e" id="slot1"></div>
+  <div class="slot slot-n" id="slot2"></div>
+  <div class="slot slot-w" id="slot3"></div>
+  <div class="oyunR" id="oyunR" aria-live="polite"></div>
+</div>
+
+<div class="status" id="status"></div>
+<div class="panel" id="ctPanel"></div>
+<div class="panel" id="trumpPanel"></div>
+<div class="hand kose" id="hand"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+<div class="overlay" id="overlay2">
+  <div class="modal" id="modal2"></div>
+</div>
+
+<script src="king-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>

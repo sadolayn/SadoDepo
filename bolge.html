@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bölge Nabzı</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Bölge Nabzı · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/bolge.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root { --bg: #000; --ink: #f2f2f2; --muted: #8a8a8a; --c: #f0975a; --c2: #ffdcc4; --k1: #120d08; --k2: #1a0d04; --cz: #4a2c18; --field: #161616; --line: #262626; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 12px 16px 32px; }
+  .wrap { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+  header { display: flex; align-items: center; justify-content: space-between; }
+  header h1 { margin: 0; font-size: 20px; text-align: center; }
+  header h1 small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 500; color: #c9a88c; }
+  .giris { font-size: 13px; line-height: 1.5; color: #b9b9b9; margin: 0 2px; }
+  .kart { padding: 14px; border-radius: 18px; background: var(--k1); border: 1px solid #5a3a22; display: flex; flex-direction: column; gap: 10px; }
+  .kart h2 { margin: 0; font-size: 15px; color: var(--c2); display: flex; align-items: baseline; gap: 8px; }
+  .kart h2 small { font-size: 12px; font-weight: 400; color: #a5876f; }
+  small { font-size: 12px; color: #c9a88c; line-height: 1.4; }
+  button, input { font: inherit; }
+  .konum { width: 100%; min-height: 48px; border-radius: 12px; border: 0; background: var(--c); color: #1a0d04; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .konum.ikinci { background: transparent; border: 1px solid var(--c); color: var(--c2); }
+  .ara { display: flex; gap: 6px; scroll-margin-top: 10px; }
+  body.yaziyor { padding-bottom: 75vh; } /* sayfa kısa olsa da kutu yukarı kayabilsin */
+  /* Arama kutusu turuncu şeritle belirgin; yönlendirme cümlesi kutunun içinde, altında yazma alanı */
+  .kutu { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--c); background: var(--field); box-shadow: 0 0 0 3px rgba(240, 151, 90, .14); cursor: text; }
+  .kutu:focus-within { box-shadow: 0 0 0 4px rgba(240, 151, 90, .32); }
+  .kutu .ik { flex: none; font-size: 16px; }
+  .ara input::placeholder { color: #b8957a; }
+  .ara input { width: 100%; min-height: 50px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 16px; outline: none; }
+  .oner { display: flex; flex-direction: column; } .oner:empty { display: none; }
+  .oner button { display: flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 12px; border: 0; border-bottom: 1px solid #2a1a0e; background: #1a120b; color: var(--c2); font-size: 15px; text-align: left; cursor: pointer; }
+  .oner button:first-child { border-radius: 12px 12px 0 0; } .oner button:last-child { border-radius: 0 0 12px 12px; border-bottom: 0; } .oner button:only-child { border-radius: 12px; }
+  .oner button small { color: #a5876f; } .oner > small { padding: 4px 2px; }
+  .cipler { display: flex; flex-wrap: wrap; gap: 6px; } /* hepsi görünsün: yana kaydırma yok */
+  .cipler button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--cz); background: var(--k2); color: var(--c2); font-size: 13px; cursor: pointer; }
+  .not { color: #ffb38f; }
+  .sonBas { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .sonBas button { min-height: 32px; padding: 0 4px; border: 0; background: none; color: #a5876f; font-size: 12px; text-decoration: underline; cursor: pointer; }
+  .sonC { display: inline-flex; align-items: stretch; border-radius: 99px; border: 1px solid var(--cz); background: var(--k2); overflow: hidden; }
+  .cipler .sonC button { border: 0; border-radius: 0; background: none; }
+  .cipler .sonC button:first-child { padding: 0 6px 0 12px; }
+  .cipler .sonC .sonX { min-width: 36px; padding: 0 10px 0 6px; color: #a5876f; font-size: 13px; border-left: 1px solid var(--cz); }
+  .yer { padding: 14px; border-radius: 18px; background: #2c1608; border: 1px solid var(--c); display: flex; flex-direction: column; gap: 10px; }
+  .yerUst { display: flex; align-items: center; gap: 8px; } .yerAd { flex: 1; min-width: 0; font-size: 22px; font-weight: 800; color: #fff; }
+  .yerUst small { flex: none; } .yerUst button { width: 34px; height: 34px; border-radius: 50%; border: 0; background: rgba(255,255,255,.08); color: var(--c2); cursor: pointer; }
+  .sure { display: grid; grid-template-columns: repeat(3, 1fr); padding: 3px; border-radius: 12px; background: var(--k2); }
+  .sure button { min-height: 38px; border: 0; border-radius: 10px; background: transparent; color: #c9a88c; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .sure button.on { background: var(--c); color: #1a0d04; font-weight: 800; }
+  .tum { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 58px; border-radius: 12px; background: var(--c); color: #1a0d04; font-size: 16px; font-weight: 800; text-decoration: none; }
+  .tum small { font-size: 12px; font-weight: 700; color: #4a2410; }
+  /* Bu hafta bölgende: iki hızlı düğme (son 7 gün) ve resmî ilan köprüsü — 18 Kasım 2026 */
+  .hft { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 4px; }
+  .hft a { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 12px; border: 1px solid #5a4320; background: rgba(224,162,79,.08); color: inherit; text-decoration: none; min-height: 48px; transition: transform .15s, border-color .2s; }
+  .hft a:active { transform: scale(.975); }
+  .hft a b { display: block; font-size: 14px; } .hft a small { display: block; font-size: 11.5px; color: #8a8a8a; }
+  .hft a > span:first-child { font-size: 20px; }
+  .ilanK { display: flex; align-items: center; gap: 10px; margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; border: 1px solid #262626; color: inherit; text-decoration: none; min-height: 48px; }
+  .ilanK > span:nth-child(1) { flex: 1; } .ilanK b { display: block; font-size: 14px; } .ilanK small { font-size: 12px; color: #8a8a8a; }
+  /* Dünya: ülke + il (ör. Aydın ile ilgili Almanya haberleri) */
+  .tum.ikinci { min-height: 52px; padding: 6px 10px; background: transparent; border: 1px solid var(--c); color: var(--c2); font-size: 15px; text-align: center; }
+  .tum.ikinci small { color: #c9a88c; font-weight: 600; }
+  .ilSec { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c9a88c; }
+  .daralt { display: flex; align-items: center; gap: 10px; min-height: 44px; margin-top: 2px; font-size: 13.5px; color: var(--c2); cursor: pointer; }
+  .daralt input { width: 22px; height: 22px; margin: 0; accent-color: var(--c); flex: none; }
+  .daralt small { display: block; font-size: 11.5px; color: #a5876f; margin-top: 1px; }
+  .ilSec select { flex: 1; min-width: 0; min-height: 40px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--cz); background: var(--k2); color: var(--c2); font: inherit; font-size: 14px; }
+  .kBas { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .kSure { flex: none; min-height: 32px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--c); background: #2c1608; color: var(--c2); font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  .ipucu { color: #a5876f; margin: 0 2px; }
+  .ipucu.uyari { color: #e9c9a8; background: rgba(240,151,90,.08); border: 1px solid rgba(240,151,90,.3); border-radius: 10px; padding: 8px 10px; margin: 0; line-height: 1.5; } .ipucu.uyari b { color: #fff; }
+  .donem { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: rgba(240, 151, 90, .12); border: 1px solid rgba(240, 151, 90, .4); color: var(--c2); font-size: 13px; line-height: 1.35; }
+  .donem b { color: #fff; }
+  .konular { display: flex; flex-direction: column; gap: 12px; }
+  .grpB { display: flex; align-items: center; gap: 8px; margin: 0 2px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--g); }
+  .grpB::after { content: ""; flex: 1; height: 1px; background: color-mix(in srgb, var(--g) 30%, transparent); }
+  .izgara { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .izgara a { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 10px 0 6px; border-radius: 12px; background: color-mix(in srgb, var(--g) 7%, #0d0906); border: 1px solid color-mix(in srgb, var(--g) 28%, #241510); color: #f4ece4; font-size: 13.5px; font-weight: 600; line-height: 1.2; text-decoration: none; }
+  .izgara a .ik { flex: none; width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; background: color-mix(in srgb, var(--g) 18%, #000); }
+  .izgara a .ad { flex: 1; min-width: 0; } .izgara a .ok { flex: none; font-size: 12px; color: color-mix(in srgb, var(--g) 70%, #fff); opacity: .8; }
+  .izgara a:active { transform: scale(.97); }
+  .izgara a:last-child:nth-child(odd) { grid-column: 1 / -1; } /* tek sayılı grupta son düğme boşluk bırakmasın */
+  .liste { display: flex; flex-direction: column; gap: 6px; }
+  .liste a { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 12px; border-radius: 12px; background: var(--k2); border: 1px solid var(--cz); color: var(--c2); text-decoration: none; }
+  .liste a span { font-size: 20px; flex: none; } .liste a b { display: block; font-size: 14.5px; } .liste a small { display: block; font-size: 12px; color: #a5876f; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.55; margin: 4px 2px 0; }
+  .mod { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: var(--k1); border: 1px solid #5a3a22; }
+  .mod button { position: relative; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: #c9a88c; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .mod button.on { background: var(--c); color: #1a0d04; }
+  .tic5 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin: 0 0 10px; }
+  .tic5 .tk { min-width: 0; overflow: hidden; padding: 8px 6px 7px; border-radius: 12px; border: 1px solid #4a3a22; background: rgba(240,198,116,.06); }
+  .tic5 .tkB { font-size: 10.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #f0c674; margin: 0 0 6px 2px; }
+  .tic5 .tkS { display: flex; gap: 3px; }
+  .tic5 .tkS button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 3px; border-radius: 9px; border: 1px solid transparent; background: transparent; color: #cdb48a; font-size: 10px; font-weight: 700; cursor: pointer; }
+  .tic5 .tkS button i { font-style: normal; font-size: 19px; line-height: 1.1; } .tic5 .tkS button b { font-size: 9.5px; color: #e0a24f; }
+  .tic5 .tkS button.on { background: rgba(240,198,116,.18); border-color: #f0c674; }
+  .tic5 .tkS button.bos { opacity: .4; }
+  .tic5 .tkN { grid-column: 1 / -1; font-size: 11px; color: var(--muted); margin: -2px 2px 0; }
+  .ulkeler.kucuk { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; } .ulkeler.kucuk button { min-height: 38px; padding: 0 5px; gap: 4px; font-size: 11.5px; } .ulkeler.kucuk button .un { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  @media (max-width: 400px) { .ulkeler.kucuk { grid-template-columns: repeat(2, minmax(0, 1fr)); } } /* dar ekranda 3 sütunda adlar kesiliyordu (Suudi Ar…, Güney K…) */ .ulkeler.kucuk button .bay { font-size: 17px; } .ulkeler.kucuk button .un small { display: none; }
+  .ugB { margin: 10px 2px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #f0975a; } .ugB:first-child { margin-top: 0; }
+  .ulkeler { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .ulkeler button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--cz); background: var(--k2); color: var(--c2); font-size: 14.5px; cursor: pointer; text-align: left; }
+  .ulkeler button .bay { font-size: 20px; } .ulkeler button .un { min-width: 0; line-height: 1.2; } .ulkeler button .un small { display: block; font-size: 11px; color: #e0a24f; font-weight: 600; margin-top: 2px; }
+  .ulkeler button.top { border-color: #6b4a1f; background: linear-gradient(160deg, rgba(240,151,90,.16), rgba(240,151,90,.04)); } .ulkeler button.top.on { border-color: var(--c); } .ulkeler button.on { border-color: var(--c); background: #2c1608; color: #fff; font-weight: 700; }
+  .bayr { display: inline-block; width: 20px; height: 15px; border-radius: 2px; vertical-align: -2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
+  .tkS i .bayr { width: 26px; max-width: 100%; height: 19px; } .tkS i { display: block; width: 100%; text-align: center; }
+  .yerAd .bayr { width: 28px; height: 21px; vertical-align: -3px; }
+  [hidden] { display: none !important; }
+/* Bilgisayar (1000 px ve üstü): daha geniş okuma alanı. Telefonda değişiklik yok. */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) { .wrap { max-width: 880px; } }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="bolgesorgu.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>📍 Bölge Nabzı<small>Bölgendeki haberler, tek dokunuşla</small></h1>
+    <span style="width:46px"></span>
+  </header>
+  <div class="mod" role="tablist" aria-label="Türkiye ya da Dünya"><button type="button" role="tab" data-mod="tr"><img class="bayr" src="img/bayrak/tr.svg" alt="" width="20" height="15"> Türkiye</button><button type="button" role="tab" data-mod="dunya" data-yeni="bolgeDunya|2026-11-02|•">🌍 Dünya</button></div>
+
+  <div id="dunya" hidden>
+    <p class="giris">Türkiye'yle bağı güçlü 24 ülkede <b>neler oluyor</b>: ekonomi, faiz, yaptırımlar, ticaret, enerji, gurbetçiler, öğrenciler, seyahat… Haberler Türkçe Google Haberler'de (news.google.com) açılır; bu sayfa haber derlemez.</p>
+    <section class="kart" aria-label="Ülke seç">
+      <h2>Ülke seç</h2>
+      <div id="ulkeler"></div>
+    </section>
+    <div id="ulkeSec" hidden>
+      <section class="yer" aria-label="Seçilen ülke">
+        <div class="yerUst"><span class="yerAd" id="ulkeAd"></span><button type="button" id="ulkeSil" aria-label="Ülkeyi temizle">✕</button></div>
+        <div class="sure" role="group" aria-label="Süre"><button type="button" data-sure="1d">Son 24 saat</button><button type="button" data-sure="7d">Son 7 gün</button><button type="button" data-sure="30d">Son 1 ay</button></div>
+        <a class="tum" id="ulkeTum" target="_blank" rel="noopener">Ülkenin tüm haberleri ↗</a>
+        <a class="tum ikinci" id="ulkeIlA" target="_blank" rel="noopener" hidden></a>
+        <label class="ilSec">📍 <span id="ulkeIlNot">Büyükşehrinle bağı</span><select id="ulkeIl" aria-label="Ülkeyle bağı aranacak büyükşehir"><option value="">Büyükşehir seç</option></select></label>
+        <label class="daralt" id="daraltK" hidden><input type="checkbox" id="daralt"><span id="daraltM"></span></label>
+      </section>
+      <section class="kart" aria-label="Ülke konuları" style="margin-top:14px">
+        <div class="kBas"><h2>Konular <small>başlığında ülke ve konu geçen haberler</small></h2></div>
+        <div class="donem" id="ulkeDonem"></div>
+        <div class="konular" id="ulkeKonu"></div>
+        <small class="ipucu">Liste boş gelirse o sürede o konuda haber çıkmamış demektir; süreyi uzatabilirsin.</small>
+        <small class="ipucu uyari">🗓️ Aramalar <b class="sureNot">son 7 günle</b> açılır. Google bazen eski bir haberi yeni sanabilir; önemli bir haberde <b>yayın tarihine</b> bir göz at.</small>
+      </section>
+    </div>
+  </div>
+
+  <div id="turkiye">
+  <p class="giris">Bulunduğun ya da sorumlu olduğun il / ilçede <b>neler oluyor</b>: atamalar, vefatlar, yatırımlar, açılışlar, kazalar, dolandırıcılık… Haberleri ve kaynakları Google gösterir; bu sayfa haber derlemez.</p>
+
+  <section class="kart" aria-label="Yer seç">
+    <form id="form" class="ara"><label class="kutu" for="yaz"><span class="ik">🔎</span><input id="yaz" type="search" enterkeyhint="search" placeholder="İl, ilçe ya da konum · ör. İncirliova" aria-label="İl, ilçe ya da bakmak istediğin konum" autocomplete="off"></label></form>
+    <div class="oner" id="oner"></div>
+    <button type="button" id="konum" class="konum">📍 Konum bul</button>
+    <small class="not" id="not" hidden></small>
+    <div id="son" hidden><div class="sonBas"><small>Son baktıkların</small><button type="button" id="sonHepsi">Tümünü temizle</button></div><div class="cipler" id="sonL"></div></div>
+  </section>
+
+  <div id="secili" hidden>
+    <section class="yer" aria-label="Seçilen yer">
+      <div class="yerUst"><span class="yerAd" id="yerAd"></span><small id="yerNe"></small><button type="button" id="sil" aria-label="Yeri temizle">✕</button></div>
+      <div class="sure" role="group" aria-label="Süre"><button type="button" data-sure="1d">Son 24 saat</button><button type="button" data-sure="7d">Son 7 gün</button><button type="button" data-sure="30d">Son 1 ay</button></div>
+      <a class="tum" id="tum" target="_blank" rel="noopener">Bölgenin tüm haberleri ↗</a>
+    </section>
+
+    <section class="kart" aria-label="Konular" style="margin-top:14px">
+      <div class="kBas"><h2>Konular <small>başlığında yer ve konu geçen haberler</small></h2><button type="button" id="kSure" class="kSure" aria-label="Süreyi değiştir"></button></div>
+      <div class="donem" id="donem"></div>
+      <div class="hft" id="hft" aria-label="Bu hafta bölgende"></div>
+      <div id="konular" class="konular"></div>
+      <a class="ilanK" href="firma.html">🔎 <span><b>Satışın resmî ilanını bul</b><small>ilan.gov.tr ve UYAP e-Satış, Yol Gösteren'de</small></span><span>›</span></a>
+      <small class="ipucu">Liste boş gelirse o sürede o konuda haber çıkmamış demektir; süreyi uzatabilirsin.</small>
+        <small class="ipucu uyari">🗓️ Aramalar <b class="sureNot">son 7 günle</b> açılır. Google bazen eski bir haberi yeni sanabilir; önemli bir haberde <b>yayın tarihine</b> bir göz at.</small>
+    </section>
+
+    <section class="kart" aria-label="Bölgede" style="margin-top:14px">
+      <h2>Bölgede <small>Google Haritalar</small></h2>
+      <div class="liste" id="harita"></div>
+    </section>
+
+    <section class="kart" aria-label="Kurum telefonları" style="margin-top:14px">
+      <h2>Kurum telefonları <small>dokun, numarayı gör, ara</small></h2>
+      <div class="izgara" id="kurum" style="--g:#4fd1c5"></div>
+    </section>
+
+    <section class="kart" id="komsuK" aria-label="Diğer ilçeler" style="margin-top:14px" hidden>
+      <h2 id="komsuB"></h2><small>A'dan Z'ye · dokununca o ilçe seçilir</small>
+      <div class="cipler" id="komsu"></div>
+    </section>
+  </div>
+
+  </div>
+
+  <p class="note" id="notDunya" hidden>Haberleri ve kaynakları Google Haberler gösterir; Sadolayn bu içeriklerden sorumlu değildir. İhracat ve ithalat sıralaması TÜİK'in 2025 yıllık dış ticaret verisidir. Seçtiğin ülke yalnızca bu cihazda hatırlanır.</p>
+  <p class="note" id="notTr">Haberleri ve kaynakları Google; kurum, işletme bilgilerini ve telefonları Google Haritalar gösterir; Sadolayn bu içeriklerden sorumlu değildir. Konum yalnızca il / ilçe adını bulmak için bir kez OpenStreetMap'e sorulur, kaydedilmez. Son baktığın yerler yalnızca bu cihazda tutulur. İl ve ilçe listesi: PTT posta kodu listesi (turkey-neighbourhoods, MIT).</p>
+</div>
+
+<script src="bolge-ic.js"></script>
+<script src="yeni.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>UçUç</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="UçUç · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/pilot.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root { --bg: #000; --ink: #f2f2f2; --muted: #8a8a8a; --accent: #e0a24f; --line: #262626; --card: #0d0d0d; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); overscroll-behavior: none; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; margin: 0; padding: 8px; user-select: none; touch-action: none;
+    /* Oyun alanı ekranın hem enine hem boyuna sığar: 360×560 oranı korunur, altı hiçbir ekranda kesilmez */
+    --en: min(100vw - 16px, (100vh - 184px) * .64286, 640px); }
+  @supports (height: 100dvh) { body { --en: min(100vw - 16px, (100dvh - 184px) * .64286, 640px); } }
+  header, .hud, .tip { width: max(var(--en), min(100vw - 16px, 340px)); margin-left: auto; margin-right: auto; }
+  .wrap { width: var(--en); margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  header h1 { margin: 0; font-size: 19px; }
+  .hud { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 8px; align-items: center; font-size: 13px; margin-bottom: 6px; }
+  .hud b { font-size: 16px; }
+  .fuel { height: 14px; border-radius: 99px; background: #222; border: 1px solid #333; position: relative; overflow: hidden; }
+  .fuel i { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ef6a4c, #e0a24f 35%, #3fc283 70%); border-radius: 99px; }
+  .fuel span { position: absolute; inset: 0; text-align: center; font-size: 11px; line-height: 13px; font-weight: 800; color: #fff; text-shadow: 0 0 3px #000, 0 0 2px #000; }
+  .wrap { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+  canvas { display: block; width: 100%; height: auto; aspect-ratio: 360 / 560; background: #2a7238; }
+  .overlay { position: absolute; inset: 0; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
+  .overlay.hide { display: none; }
+  .box { text-align: center; margin: auto; }
+  .box h2 { margin: 0 0 6px; font-size: 28px; color: var(--accent); letter-spacing: 1px; }
+  .box p { margin: 0 0 14px; color: #ccc; font-size: 14px; line-height: 1.5; }
+  .btn { padding: 13px 28px; border-radius: 12px; background: var(--accent); border: none; color: #000; font-size: 17px; font-weight: 800; cursor: pointer; }
+  .tip { text-align: center; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  /* Telefon yatay: oyun ortada tam boy; başlık ve ipucu solda, puan ve yakıt sağda */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #telAc { display: none !important; } /* bilgisayardaki "Telefonda aç" düğmesi alçak pencerede tahtanın üstüne binmesin */
+    body { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 14px; height: 100vh; height: 100dvh; overflow: hidden; --en: calc((100vh - 18px) * .64286); }
+    @supports (height: 100dvh) { body { --en: calc((100dvh - 18px) * .64286); } }
+    header, .hud, .tip { width: auto; margin: 0; }
+    header { grid-column: 1; grid-row: 1; }
+    .tip { grid-column: 1; grid-row: 2 / 4; align-self: end; text-align: left; line-height: 1.45; }
+    .wrap { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+    .hud { grid-column: 3; grid-row: 1; grid-template-columns: 1fr 1fr; row-gap: 10px; }
+    .hud .fuel { grid-column: 1 / -1; grid-row: 2; }
+    footer.copyright { grid-column: 3; grid-row: 3; margin: 0 !important; padding: 0 !important; }
+    .overlay { padding: 10px; }
+    .box h2 { font-size: 22px; }
+    .box p { font-size: 12.5px; line-height: 1.4; margin-bottom: 10px; }
+    .btn { padding: 11px 24px; }
+  }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<script src="oyunsaat.js" data-kilit="sayfa"></script>
+<header>
+  <a href="oyunlar.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Oyunlar" aria-label="Oyunlar">🎮</a>
+  <h1>✈️ UçUç</h1>
+  <button id="snd" aria-label="Sesi aç ya da kapat" style="width:46px;height:46px;flex:0 0 46px;background:none;border:1px solid #262626;border-radius:14px;color:#f2f2f2;font-size:18px;padding:0;cursor:pointer">🔊</button>
+</header>
+<div class="hud">
+  <div>Puan <b id="score">0</b></div>
+  <div class="fuel"><i id="fuelBar" style="width:100%"></i><span>YAKIT</span></div>
+  <div style="text-align:right"><span id="lives">✈️✈️✈️</span></div>
+</div>
+<div class="wrap" id="wrap">
+  <canvas id="c" width="360" height="560"></canvas>
+  <div class="overlay" id="ov"><div class="box" id="box"></div></div>
+</div>
+<div class="tip">Parmağını sağa sola kaydırarak uç · ateş otomatik · depo üstündeyken zaman yavaşlar, yakıtın tam dolar</div>
+
+<script src="pilot-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>

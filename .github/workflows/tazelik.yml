@@ -1,0 +1,16 @@
+name: Veri tazelik kontrolü
+# Kendiliğinden güncellenen dosyalar gerçekten güncelleniyor mu? Günde bir kez bakar (27 Aralık 2026). Bir veri uzun süredir
+# yenilenmiyorsa adım kırmızı olur ve GitHub mail atar; kısa süreli aksamalar için mail gelmez. Sınırlar: scripts/tazelik.py.
+on:
+  schedule:
+    - cron: "47 5 * * *"   # 08:47 İstanbul
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - run: python3 scripts/tazelik.py

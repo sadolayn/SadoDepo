@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<script src="isimler.js"></script>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Batak</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Batak · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/batak.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --felt: #0b2a1c;
+    --felt-line: #164a33;
+    --card: #0d0d0d;
+    --ink: #f2f2f2;
+    --muted: #8a8a8a;
+    --accent: #e0a24f;
+    --red: #e0473a;
+    --win: #3fc283;
+    --line: #262626;
+    --cw: 56px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 10px 10px 14px;
+    user-select: none;
+  }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  header a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .info { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.3; }
+  .info b { color: var(--accent); }
+  .scores {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    margin: 8px 0; font-size: 12px; text-align: center;
+  }
+  .scores div { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 2px; }
+  .scores b { display: block; font-size: 15px; }
+
+  .table {
+    flex: 1;
+    min-height: 330px;
+    position: relative;
+    background: linear-gradient(135deg, #2a3fe0 0%, #1a2bb8 55%, #13208f 100%);
+    border-radius: 22px;
+    border: 1px solid #3a50f0;
+    overflow: hidden;
+  }
+  /* Arka planda SADOLAYN gölgesi */
+  .table::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: url("img/logo.webp") center 77% / 70% auto no-repeat;
+    opacity: .2; filter: grayscale(1) brightness(2.4);
+  }
+  .seat, .slot { z-index: 1; }
+  .seat {
+    position: absolute;
+    background: rgba(0,0,0,.55);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 5px 8px;
+    font-size: 12px;
+    text-align: center;
+    min-width: 78px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .seat .nm { font-weight: 700; font-size: 13px; }
+  .seat .bd { color: var(--muted); }
+  .seat.turn { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(224,162,79,.35); }
+  /* Taç köşede durur: isim kutusunu genişletip yandaki karta değmez */
+  .seat.bidder::after { content: "👑"; position: absolute; top: -9px; right: -5px; font-size: 16px; line-height: 1; }
+  .seat-n { top: 8px; left: 50%; transform: translateX(-50%); }
+  .seat-w { left: 6px; top: 50%; transform: translateY(-50%); }
+  .seat-e { right: 6px; top: 50%; transform: translateY(-50%); }
+  .seat-s { bottom: 8px; left: 50%; transform: translateX(-50%); }
+  /* Geniş ama basık masa: üstteki ve alttaki isim, kartın üstünde/altında değil yanında durur; kartlara yer açılır */
+  .table.basik .seat-n { left: auto; right: calc(50% + var(--mcw, 56px) / 2 + 14px); transform: none; }
+  .table.basik .seat-s { left: calc(50% + var(--mcw, 56px) / 2 + 14px); transform: none; }
+
+  .slot { position: absolute; width: var(--cw); height: calc(var(--cw) * 1.45); }
+  .slot-n { top: 64px; left: 50%; transform: translateX(-50%); }
+  .slot-s { bottom: 64px; left: 50%; transform: translateX(-50%); }
+  .slot-w { left: 90px; top: 50%; transform: translateY(-50%); }
+  .slot-e { right: 90px; top: 50%; transform: translateY(-50%); }
+
+  /* Kart yüzü, masa rengi ve kart arkası ortak ayarlardan (kartmasa.js) gelir */
+  .card.win { outline: 3px solid var(--win); }
+  .pop { animation: pop .18s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .status {
+    min-height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 15px; padding: 6px 4px;
+  }
+  .panel { display: none; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 8px; }
+  .panel.show { display: flex; }
+  /* İhale boyunca düğmelerin yeri hep ayrılır: sıra sana gelip gidince masa zıplamaz */
+  .panelYer { display: contents; }
+  @media not all and (orientation: landscape) and (max-height: 600px) {
+    body.ihale .panelYer { display: flex; align-items: center; justify-content: center; min-height: 98px; margin-bottom: 8px; }
+    body.ihale .panelYer .panel { margin-bottom: 0; }
+  }
+  .panel button, .btn {
+    min-width: 44px; padding: 10px 12px;
+    border-radius: 10px; border: 1px solid var(--line);
+    background: var(--card); color: var(--ink);
+    font-size: 16px; font-weight: 600; cursor: pointer;
+  }
+  .panel button.pass { border-color: var(--red); color: var(--red); }
+  .panel button.suit { font-size: 26px; padding: 6px 16px; }
+  .panel button.suit.red { color: var(--red); }
+
+  /* Kısa ekranda (tarayıcı çubukları açıkken) masa biraz küçülür, eldeki kartlar hep görünür */
+  @media (max-height: 760px) { .table { min-height: 250px; } }
+  .hand {
+    display: flex; justify-content: center;
+    padding: 14px 0 4px; min-height: 90px;
+  }
+  .hand .card { margin-left: -30px; transition: transform .12s, filter .12s; cursor: pointer; }
+  .hand .card:first-child { margin-left: 0; }
+  .hand .card.ok { transform: translateY(-10px); }
+  .hand .card.no { filter: brightness(.5); cursor: default; } /* koyulaşır, saydamlaşmaz: alttaki kart görünmez */
+  .hand .card.ok:active { transform: translateY(-16px); }
+  /* Kendi elin: yelpaze (oval) diziliş; parmağın altındaki kart kalkar, bırakınca atılır */
+  .hand.yelpaze { display: block; position: relative; padding: 0; min-height: 0; height: calc(var(--cw) * 1.45 + var(--cw) * .3 + 18px); touch-action: none; }
+  .hand.yelpaze .card { position: absolute; margin-left: 0; top: 12px; transform-origin: 50% 115%; transform: rotate(var(--rot, 0deg)); transition: transform .12s, filter .12s, left .2s, top .2s; }
+  .hand.yelpaze .card.ok { transform: rotate(var(--rot, 0deg)) translateY(-10px); }
+  .hand.yelpaze .card.ok:active { transform: rotate(var(--rot, 0deg)) translateY(-10px); }
+  .hand.yelpaze .card.sec { transform: rotate(var(--rot, 0deg)) translateY(-26px) scale(1.1); z-index: 40; box-shadow: 0 0 0 3px var(--accent), 0 12px 22px rgba(0,0,0,.6); }
+  .hand.yelpaze .card.no.sec { transform: rotate(var(--rot, 0deg)) translateY(-6px); box-shadow: 0 0 0 2px var(--red); }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.8);
+    display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10;
+  }
+  .overlay.show { display: flex; }
+  .modal {
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    padding: 20px; width: 100%; max-width: 360px; text-align: center;
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .modal table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+  .modal td, .modal th { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .modal th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .pos { color: var(--win); }
+  .neg { color: var(--red); }
+  .opts { text-align: left; margin-bottom: 10px; }
+  .opts label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 5px; }
+  .seg { display: flex; gap: 4px; background: #111; border: 1px solid var(--line); border-radius: 12px; padding: 3px; }
+  .seg button { flex: 1; padding: 8px 4px; border: none; border-radius: 9px; background: transparent; color: var(--muted); font-size: 13px; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #000; }
+  /* Pencere, tarayıcının araç çubukları arasında kalan görünür alana sığar; sığmazsa kaydırılır (vh yerine dvh) */
+  .overlay, .ov { overflow-y: auto; overscroll-behavior: contain; }
+  .modal { margin: auto; max-height: 92vh; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  /* Masa kur — Sadolayn teması (koyu mürdüm, altın vurgu, serif başlık) */
+  .modal.ayar { max-width: 560px; padding: 0 0 16px; background: radial-gradient(120% 80% at 50% 0%, #2a1b33, #160f1d 70%); border: 1px solid #5b3f22; border-radius: 22px; color: #f3e9d8; text-align: left; overflow-x: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,160,.12); }
+  .ayar .ah { position: relative; padding: 16px 52px 12px; text-align: center; border-bottom: 1px solid rgba(224,162,79,.25); }
+  .ayar .ah h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 700; font-size: 26px; color: #f0c674; letter-spacing: .5px; }
+  .ayar .aw { display: inline-block; margin-top: 6px; font-size: 12px; color: #d9c7ad; background: rgba(224,162,79,.12); border: 1px solid rgba(224,162,79,.3); border-radius: 999px; padding: 3px 10px; }
+  .ayar .ax { position: absolute; right: 12px; top: 14px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(240,198,116,.5); background: transparent; color: #f0c674; font-size: 15px; cursor: pointer; }
+  .ayar .abal { display: flex; justify-content: space-between; align-items: center; margin: 12px 14px 0; padding: 10px 14px; border-radius: 14px; background: linear-gradient(90deg, rgba(240,198,116,.16), rgba(240,198,116,.04)); font-size: 13px; color: #d9c7ad; }
+  .ayar .abal b { font-size: 17px; color: #ffe2a6; }
+  .ayar .asec { margin: 14px 16px 2px; font-size: 11.5px; letter-spacing: 2px; text-transform: uppercase; color: #b79a74; }
+  .ayar .agrid { display: grid; grid-template-columns: 1fr; gap: 10px; padding: 8px 16px 4px; }
+  @media (min-width: 520px) { .ayar .agrid { grid-template-columns: 1fr 1fr; column-gap: 22px; } }
+  .ayar .arow { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 15px; }
+  .ayar .arow > span { white-space: nowrap; color: #eadcc6; }
+  .ayar .step { display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,.28); border: 1px solid rgba(240,198,116,.2); border-radius: 999px; padding: 3px; }
+  .ayar .step button { width: 32px; height: 32px; border-radius: 50%; border: none; background: linear-gradient(180deg, #f3cf86, #d9a54a); color: #2a1a05; font-size: 18px; font-weight: 800; line-height: 1; cursor: pointer; }
+  .ayar .step button:active { transform: scale(.92); }
+  .ayar .step b { min-width: 74px; text-align: center; font-size: 16px; color: #fff3dc; font-variant-numeric: tabular-nums; }
+  .ayar .chk { display: flex; align-items: center; gap: 10px; font-size: 15px; cursor: pointer; margin: 0; color: #eadcc6; }
+  .ayar .chk input { display: none; }
+  .ayar .chk i { width: 42px; height: 24px; border-radius: 999px; background: #3b2f45; flex: none; position: relative; transition: background .2s; }
+  .ayar .chk i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #cbbba6; transition: transform .2s, background .2s; }
+  .ayar .chk input:checked + i { background: #d9a54a; }
+  .ayar .chk input:checked + i::after { transform: translateX(18px); background: #fff7e6; }
+  .ayar .chk small { opacity: .65; font-size: 12px; }
+  .ayar .chk.off { opacity: .4; cursor: default; }
+  .ayar .ahint { margin: 10px 16px 0; font-size: 12.5px; color: #e3d3bb; background: rgba(0,0,0,.22); border-radius: 12px; padding: 8px 12px; }
+  .ayar .adet { margin: 8px 16px 0; background: rgba(0,0,0,.22); border-radius: 12px; padding: 6px 12px; }
+  .ayar .adet summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 4px 0; color: #f0c674; }
+  .ayar .rules { color: #e8dccb; }
+  .ayar .abtn { display: block; box-sizing: border-box; width: calc(100% - 32px) !important; margin: 16px 16px 0; border-radius: 999px; background: linear-gradient(180deg, #f3cf86, #d9a54a); color: #2a1a05; border: none; font-family: Georgia, serif; font-style: italic; font-size: 18px; font-weight: 700; padding: 13px; box-shadow: 0 6px 18px rgba(217,165,74,.25); }
+  .ayar .aAlt [data-cikis] { display: block; box-sizing: border-box; width: calc(100% - 32px) !important; margin: 8px 16px 0 !important; border-radius: 999px; padding: 11px; font-size: 15px; }
+  .ayar .kasa { margin: 10px 16px 0; font-size: 12px; color: #b79a74; text-align: center; }
+  /* Başla düğmesi pencerenin altında hep görünür */
+  .ayar .aAlt { position: sticky; bottom: -16px; z-index: 2; margin: 8px 0 -16px; padding: 4px 0 16px; background: linear-gradient(rgba(22,15,29,0), rgba(22,15,29,.97) 14px); }
+  .mpbox { background: linear-gradient(135deg, #1a2a4a, #0f1a30); border: 1px solid #2f4f8f; color: #cfdcff; border-radius: 12px; padding: 9px 12px; font-size: 14px; margin: 4px 0 8px; }
+  .mpbox b { color: #fff; }
+  .qopts { display: grid; gap: 8px; }
+  .qopts button { padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: #161616; color: var(--ink); font-size: 15px; font-weight: 600; cursor: pointer; text-align: left; }
+  .qopts button.ok { border-color: #3fc283; background: rgba(63,194,131,.15); }
+  .qopts button.bad { border-color: #e0473a; background: rgba(224,71,58,.15); }
+  #pwrap { position: absolute; top: 58px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; pointer-events: none; }
+  #phand { padding: 8px 0 0; min-height: 0; transform: scale(.76); transform-origin: top center; pointer-events: auto; }
+  #phand .card { margin-left: calc(var(--cw) * -.482); }
+  #phand .card.no { filter: brightness(.6); }
+  #phand .card:first-child { margin-left: 0; }
+  #phand .card.ok { transform: translateY(8px); }
+  .table.ph .slot-n { top: 140px; }
+  .table.ph.kisa #phand { transform: scale(.64); }
+  .seg button:disabled { opacity: .35; cursor: not-allowed; }
+  .modal .btn { width: 100%; background: var(--accent); border-color: var(--accent); color: #000; }
+  .rules { font-size: 13px; color: var(--muted); text-align: left; line-height: 1.5; margin: 0 0 14px; padding-left: 18px; }
+
+  /* ===== Tablet, katlanır telefonun iç ekranı ve bilgisayar (Aralık 2026): masa, kartlar ve yazılar ekranla birlikte büyür ===== */
+  @media (min-width: 700px) and (min-height: 601px) {
+    body { max-width: min(940px, 128vh); padding: 12px 16px 12px; }
+    .table::before { background-position: center; background-size: auto 82%; }
+    body > header h1 { font-size: 24px; }
+    .info { font-size: 15px; }
+    .scores { gap: 8px; margin: 10px 0; font-size: 14px; }
+    .scores div { padding: 6px 4px; border-radius: 10px; }
+    .scores b { font-size: 18px; }
+    .seat { font-size: 14px; padding: 7px 14px; min-width: 104px; border-radius: 14px; }
+    .seat .nm { font-size: 16px; }
+    .status { min-height: 44px; font-size: 17px; }
+    .panel { gap: 9px; }
+    .panel button { min-width: 54px; padding: 11px 14px; font-size: 18px; }
+    .modal { max-width: 420px; }
+    body.ihale .panelYer { min-height: 50px; }
+  }
+  /* ===== Yan mod (telefon yatay; Kasım 2026): masa solda tam boy, sağda başlık, puanlar, durum, düğmeler ve el.
+     Dik düzene dokunulmaz; yalnızca alçak yatay ekranda (telefon) devreye girer, tablet ve bilgisayar aynı kalır. ===== */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #telAc { display: none !important; } /* bilgisayardaki "Telefonda aç" düğmesi alçak pencerede tahtanın üstüne binmesin */
+    body { display: grid; max-width: none; width: 100%; min-height: 0; height: 100vh; height: 100dvh; overflow-y: auto; padding: 6px 12px 4px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 1fr); grid-template-rows: auto auto auto auto minmax(0, 1fr) auto auto; column-gap: 14px; }
+    body > header { grid-column: 2; grid-row: 1; }
+    body > header h1 { font-size: 18px; }
+    .scores { grid-column: 2; grid-row: 2; margin: 6px 0 2px; }
+    .pens { grid-column: 2; grid-row: 3; }
+    .table { grid-column: 1; grid-row: 1 / -1; min-height: 0; height: auto; }
+    .status { grid-column: 2; grid-row: 4; min-height: 30px; font-size: 14px; padding: 4px 2px; }
+    .panel { grid-column: 2; grid-row: 5; align-self: start; margin: 0; }
+    .panel button { padding: 8px 10px; font-size: 15px; }
+    .hand { grid-column: 2; grid-row: 6; --cw: 50px; }
+    footer.copyright { grid-column: 2; grid-row: 7; margin: 0 !important; padding: 2px 0 0 !important; font-size: 11px; }
+    .panel { gap: 5px; min-height: 0; max-height: 100%; overflow-y: auto; align-content: flex-start; }
+  }
+  /* Çok alçak yatay ekran (tarayıcı çubukları açık): alt bilgi gizlenir, düğmeler küçülür; el hep görünür kalır */
+  @media (orientation: landscape) and (max-height: 400px) {
+    footer.copyright { display: none; }
+    .status { font-size: 13px; min-height: 0; }
+    .panel button { padding: 6px 9px; font-size: 14px; min-width: 40px; }
+    .scores { margin: 4px 0 0; font-size: 11px; } .scores div { padding: 2px; } .scores b { font-size: 13px; }
+    body > header .home, body > header > a, body > header .kmBtn { transform: scale(.85); }
+    .hand { --cw: 44px; }
+  }
+</style>
+<script src="cardsound.js?v=3"></script>
+<script src="kartmasa.js?v=9" data-oyun="batak" data-masa="sado"></script>
+<script src="isq.js"></script>
+<script src="token.js?v=3"></script>
+<script src="batakai.js?v=1"></script>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-ses-dugmesi="yok">
+<script src="oyunsaat.js" data-kilit="sayfa"></script>
+<header>
+  <a href="oyunlar.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Oyunlar" aria-label="Oyunlar">🎮</a>
+  <h1>♠ Batak</h1>
+  <div class="info" id="info">Koz: –<br>İhale: –</div>
+  <button class="kmBtn" id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+</header>
+
+<div class="scores" id="scores"></div>
+
+<div class="table" id="table">
+  <div class="seat seat-n" id="seat2"></div>
+  <div id="pwrap" style="display:none"><div class="hand kose" id="phand"></div></div>
+  <div class="seat seat-w" id="seat3"></div>
+  <div class="seat seat-e" id="seat1"></div>
+  <div class="seat seat-s" id="seat0"></div>
+  <div class="slot slot-s" id="slot0"></div>
+  <div class="slot slot-e" id="slot1"></div>
+  <div class="slot slot-n" id="slot2"></div>
+  <div class="slot slot-w" id="slot3"></div>
+</div>
+
+<div class="status" id="status"></div>
+<div class="panelYer">
+<div class="panel" id="bidPanel"></div>
+<div class="panel" id="trumpPanel"></div>
+</div>
+<div class="hand kose" id="hand"></div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" id="modal"></div>
+</div>
+
+<script src="batak-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>

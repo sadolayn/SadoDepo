@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/png" href="img/icon.png">
+<title>Kaç kişi online · Sadolayn</title>
+<meta name="description" content="Sadolayn sitesinde şu an kaç kişi var? Anonim canlı ziyaretçi sayacı.">
+<style>
+  :root { --bg: #000; --card: #0d0d0d; --ink: #f2f2f2; --muted: #8a8a8a; --line: #262626; --accent: #e0a24f; --ok: #3fc283; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: system-ui, -apple-system, "Segoe UI", sans-serif; padding: 14px 16px 32px; }
+  .wrap { max-width: 520px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  header a { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid #6b5222; text-decoration: none; font-size: 22px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
+  .hero { text-align: center; padding: 22px 14px; background: radial-gradient(120% 120% at 50% 0%, rgba(63,194,131,.18), rgba(0,0,0,0) 60%), var(--card); border-color: #1f4a35; }
+  .hero .lbl { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; letter-spacing: 1px; color: #9fd8bb; text-transform: uppercase; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(63,194,131,.7); animation: ping 1.6s infinite; }
+  @keyframes ping { 70% { box-shadow: 0 0 0 12px rgba(63,194,131,0); } 100% { box-shadow: 0 0 0 0 rgba(63,194,131,0); } }
+  .big { font-size: 64px; font-weight: 800; line-height: 1.1; margin: 6px 0 2px; font-variant-numeric: tabular-nums; transition: transform .25s; }
+  .big.bump { transform: scale(1.12); }
+  .sub { font-size: 13px; color: var(--muted); }
+  .dev { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+  .dev div { padding: 10px; border-radius: 12px; background: #141414; border: 1px solid var(--line); } .dev b { display: block; font-size: 22px; } .dev span { font-size: 12px; color: var(--muted); }
+  h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); }
+  .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; margin-bottom: 9px; font-size: 14px; }
+  .row .bar { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #1c1c1c; overflow: hidden; } .row .bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #e0a24f, #3fc283); transition: width .5s; }
+  .row b { font-variant-numeric: tabular-nums; }
+  .empty { color: var(--muted); font-size: 14px; text-align: center; padding: 10px 0; }
+  .days { display: flex; align-items: flex-end; gap: 6px; height: 134px; padding-top: 18px; }
+  .days div { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 11px; color: var(--muted); }
+  .days small { font-size: 11px; color: var(--muted); margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .kars { margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: #141414; border: 1px solid var(--line); font-size: 15px; }
+  .kars b { font-size: 17px; } .kars.up b { color: var(--ok); } .kars.down b { color: #f0a35a; }
+  .kars p { margin: 4px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .hafta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; text-align: center; }
+  .hafta span { padding: 6px 2px; border-radius: 10px; background: #101010; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+  .hafta span b { display: block; font-size: 15px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .hafta span.son { border-color: #6b5222; }
+  .days i { display: block; width: 100%; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #f3d38a, #c9953c); min-height: 3px; transition: height .5s; }
+  .days em { font-style: normal; font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+  .days div.today i { background: linear-gradient(180deg, #9ff0c8, #3fc283); }
+  .tum3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .tum3 span { padding: 9px 4px; border-radius: 12px; background: #101010; border: 1px solid var(--line); font-size: 11px; color: var(--muted); line-height: 1.35; }
+  .tum3 span b { display: block; font-family: Georgia, serif; font-size: 22px; color: #f3d38a; font-variant-numeric: tabular-nums; }
+  .tumG { display: flex; align-items: flex-end; gap: 4px; height: 120px; margin-top: 12px; padding: 16px 2px 0; overflow-x: auto; scrollbar-width: thin; }
+  .tumG div { flex: 0 0 24px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tumG i { display: block; width: 100%; border-radius: 5px 5px 2px 2px; background: linear-gradient(180deg, #f3d38a, #c9953c); min-height: 3px; }
+  .tumG em { font-style: normal; font-size: 11px; color: var(--ink); margin-bottom: 3px; }
+  .tumG div.today i { background: linear-gradient(180deg, #9ff0c8, #3fc283); }
+  .tumG div.rek em { color: #f3d38a; font-weight: 700; }
+  .tumG div.ay small { color: #e0a24f; }
+  .tumG small { font-size: 11px; margin-top: 2px; }
+  .kilit { max-width: 360px; margin: 18vh auto 0; text-align: center; }
+  .kilit h1 { font-family: Georgia, serif; font-style: italic; color: var(--accent); font-size: 22px; margin: 0 0 6px; }
+  .kilit p { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  .kilit input { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: #0d0d0d; color: var(--ink); font-size: 16px; text-align: center; letter-spacing: 1px; outline: none; }
+  .kilit input:focus { border-color: var(--accent); }
+  .kilit button { margin-top: 10px; width: 100%; padding: 12px; border: 0; border-radius: 12px; background: var(--accent); color: #000; font-size: 15px; font-weight: 700; }
+  .kilit .err { margin-top: 10px; font-size: 13px; min-height: 18px; }
+  .note { font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .tog { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; }
+  .tog input { width: 24px; height: 24px; accent-color: var(--accent); }
+  .err { color: #ef6a4c; }
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<form class="kilit" id="kilit" hidden autocomplete="off">
+  <h1>🔒 Sadece sahibine</h1>
+  <p>Bu sayfa şifreyle açılır.</p>
+  <input type="password" id="pw" placeholder="şifre" aria-label="Şifre" autofocus>
+  <button type="submit">Aç</button>
+  <div class="err" id="pwErr"></div>
+</form>
+<div class="wrap" hidden>
+  <header><a href="index.html" aria-label="Ana sayfa">🏠</a><h1>👥 Kaç kişi online?</h1><span style="width:44px"></span></header>
+  <div class="card hero">
+    <span class="lbl"><span class="dot"></span>Şu an sitede</span>
+    <div class="big" id="n">–</div>
+    <div class="sub" id="nSub">bağlanıyor…</div>
+    <div class="dev"><div><b id="mob">0</b><span>📱 Telefon</span></div><div><b id="pc">0</b><span>💻 Bilgisayar</span></div></div>
+  </div>
+  <div class="card"><h2>Hangi sayfadalar?</h2><div id="pages"><div class="empty">–</div></div></div>
+  <div class="card"><h2>Son 7 gün · tekil ziyaretçi</h2><div class="days" id="days"></div><p class="note" id="gunNote" style="margin:10px 0 0"></p><div id="kars"></div></div>
+  <div class="card" id="tumKart" hidden><h2>Başından beri</h2><div class="tum3" id="tum3"></div><div class="tumG" id="tumG"></div><p class="note" id="tumNote" style="margin:8px 0 0"></p></div>
+  <div class="card">
+    <label class="tog"><span>🙈 Bu cihazda beni sayma <small style="opacity:.7">(canlı sayaç ve sayfa raporu)</small></span><input type="checkbox" id="ben"></label>
+    <p class="note" style="margin:8px 0 0">Açıkken bu cihazdaki ziyaretlerin canlı sayıya ve günlük sayaca eklenmez. Bu sayfa sitede hiçbir yerde bağlantılı değil; linki sadece sende.</p>
+  </div>
+  <p class="note">Sayım anonimdir: yalnızca sayfa adı ve cihaz türü tutulur; isim, konum ya da IP kaydedilmez. Sekme kapanınca kayıt kendiliğinden silinir.</p>
+</div>
+<script src="canli-ic.js"></script>
+<script type="module" src="canli-ic2.js"></script>
+</body>
+</html>

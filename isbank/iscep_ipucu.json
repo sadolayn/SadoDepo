@@ -1,0 +1,544 @@
+{
+ "kontrol": "2026-12-28",
+ "not": "Haftada bir isbank.com.tr ile karşılaştırılır. src=uygulama olanlar İşCep uygulamasında görülen, isbank.com.tr'de ayrıca anlatılmayan özelliklerdir.",
+ "kategoriler": [
+  {
+   "k": "ayar",
+   "ic": "⚙️",
+   "ad": "Profil ve Ayarlar"
+  },
+  {
+   "k": "para",
+   "ic": "💸",
+   "ad": "Para"
+  },
+  {
+   "k": "maxi",
+   "ic": "🤖",
+   "ad": "Maxi"
+  },
+  {
+   "k": "kolay",
+   "ic": "✨",
+   "ad": "Kolaylık"
+  },
+  {
+   "k": "arac",
+   "ic": "🚗",
+   "ad": "Aracım"
+  },
+  {
+   "k": "ev",
+   "ic": "🏠",
+   "ad": "Evim"
+  },
+  {
+   "k": "aile",
+   "ic": "👨‍👩‍👧",
+   "ad": "Ailem"
+  },
+  {
+   "k": "seyahat",
+   "ic": "✈️",
+   "ad": "Seyahat"
+  },
+  {
+   "k": "yatirim",
+   "ic": "📈",
+   "ad": "Yatırım"
+  }
+ ],
+ "ipuclari": [
+  {
+   "k": "para",
+   "ic": "📱",
+   "t": "IBAN ezberleme: cep numaranla para al, Kolay Adres",
+   "d": "Hesabına cep telefonu numarası, e-posta adresi, T.C. kimlik, vergi kimlik ya da yabancı kimlik numaranı Kolay Adres olarak tanımla; sana para gönderecek kişi IBAN yerine bunu yazsın. Bir Kolay Adres yalnızca tek bir hesaba bağlanır: numaran İş Bankası'nda tanımlıysa başka bankada tanımlanamaz. Aynı hesaba en fazla 5 Kolay Adres eklenebilir. Tanımlama 7 gün 24 saat yapılır; transferler FAST üzerinden, TCMB'nin belirlediği limitler içinde gerçekleşir. Ticari müşteriler İşCep Ticari'de aynı adımla vadesiz ticari hesaplarına tanımlayabilir.",
+   "n": "Para Aktar › Kolay Adres Tanımlama",
+   "u": "https://www.isbank.com.tr/kolay-adres",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-18"
+  },
+  {
+   "k": "para",
+   "ic": "🌍",
+   "t": "Yurt dışına dakikalar içinde para gönder: Visa ile",
+   "d": "ABD'ye USD, Avrupa ülkelerine EUR, İngiltere'ye GBP; para genellikle dakikalar içinde alıcının bankasına ulaşır; hesaba geçiş alıcı bankaya bağlıdır. Sabit ücret 250 TL (banka duyurusuna göre yıl sonuna kadar); güncel ücret ve koşullar işlem ekranında yazar. İşlem başına 30 – 5.000 USD (veya karşılığı), günlük 10.000 USD, aylık 50.000 USD. 18 yaş üstü bireysel müşteriler; kendi ya da başkasının yurt dışı hesabına gönderilebilir. Takip: İşlem Takibi ekranı.",
+   "n": "Para Aktar › Başka Hesaba › Visa ile Yurt Dışı Para Transferi",
+   "u": "https://www.isbank.com.tr/visa-ile-yurt-disi-para-transferi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-10-21"
+  },
+  {
+   "k": "para",
+   "ic": "💰",
+   "t": "Diğer bankadaki paranı tek dokunuşla İş Bankası'na getir",
+   "d": "O bankanın uygulamasını açmadan, diğer bankadaki vadesiz TL hesabındaki parayı İşCep'ten İş Bankası hesabına çek. Hesap ekli değilse işlem sırasında listeden bankanı seçmen yeter; izni bir kez verince sonrası tek dokunuş. Gelen parayla hemen vadeli hesap aç, fatura ya da kart borcu öde. Parayı gönderen banka kendi ücretini uygulayabilir.",
+   "n": "Para Aktar › İş Bankası Hesabıma Para Getir",
+   "u": "https://www.isbank.com.tr/acik-bankacilik",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "💠",
+   "t": "İşCep'i kullandıkça seviye atla: İş Plus",
+   "d": "Kartla harcadıkça ve fatura talimatı verdikçe Turkuaz, Mavi, Lacivert seviyelerine kendiliğinden geçersin: ayda 8'e kadar ücretsiz EFT/FAST, ayın ilk market alışverişinde %15'e varan indirim, daha düşük ek hesap faizi. Başvuru gerekmez.",
+   "n": "Profil ve Ayarlar › İş Plus'ı Keşfedin",
+   "u": "https://www.isbank.com.tr/isplus",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "🏧",
+   "t": "Kartın yanında değil mi? Bankamatik'ten İşCep'le para çek",
+   "d": "Bankamatik ekranındaki karekodu İşCep'le okut, tutarı seç; para çekme ve yatırma kartsız olur. Günlük karekodla işlem limitini İşCep'te görebilirsin.",
+   "n": "İşCep açılış ekranı › Karekod İşlemleri (ya da giriş yapıp Bankamatik Para Çek/Yatır)",
+   "u": "https://www.isbank.com.tr/bankamatik",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "🙋",
+   "t": "Arkadaşın borcunu unuttu mu? Ödeme İste",
+   "d": "Ona bir ödeme isteği gönder; onaylayınca para FAST ile anında hesabına geçer. 7/24 çalışır, IBAN sormana gerek yok.",
+   "n": "Para Aktar › Ödeme İste",
+   "u": "https://www.isbank.com.tr/bankamizi-taniyin/odeme-almanin-yeni-yolu-odeme-iste-iscepte",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "🔁",
+   "t": "Diğer bankalardaki hesapların da İşCep'te",
+   "d": "Başka bankalardaki hesap ve kartlarını ekle, bakiyelerini tek ekranda gör; istersen o bankaya gitmeden paranı İş Bankası'na getir (gönderen banka kendi ücretini uygulayabilir). Verdiğin izinleri Profil ve Ayarlar › Diğer Banka İzinleri'nden yönetirsin.",
+   "n": "Hesaplarım › Diğer Banka Hesabı/Kartı Ekle · Para Aktar › İş Bankası Hesabıma Para Getir",
+   "u": "https://www.isbank.com.tr/acik-bankacilik",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "🔳",
+   "t": "Kasada telefonla öde: TR Karekod",
+   "d": "POS'taki karekodu okut, kartını ya da hesabını seç, onayla. Kart çıkarmadan ödersin; iptal de karekodla yapılır.",
+   "n": "Ödeme Yap › Karekod ile öde",
+   "u": "https://www.isbank.com.tr/tr-karekod-ile-odeme",
+   "git": "📲 Kartsız öde",
+   "gitAd": "📲 Kartsız öde",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "para",
+   "ic": "📷",
+   "t": "IBAN'ı yazma, kameraya okut",
+   "d": "Para gönderirken IBAN alanındaki kamera simgesine dokun; kâğıttaki ya da ekrandaki IBAN'ı okutunca kendiliğinden yazılır. Yanlış rakam derdi biter.",
+   "n": "Para gönderirken IBAN alanındaki 📷 simgesi",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "ic": "🎁",
+   "t": "Kampanyalara İşCep'ten tek dokunuşla katıl",
+   "d": "Çoğu kampanya katılım ister: KATIL'a basmadan yapılan harcama puan kazandırmaz. İşCep ana sayfasındaki Kampanyalar alanında herkese açık kampanyaların yanında sana özel fırsatlar da görünebilir.",
+   "n": "Ana sayfa › Kampanyalar › KATIL",
+   "u": "https://www.maximum.com.tr/kampanyalar",
+   "git": "Tümü",
+   "gitAd": "Güncel kampanyalar",
+   "src": "isbank.com.tr",
+   "g": "💳 Kartlar ve kampanyalar"
+  },
+  {
+   "k": "ayar",
+   "ic": "📱",
+   "t": "Telefonunla temassız öde: bir kez aç, hep kullan",
+   "d": "Kartını İşCep'te mobil temassıza tanımla; sonra telefonu POS'a yaklaştırman yeter, uygulamayı açman bile gerekmez. 2.500 TL altı şifresiz. NFC'li Android telefonlarda (Android 9 ve üzeri). iPhone'da bu özellik şu an Türkiye'de sunulmuyor; iPhone'da kasada Karekod ile öde.",
+   "n": "Kartlar › Mobil Temassız Ödeme › aç ve kartını seç",
+   "u": "https://www.isbank.com.tr/iscep-mobil-temassiz-odeme",
+   "git": "📲 Kartsız öde",
+   "gitAd": "📲 Kartsız öde",
+   "src": "isbank.com.tr",
+   "g": "💳 Kartlar ve kampanyalar"
+  },
+  {
+   "k": "ayar",
+   "ic": "⌚",
+   "t": "Saatinle öde, Bankamatik'ten para bile çek",
+   "d": "NFC'li, Wear OS 3.0 ve üzeri Android saatine kartını yükle; sonra telefonun yanında olmadan saatle ödeme yap, Bankamatik'ten para çek.",
+   "n": "Kartlar › Akıllı Saat ile Öde / Para Çek › Kullanmaya Başla",
+   "u": "https://www.isbank.com.tr/iscep-akilli-saat-ile-odeme",
+   "src": "isbank.com.tr",
+   "g": "💳 Kartlar ve kampanyalar"
+  },
+  {
+   "k": "ayar",
+   "g": "🎨 Profil ve Ayarlar › Görünüm Tercihleri",
+   "ic": "🌙",
+   "t": "Koyu mod ve tema rengi: İşCep'i kendine göre giydir",
+   "d": "Açık Mod, Koyu Mod ya da telefonun ayarına uyan “Telefon Ayarlarını Kullan”ı seç; İşCep Teması'ndan da mavi ya da kırmızı rengi seç. Gece gözünü yormaz.",
+   "n": "Profil ve Ayarlar › Görünüm Tercihleri › Açık / Koyu Mod · İşCep Teması",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "ic": "🔠",
+   "t": "Annen, baban için büyük yazı",
+   "d": "Metin boyutunu Küçük, Standart, Büyük ya da Ekstra Büyük yap; görme engelli kullanıcılar için ekrandaki yazılar sesli de okunabiliyor (Engelsiz Bankacılık).",
+   "n": "Profil ve Ayarlar › Görünüm Tercihleri › Metin Boyutu",
+   "u": "https://www.isbank.com.tr/engelsiz-bankacilik",
+   "src": "isbank.com.tr",
+   "g": "🎨 Profil ve Ayarlar › Görünüm Tercihleri"
+  },
+  {
+   "k": "ayar",
+   "ic": "⭐",
+   "t": "Ana sayfayı kendine göre diz: kısayollar",
+   "d": "16 kısayol ekleyebilirsin, 4'ü ana sayfada durur. Ana sayfadaki kutucukları da kendin düzenlersin.",
+   "n": "Profil ve Ayarlar › Görünüm Tercihleri › Ana Sayfa Yönetimi › Ana Sayfayı Düzenle · Kısayol Tercihlerim",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr",
+   "g": "🎨 Profil ve Ayarlar › Görünüm Tercihleri"
+  },
+  {
+   "k": "ayar",
+   "g": "🎨 Profil ve Ayarlar › Görünüm Tercihleri",
+   "ic": "💳",
+   "t": "Favori hesabını seç, her seferinde aramakla uğraşma",
+   "d": "Birden çok hesabın varsa en çok kullandığını favori yap; işlemlerde o hesap öne gelir.",
+   "n": "Profil ve Ayarlar › Görünüm Tercihleri › Ana Sayfa Yönetimi › Favori Hesap Seçimi",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🎨 Profil ve Ayarlar › Görünüm Tercihleri",
+   "ic": "🔓",
+   "t": "Şifre tuşlamadan hesabına bak: Şifresiz Alan",
+   "d": "“Hesap Bilgilerimi Göster”i açarsan 90 gün boyunca şifre tuşlamadan hesap bilgilerini görüntüleyebilirsin. Kalabalıkta göz simgesiyle (Hassas Mod) gizlemeyi unutma.",
+   "n": "Profil ve Ayarlar › Görünüm Tercihleri › Şifresiz Alan Tercihlerim › Hesap Bilgilerimi Göster",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları",
+   "ic": "🧬",
+   "t": "Şifre yazmadan giriş: yüz tanıma ya da parmak izi",
+   "d": "İşCep'e her seferinde şifre yazmadan, telefonuna kayıtlı yüzün ya da parmak izinle hızlıca girersin. Şifreyi ekrana yazmadığın için yanındakilerin görme riski de azalır.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › Yüz ve Parmak İzi Tanıma ile Giriş",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları",
+   "ic": "🚦",
+   "t": "İşlem kısıtlaması ve limitler: hesabına kendi kilidini koy",
+   "d": "Para transferi, EFT gibi işlemlere işlem başı ya da günlük limit koy; istersen Standart, Kısıtlı ya da Çok Kısıtlı seviyeye çek. Dolandırıcılık riskini azaltmaya yardımcı olur.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › İşlem Kısıtlamaları · Para Aktarma Limitleri",
+   "u": "https://www.isbank.com.tr/TR/guvenlik/bizim-yaptiklarimiz/Sayfalar/bizim-yaptiklarimiz.aspx",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "ayar",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları",
+   "ic": "📲",
+   "t": "Eski telefonun hâlâ tanımlı mı?",
+   "d": "Kullanmadığın ya da kaybolan telefonu tanımlı telefonlarından kaldır; hesabına yalnızca senin cihazın erişsin.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › Tanımlı Telefon Tercihi",
+   "u": "https://www.isbank.com.tr/sss",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "ayar",
+   "ic": "📞",
+   "t": "Sahte arama tespiti: seni banka mı arıyor, dolandırıcı mı?",
+   "d": "Banka Arama Bilgilendirme açıksa Çözüm Merkezi aramaları ekranda \"Türkiye İş Bankası Müşteri Hizmetleri\", şüpheli numaralar \"Olası Şüpheli Çağrı\" olarak görünür. Arama bilgilendirme Android ve iPhone'da, Sahte Arama Tespiti Android'de.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › Banka Arama Bilgilendirme › Sahte Arama Tespiti İzni (açılan ekranda telefonun “Arayan Kimliği ve Spam Uygulaması” menüsünden İşCep'e izin ver)",
+   "u": "https://www.isbank.com.tr/antivirus-ve-gelen-arama-bilgilendirme",
+   "src": "isbank.com.tr",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları"
+  },
+  {
+   "k": "ayar",
+   "ic": "🛡️",
+   "t": "Zararlı Yazılım Koruma: telefonundaki tehlikeyi İşCep yakalasın",
+   "d": "İşCep Zararlı Yazılım Koruma, uygulama kapalıyken bile arka planda çalışır; telefonu tarar, zararlı yazılım bulursa seni hemen uyarır. Android'de.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › Zararlı Yazılım Koruma (“Diğer Uygulamaların Üstünde Göster” ve “Dosya Erişim İzni”ni de aç)",
+   "u": "https://www.isbank.com.tr/antivirus-ve-gelen-arama-bilgilendirme",
+   "src": "isbank.com.tr",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları"
+  },
+  {
+   "k": "ayar",
+   "g": "🔐 Profil ve Ayarlar › Güvenlik ve İşlem Ayarları",
+   "ic": "🕘",
+   "t": "İnternet Şubesi'ni, Maximum Mobil'i, Çözüm Merkezi'ni sen aç-kapa",
+   "d": "Her kanal için seç: Kullanılmasın, Hafta içi kullanılsın ya da Tüm günler kullanılsın. İstersen kullanım saat aralığı da belirlersin (ör. yalnızca 09:00–22:00). Kullanmadığın kanalı kapatmak, gece ya da hafta sonu yetkisiz işlem riskini azaltır.",
+   "n": "Profil ve Ayarlar › Güvenlik ve İşlem Ayarları › Kanal Kullanım Tercihleri › İnternet Şube / Maximum Mobil / Çözüm Merkezi",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🔔 Profil ve Ayarlar › Bildirim ve Paylaşım Ayarları",
+   "ic": "🔔",
+   "t": "Her harcamada haberin olsun: bildirim ayarları",
+   "d": "Kart harcaması, hesaba gelen para, fatura günü… Hangi bildirimi almak istediğini sen seç; hesabında olan her şeyden anında haberin olur.",
+   "n": "Profil ve Ayarlar › Bildirim ve Paylaşım Ayarları › Bildirim Ayarları",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🔔 Profil ve Ayarlar › Bildirim ve Paylaşım Ayarları",
+   "ic": "📍",
+   "t": "Yakınındaki fırsatlar ayağına gelsin",
+   "d": "Konumuna göre fırsatları açarsan, telefonun konum izni “Her Zaman” olduğunda yakınındaki sana özel fırsatlar bildirim olarak gelir.",
+   "n": "Profil ve Ayarlar › Bildirim ve Paylaşım Ayarları › Bilgi Paylaşım Tercihleri › Konumunuza Göre Fırsatlar",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "uygulama"
+  },
+  {
+   "k": "ayar",
+   "g": "🏦 Profil ve Ayarlar › Diğer Banka İzinleri",
+   "ic": "🔗",
+   "t": "Diğer bankalara verdiğin izinler tek ekranda",
+   "d": "Açık Bankacılık ile başka bankadaki hesap ve kartlarını İşCep'e eklediysen, hangi bankaya hangi izni (hesap görüntüleme, ödeme başlatma) verdiğini buradan görür, yönetirsin. İzni bir kez verince diğer bankadaki paranı tek dokunuşla İş Bankası'na getirebilirsin (Para Aktar › İş Bankası Hesabıma Para Getir). İzin süresi dolunca eklemeyi yenilemen gerekir; kullanmadığın izni kaldırmak da güvenliğin parçası. Ücretsiz.",
+   "n": "Profil ve Ayarlar › Diğer Banka İzinleri",
+   "u": "https://www.isbank.com.tr/acik-bankacilik",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "maxi",
+   "ic": "🎂",
+   "t": "Maxi 8 yaşında: 500'ü aşkın konuda yanıt veriyor",
+   "d": "Kasım 2018'de İşCep'e gelen Maxi artık üretken yapay zekâ destekli bir kişisel finans asistanı. Para transferi, döviz, fatura ve MTV ödeme, kredi kartı borcu, kampanyaya katılma gibi işlemleri sohbet eder gibi yazarak ya da konuşarak yaptırabilirsin.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "💬",
+   "t": "Maxi WhatsApp'ta da var",
+   "d": "İşCep'i açmadan Maxi'ye WhatsApp'tan 0850 724 0 724 numarasıyla yazabilirsin; Facebook Messenger ve telefon bankacılığı da Maxi'nin kanalları arasında.",
+   "n": "WhatsApp › 0850 724 0 724",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "🏦",
+   "t": "Krediyi sohbet ederek kullan: Maxi Kredi Asistanım",
+   "d": "Hazır kredi limitin varsa İşCep bildirim gönderir; Maxi'ye istediğin tutarı ve vadeyi söylersin, taksidi hesaplar ve krediyi aynı ekranda sonuçlandırırsın.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "📊",
+   "t": "Maxi'nin yatırım asistanı",
+   "d": "Model portföy, araştırma önerileri, piyasa verileri ve hisse fiyatlarını Maxi'ye sorabilirsin; yatırım hesabı açmaya ve hisse ya da fon almaya da yönlendirir.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "🩺",
+   "t": "Finansal sağlık testini Maxi'ye yaptır",
+   "d": "Maxi günün özetini, ayın özetini ve finansal sağlık testini sunar; harcamalarını önceki dönemle karşılaştırıp tavsiye verir. \"Üstü Kalsın\" talimatı ve yurt dışı çıkış harcı ödemesi de Maxi'den yapılabiliyor.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "🙋",
+   "t": "İşlem takılırsa Maxi temsilciye bağlar",
+   "d": "Maxi ile işlem yaparken hata alırsan seni canlı temsilciye yönlendirir.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-27"
+  },
+  {
+   "k": "maxi",
+   "ic": "🤖",
+   "t": "Maxi'ye sor: \"Bu ay markete ne kadar harcadım?\"",
+   "d": "Yapay zekâ asistanı Maxi harcamalarını kategori kategori söyler; yazarak ya da sesle sorabilirsin.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "maxi",
+   "ic": "🗣️",
+   "t": "Sesinle para gönder",
+   "d": "Maxi'ye söylemen yeter; sesli komutla para transferi yapar, bakiye ve IBAN'ını da paylaşır.",
+   "n": "İşCep › Maxi › mikrofon",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "maxi",
+   "ic": "⏰",
+   "t": "Fatura günü geldiğinde Maxi hatırlatır",
+   "d": "İşCep'e kaydettiğin faturaların ödeme günü gelince haber verir; \"ISCTR ne kadar?\", \"Bugün piyasalar nasıl?\" sorularını da yanıtlar.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "maxi",
+   "ic": "🧾",
+   "t": "Faturan beklenmedik artarsa Maxi haber verir",
+   "d": "Kayıtlı faturanda beklenmedik bir artış olursa ya da kredi kartından aynı tutarlı iki işlem geçerse Maxi kontrol etmen için hatırlatır. Talimatlı para transferin gerçekleşmez ya da sona ererse de seni bilgilendirir.",
+   "n": "İşCep › Maxi",
+   "u": "https://www.isbank.com.tr/maxi",
+   "src": "isbank.com.tr",
+   "yeni": "2026-11-02"
+  },
+  {
+   "k": "kolay",
+   "ic": "👆",
+   "t": "İşCep simgesine basılı tut",
+   "d": "Uygulamayı açmadan kısayollar çıkar: karekodla öde, Bankamatik'ten para çek, para yatır. Kasada ya da Bankamatik başında saniye kazandırır.",
+   "n": "Telefonun ana ekranında İşCep simgesine basılı tut",
+   "u": "https://www.isbank.com.tr/bankamatik",
+   "src": "uygulama"
+  },
+  {
+   "k": "kolay",
+   "ic": "🙈",
+   "t": "Kalabalıkta bakiyeni gizle: Hassas Mod",
+   "d": "Ana sayfadaki tutarları tek dokunuşla gizler; göz simgesine basınca geri gelir.",
+   "n": "Ana sayfa › 👁️ göz simgesi",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "kolay",
+   "ic": "🔎",
+   "t": "Menüyü ezberleme: İşCep'te Ara",
+   "d": "Yapmak istediğin işlemi yaz, menüsü karşına gelsin.",
+   "n": "Ana sayfa ya da menünün üstündeki arama alanı",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "kolay",
+   "ic": "🪪",
+   "t": "e-Devlet'e şifresiz gir",
+   "d": "e-Devlet işlemlerine İşCep'ten şifre girmeden geçebilirsin: tapu bilgisi, ikametgâh belgesi, araç sorgulama, pasaport randevusu…",
+   "n": "İşCep › E-Devlet'e Giriş",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "kolay",
+   "ic": "🎥",
+   "t": "Şubeye gitmeden müşteri ol",
+   "d": "İş Bankalı değilsen görüntülü görüşmeyle müşteri olursun; şifreni de kartınla ya da kimliğin ve yüz tanımayla İşCep'ten anında alırsın. İş Bankalı olmayan tanıdıkların için de aynı yol geçerli.",
+   "n": "İşCep'i indir, açılış ekranından başla",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "arac",
+   "ic": "🚗",
+   "t": "Arabanı satsan kaça gider?",
+   "d": "İşCep Aracım aracının tahmini değerini ve satış süresini söyler. MTV, trafik cezası ve HGS işlemleri de aynı yerde.",
+   "n": "İşCep › Hayatım › Aracım",
+   "u": "https://www.isbank.com.tr/iscep-aracim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "arac",
+   "ic": "🔔",
+   "t": "Muayene ve sigorta tarihini unutma",
+   "d": "Sigorta vadesi, muayene, bakım ve lastik değişim tarihlerini kaydet, zamanı gelince bildirim al; en yakın İSPARK'ı ve elektrikli araç şarjını da bul.",
+   "n": "İşCep › Hayatım › Aracım",
+   "u": "https://www.isbank.com.tr/iscep-aracim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "ev",
+   "ic": "🏠",
+   "t": "Evin bugün kaç para eder?",
+   "d": "Konutunun satış ve kira değerini hesapla, rapor al. e-Devlet'ten tapu bilgisini sorgula, ikametgâh belgeni iste.",
+   "n": "İşCep › Hayatım › Evim",
+   "u": "https://www.isbank.com.tr/iscep-evim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "ev",
+   "ic": "🔧",
+   "t": "Tesisatçı lazım mı?",
+   "d": "Su, elektrik tesisatı ve montaj için KonutKonfor'dan randevu al; elektronik cihaz kirala, ev aboneliklerini tek yerden yönet.",
+   "n": "İşCep › Hayatım › Evim",
+   "u": "https://www.isbank.com.tr/iscep-evim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "aile",
+   "ic": "👧",
+   "t": "Girişimci Kız Çocukları Hesabı",
+   "d": "18 yaş altı kız çocukları için; hesap çocuk adına açılır (çocuğun da İş Bankası müşterisi olması gerekir). Veli İşCep'ten ya da şubeden açar, 1.000 TL ile başlar. Yalnızca 180 gün vadeli; faiz, yıllık TÜFE değişiminin üzerine prim eklenerek verilir (prim oranı bankada). Çocuk 18 yaşına gelince hesap kapanır, birikim vadesiz hesaba geçer.",
+   "n": "Menü › Hesaplar › Yeni Hesap Aç › Vadeli Hesap › Girişimci Kız Çocukları Hesabı",
+   "u": "https://www.isbank.com.tr/girisimci-kiz-cocuklari-hesabi",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "aile",
+   "ic": "💊",
+   "t": "Gece nöbetçi eczane nerede?",
+   "d": "Yakınındaki nöbetçi eczaneyi ve yol tarifini gösterir; ilaç bilgisi ve sağlıklı beslenme önerileri de var.",
+   "n": "İşCep › Hayatım › Ailem",
+   "u": "https://www.isbank.com.tr/iscep-ailem",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "aile",
+   "ic": "🎒",
+   "t": "Çocuğunun karnesi İşCep'te",
+   "d": "e-Okul notlarını ve okul duyurularını gör; çocuğuna kumbara hesabı aç, Pati Kart'a başvur.",
+   "n": "İşCep › Hayatım › Ailem",
+   "u": "https://www.isbank.com.tr/iscep-ailem",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "seyahat",
+   "ic": "🛂",
+   "t": "Yurt dışı çıkış harcı ve pasaport harcı",
+   "d": "Harçları İşCep'ten öde; e-Devlet'ten şifresiz pasaport randevusu al, yurt dışı seyahat sigortanı yaptır.",
+   "n": "İşCep › Hayatım › Seyahatim",
+   "u": "https://www.isbank.com.tr/iscep-seyahatim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "seyahat",
+   "ic": "🛋️",
+   "t": "Sabiha Gökçen'de lounge ve fast track",
+   "d": "Uçuştan önce lounge ve hızlı geçiş hizmetini İşCep'ten satın al; uçak, otel, feribot bileti ve araç kiralama da aynı yerde.",
+   "n": "İşCep › Hayatım › Seyahatim",
+   "u": "https://www.isbank.com.tr/iscep-seyahatim",
+   "src": "isbank.com.tr"
+  },
+  {
+   "k": "yatirim",
+   "ic": "📈",
+   "t": "Borsa cebinde: İşCep Mobil Borsa",
+   "d": "Hisse ve varant alıp sat; tahvil, repo, Eurobond ve altın hesabı da İşCep'te.",
+   "n": "İşCep › Yatırım",
+   "u": "https://www.isbank.com.tr/iscep",
+   "src": "isbank.com.tr"
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Günce Tutma</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Günce Tutma · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/gunce.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="gunce.css">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-karekod="yok">
+<div class="wrap">
+  <div class="stick">
+    <header>
+      <a class="home" href="index.html" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+      <h1>📒 Günce</h1>
+      <button class="tbtn" id="openT">🎯 Hedefler</button>
+    </header>
+    <div class="qnav">
+      <button id="prevM" aria-label="Önceki çeyrek">‹</button>
+      <div><b id="mTitle"></b><small id="mSub"></small></div>
+      <button id="nextM" aria-label="Sonraki çeyrek">›</button>
+    </div>
+  </div>
+
+  <div class="gSol"><!-- Bilgisayarda sol sütun; telefonda sıradan bir kutu -->
+  <!-- 1. Sonuç raporu -->
+  <div class="card hero" id="hero"></div>
+
+  <!-- 2. Rehber: bu hafta / bugün ne yapmalıyım -->
+  <div class="card coach" id="coach"></div>
+
+  <!-- 3. Günlük işaretleme -->
+  <div class="card" id="mark">
+    <h3>✍️ Günlük işaretleme <span class="r" id="seri"></span></h3>
+    <p class="motto">Senin işin sadece bu: <b>her gün yaptığını gir.</b> Gerisini Günce halleder ✨</p>
+    <div class="mchips" id="mchips"></div>
+    <div class="wkbar"><button type="button" class="nav" id="wkPrev" aria-label="Önceki hafta">‹</button><div class="lbl" id="wkLbl"></div><button type="button" class="nav" id="wkNext" aria-label="Sonraki hafta">›</button><button type="button" class="tdy" id="wkToday">Bugün</button></div>
+    <div class="days" id="days"></div>
+    <div class="dayinfo" id="dayInfo"></div>
+    <div id="pastBox"></div>
+    <div id="prods"></div>
+    <div id="eksik"></div>
+    <div class="keyhint" id="keyhint" hidden>⌨️ ← → iş günü değiştir · T bugün</div>
+  </div>
+
+  </div>
+  <div class="gSag"><!-- Bilgisayarda sağ sütun -->
+  <div class="card">
+    <h3 id="heatTitle">Ayın takvimi</h3>
+    <div class="heat" id="heat"></div>
+    <p class="note" style="margin:8px 0 0">Kutudaki küçük sayı o gün işlenen toplam adet (tutar ve bakiyeler hariç). Bir güne dokununca o günü düzenlersin.</p>
+  </div>
+
+  <!-- 4. Olasılık raporu -->
+  <div class="card prob" id="prob"></div>
+
+  <!-- 5. İlerleme fişi (rulo görünümlü) -->
+  <div class="card posc" id="posCard">
+    <div class="posTop"><h3 style="margin:0">🧾 İlerleme fişim</h3><span class="note" style="margin:0">İşaretledikçe fişin uzar ✨</span></div>
+    <div class="posSlot"><div class="posPaper" id="posPaper"></div></div>
+    <div class="btns" style="margin-top:12px"><button class="btn pri" id="posPng">🧾 Fişi indir</button><button class="btn" id="posPdf">📄 PDF indir</button></div>
+  </div>
+
+  <!-- Bilgisayardan açanlara: hedeflerini telefonuna al -->
+  <div class="card dev" id="devCard" hidden>
+    <div class="dh"><i>📱</i><div><b>Günce cebinde daha güzel</b><span>Hedeflerini ve işaretlemelerini telefonuna al: iş biter bitmez tek dokunuşla işaretle, gün içinde hedefinin neresinde olduğunu her an gör. Bilgiler yalnızca senin telefonunda durur; kimse göremez, hiçbir yere gönderilmez.</span></div></div>
+    <button type="button" class="btn pri" id="tasiBtn">📲 Hedeflerimi telefonuma al</button>
+  </div>
+
+  <div class="card">
+    <h3>💾 Yedek ve Excel</h3>
+    <div class="btns">
+      <button class="btn pri" id="expCsv" style="grid-column:1/3">📊 Çeyreği Excel'e aktar</button>
+      <button class="btn" id="expJson">⬇️ Yedeği indir</button>
+      <button class="btn" id="impJson">⬆️ Yedekten yükle</button>
+      <button class="btn" id="tasiBtn2" style="grid-column:1/3">📲 Başka cihaza taşı (karekod)</button>
+      <button class="btn danger" id="resetM" style="grid-column:1/3">Bu çeyreğin günlük kayıtlarını sıfırla</button>
+      <button class="btn danger" id="resetAll" style="grid-column:1/3">🗑️ Her şeyi sıfırla (kalem adları dâhil)</button>
+    </div>
+    <input type="file" id="fileIn" accept="application/json,.json" hidden>
+    <p class="note" style="margin:10px 0 0">Veriler yalnızca bu cihazda, bu tarayıcıda saklanır; kimse göremez, hiçbir sisteme gönderilmez. Başka cihazda görmek için <b>📲 Başka cihaza taşı</b>'yı kullan. Tarayıcı verilerini silersen kaybolmaması için ara ara yedek indir.</p>
+  </div>
+
+  </div>
+  <p class="note warn">🔒 Buraya <b>kişisel ya da gizli bilgi</b> (ad, TCKN, hesap no vb.) girme; yalnızca adetleri ve tutarları işle. Hesaplar senin girdiğin hedef ve adetlere göre yapılan tahminlerdir.</p>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="in">
+    <h2>🎯 Çeyrek hedeflerim</h2>
+    <p class="sub" id="shSub"></p>
+    <div class="thead"><span></span><span>Kalem</span><span>Çeyrek hedefi</span><span></span></div>
+    <div id="tRows"></div>
+    <div class="addrow"><input id="newName" placeholder="+ Yeni kalem (ör. kredi kartı, ek hesap, kredi)" maxlength="30"><select id="newType" aria-label="Kalem türü"><option value="adet">Adet</option><option value="tutar">Tutar (TL)</option><option value="bakiye">Bakiye (TL)</option><option value="ortalama">Ort. bakiye (TL)</option></select><button class="btn" id="addBtn" style="padding:10px 14px">Ekle</button></div>
+    <div class="kilavuz">
+      <b>Nasıl eklenir?</b> Kalemin adını yaz → türünü seç (kalem hemen eklenir) → sağdaki kutuya çeyrek hedefini yaz → <b>Kaydet</b>.
+      <ul>
+        <li><b>Adet</b> · yaptıkça +1 (kredi kartı, ek hesap, fatura talimatı…)</li>
+        <li><b>Tutar</b> · günlük tutarlar toplanır (kullandırılan kredi, sigorta primi…)</li>
+        <li><b>Bakiye</b> · çeyrek sonunda ulaşmak istediğin bakiye</li>
+        <li><b>Ort. bakiye</b> · çeyrek boyunca günlük ortalama (ör. mevduat)</li>
+      </ul>
+      Tutarı rakamla yaz, binlik noktaları Günce koyar. Hedefin aylık verildiyse adet ve tutarda 3 ile çarp.
+    </div>
+    <div class="foot"><button class="btn" id="tCancel">Vazgeç</button><button class="btn pri" id="tSave">Kaydet</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="guncep.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="ustserit.js"></script>
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Takvim & Ajanda</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Takvim & Ajanda · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/takvim.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="takvim.css">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<script src="vergi.js"></script>
+<script src="yeni.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>/* Geniş ekran (PC, 1000 px ve üstü): telefonda hiçbir şey değişmez */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .wrap { max-width: 1000px; }
+  .stick .tabs { max-width: 560px; margin-left: auto; margin-right: auto; }
+  #ay.panel.active { display: grid; grid-template-columns: minmax(0, 560px) minmax(260px, 1fr); column-gap: 18px; align-items: start; } /* sağ sütun en az 260 px: dar ekranda takvim daralır, gün özeti sıkışmaz */
+  #ay > .card:first-child { grid-row: 1 / span 10; }
+  .stick .sh.on { max-width: 560px; margin-left: 0; }
+  .fab { right: max(16px, calc(50vw - 500px)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stick">
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>📅 Takvim <span class="amp">&amp;</span> Ajanda</h1>
+    <span style="width:52px"></span>
+  </header>
+
+  <div class="tabs">
+    <button data-tab="ay" class="active">Aylık</button>
+    <button data-tab="yil">Yıllık</button>
+    <button data-tab="ajanda">Ajanda</button>
+    <button data-tab="hesap">İş günü</button>
+    <button data-tab="liste" data-yeni="takvimAktar|2026-11-22|•">Liste</button>
+    <button data-tab="vergi" data-yeni="vergitk|2026-10-23|•">Vergi</button>
+  </div>
+  <div class="sh on" data-sh="ay">
+    <div class="mhead">
+      <button id="prev" aria-label="Önceki ay">‹</button>
+      <div class="mt" id="mtBtn" title="Bugüne dön"><b id="mTitle"></b><span id="mSub"></span></div>
+      <button id="next" aria-label="Sonraki ay">›</button>
+    </div>
+    <div class="dows" id="dows"></div>
+  </div>
+  <div class="sh" data-sh="yil">
+    <div class="yearsel" id="yearsel2"></div>
+    <div class="mstat"><div class="w"><b id="yWork">0</b>İş günü</div><div class="h"><b id="yHol">0</b>Hafta içi tatil</div><div class="f"><b id="yHalf">0</b>Yarım gün</div><div class="e"><b id="yWe">0</b>Hafta sonu</div></div>
+    <div class="ozet" id="yTot"></div>
+    <div class="ozet kalan" id="yKalan"></div>
+  </div>
+  <div class="sh" data-sh="ajanda">
+    <div class="yearsel" id="yearsel3"></div>
+    <div class="mstat"><div><b id="iHak" style="color:var(--ink)">0</b>Bugün</div><div><b id="iKul" style="color:var(--half)">0</b>Bekleyen</div><div><b id="iPln" style="color:var(--tpl)">0</b>7 gün içinde</div><div><b id="iKal" style="color:var(--accent)">–</b>İzin kalan</div></div>
+  </div>
+  <div class="sh" data-sh="hesap">
+    <div class="hbar"><div><span id="hb1l">Tarihler arası</span><b id="hb1">–</b></div><div><span id="hb2l">İş günü sonrası</span><b id="hb2">–</b></div></div>
+  </div>
+  <div class="sh" data-sh="liste">
+    <div class="yearsel" id="yearsel"></div>
+    <div class="chips" id="lf"><button data-f="all" class="active">Tümü</button><button data-f="tam">Tatil</button><button data-f="yarim">Yarım gün</button><button data-f="okul" data-yeni="okulTatil|2026-11-02|•">🎒 Okul</button><button data-f="dini">Dinî gün</button><button data-f="up">Gelecek</button></div>
+    <button class="nextbtn" id="nextBtn" type="button"></button>
+  </div>
+  </div>
+
+  <!-- Aylık takvim -->
+  <section class="panel active" id="ay">
+    <div class="card">
+      <div class="grid" id="grid"></div>
+      <div class="legend"><span class="l1">Resmî tatil</span><span class="l2">Yarım gün</span><span class="l5">🎒 Okul tatili</span><span class="l3">Dinî gün</span><span class="l4">Hafta sonu</span></div>
+      <div id="ppkAy" style="font-size:12.5px;color:var(--muted);margin:6px 0 0"></div>
+      <style>#ppkAy a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }</style>
+      <div class="legend pl"><b>Ajandam:</b><span class="p1">Yıllık izin</span><span class="p2">Diğer izinler</span><span class="p3">Not</span><span class="p4">Arama · ziyaret · toplantı</span></div>
+      <div class="legend pl"><b>Vergi:</b><span class="pv1">Bireysel son gün</span><span class="pv2">Ticari son gün</span></div>
+    </div>
+    <div class="card"><div class="detail" id="detail">Ayrıntı için bir güne dokun.</div><div id="dItems"></div><button class="addday" id="addDay" type="button">＋ Bu güne ekle</button></div>
+    <div class="card">
+      <h3 id="sumTitle">Bu ay</h3>
+      <div class="stats">
+        <div class="stat"><b id="sWork">0</b><span>İş günü</span></div>
+        <div class="stat"><b id="sHol">0</b><span>Tatil (hafta içi)</span></div>
+        <div class="stat"><b id="sHalf">0</b><span>Yarım gün</span></div>
+        <div class="stat"><b id="sWe">0</b><span>Hafta sonu</span></div>
+      </div>
+      <div class="ozet" id="sTot"></div>
+      <div class="ozet kalan" id="sKalan"></div>
+      <div class="list" id="mList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- Yıllık görünüm -->
+  <section class="panel" id="yil">
+    <div class="legend" style="margin:0 0 10px"><span class="l1">Resmî tatil</span><span class="l2">Yarım gün</span><span class="l5">🎒 Okul tatili</span><span class="l3">Dinî gün</span><span id="ySumTitle" style="margin-left:auto"></span></div>
+    <div class="ygrid" id="ygrid"></div>
+    <div class="legend pl" style="margin-top:12px"><b>Ajandam:</b><span class="p1">Yıllık izin</span><span class="p2">Diğer izinler</span><span class="p3">Not / iş</span></div>
+    <p class="note">Ayın sağ üstündeki mavi sayı o ayın iş günü sayısı. Bir aya dokununca aylık görünümde açılır.</p>
+  </section>
+
+
+  <!-- Ajanda -->
+  <section class="panel" id="ajanda">
+    <div class="card">
+      <h3>☀️ Bugün · <span id="aToday"></span></h3>
+      <div class="istat" id="aIs"></div>
+      <div id="aUp"></div>
+    </div>
+    <div class="card">
+      <h3 id="aAllT">Kayıtlarım</h3>
+      <div class="chips" id="aF"><button data-f="all" class="active">Tümü</button><button data-f="bek">Bekleyen</button><button data-f="arama">📞 Arama</button><button data-f="ziyaret">🏢 Ziyaret</button><button data-f="toplanti">👥 Toplantı</button><button data-f="not">📝 Not</button><button data-f="izin">🏖️ İzin</button></div>
+      <div id="aAll"></div>
+    </div>
+    <div class="card">
+      <h3>🏖️ Yıllık iznim · <span id="ihY"></span></h3>
+      <div class="ihak">
+        <div><label>Bu yılki hakkım (iş günü)</label><input type="number" id="ihHak" inputmode="decimal" min="0" max="60" step="0.5" placeholder="Örn. 20"></div>
+        <div><label>Devreden <span style="opacity:.6">(önceki yıl)</span></label><input type="number" id="ihDev" inputmode="decimal" min="0" max="120" step="0.5" placeholder="0"></div>
+      </div>
+      <div class="iring" id="iRing"></div>
+      <p class="note">Hakkını kendin gir; yalnızca <b style="color:var(--ink)">yıllık izin</b> kayıtları bu hesaptan düşer. Mazeret, sağlık ve diğer izinler ayrı gösterilir. Hafta sonları ve resmî tatiller izin gününe sayılmaz, arifeler yarım gün sayılır.</p>
+    </div>
+    <div class="card">
+      <div class="posTop"><h3 style="margin:0">🧾 Yıllık döküm</h3><span class="note" style="margin:0">İşlerin, notların ve izinlerin tek ruloda</span></div>
+      <div class="posSlot"><div class="posPaper" id="aPos"></div></div>
+      <div class="bk" style="margin-top:12px"><button class="pbtn pri" id="aPdf">📄 PDF indir</button><button class="pbtn" id="aPng">🧾 Görsel / paylaş</button></div>
+    </div>
+    <div class="card">
+      <h3>💾 Yedek</h3>
+      <p class="note" style="margin-top:0">Kayıtların yalnızca bu cihazda, tarayıcının içinde saklanır; kimse göremez. Tarayıcı verilerini silersen ya da telefon değiştirirsen kaybolmaması için ara ara yedek al.</p>
+      <div class="bk"><button id="bkOut">⬇️ Yedek al</button><button id="bkIn">⬆️ Yedeği yükle</button></div>
+      <input type="file" id="bkFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <!-- İş günü hesaplama -->
+  <section class="panel" id="hesap">
+    <div class="card">
+      <h3>İki tarih arasında kaç iş günü var?</h3>
+      <div class="two">
+        <div><label>Başlangıç</label><input type="date" id="h1a"></div>
+        <div><label>Bitiş</label><input type="date" id="h1b"></div>
+      </div>
+      <div class="chips" id="h1q"><button data-q="m">Bu ay sonu</button><button data-q="nm">Gelecek ay sonu</button><button data-q="y">Yıl sonu</button><button data-q="30">+30 gün</button><button data-q="90">+90 gün</button></div>
+      <label>Yarım günler (arife)</label>
+      <select id="hHalf">
+        <option value="1">Tam iş günü say</option>
+        <option value="0.5">Yarım gün say</option>
+        <option value="0">Tatil say</option>
+      </select>
+      <div class="big"><span>İş günü</span><b id="h1out">–</b></div>
+      <div class="rows" id="h1rows"></div>
+    </div>
+    <div class="card">
+      <h3>Şu tarihten X iş günü sonrası ne zaman?</h3>
+      <div class="two">
+        <div><label>Başlangıç</label><input type="date" id="h2a"></div>
+        <div><label>İş günü sayısı</label><input type="number" id="h2n" inputmode="numeric" value="10" min="0" max="500"></div>
+      </div>
+      <div class="chips" id="h2q"><button>5</button><button class="active">10</button><button>15</button><button>20</button><button>30</button><button>45</button><button>60</button></div>
+      <label>Yön</label>
+      <select id="h2dir"><option value="1">İleri (sonrası)</option><option value="-1">Geri (öncesi)</option></select>
+      <div class="big"><span id="h2lbl">Sonuç</span><b id="h2out">–</b></div>
+      <div class="rows" id="h2rows"></div>
+      <p class="note">Başlangıç günü sayılmaz; sayım ertesi iş gününden başlar. Hafta sonları, resmî tatiller ve bayramlar atlanır; arifeler yukarıdaki yarım gün ayarına göre iş günü kabul edilir.</p>
+    </div>
+  </section>
+
+  <!-- Liste -->
+  <section class="panel" id="vergi"></section>
+  <section class="panel" id="liste">
+    <div class="card"><div class="list" id="yList"></div></div>
+    <p class="note">Resmî tatiller 2429 sayılı Kanun'a göre; bayram tarihleri Diyanet takvimine göre. Hükümetin ayrıca ilan edebileceği idari izinler bu listede yer almaz.</p>
+  </section>
+</div>
+
+
+<button class="fab" id="fab" type="button" aria-label="Ajandaya ekle">＋</button>
+<div class="sheet" id="aSheet" hidden>
+  <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sT">
+    <div class="grab"></div>
+    <h3 id="sT">Ajandaya ekle</h3>
+    <div class="sday" id="sDay"></div>
+    <div class="types t5" id="sType">
+      <button data-t="not" style="--c:var(--not)"><span>📝</span>Not</button>
+      <button data-t="arama" style="--c:var(--rdv)"><span>📞</span>Arama</button>
+      <button data-t="ziyaret" style="--c:var(--zyr)"><span>🏢</span>Ziyaret</button>
+      <button data-t="toplanti" style="--c:var(--tpl)"><span>👥</span>Toplantı</button>
+      <button data-t="izin" style="--c:var(--izin)"><span>🏖️</span>İzin</button>
+    </div>
+    <div class="izc" id="sIz">
+      <button data-k="yillik" style="--c:var(--izin)">Yıllık izin</button>
+      <button data-k="idari" style="--c:var(--dgr)">Mazeret izni</button>
+      <button data-k="ozur" style="--c:var(--dgr)">Sağlık izni</button>
+      <button data-k="diger" style="--c:var(--dgr)">Diğer izin</button>
+    </div>
+    <label id="sTitleL">Başlık</label>
+    <input id="sTitle" maxlength="80" autocomplete="off">
+    <p class="note" id="sKvkk" hidden style="margin:6px 0 0">🔒 Kişi adı, TCKN, telefon gibi kişisel bilgi yazma; yalnızca konuyu yaz.</p>
+    <div class="flds">
+      <div id="sDW"><label id="sDL">Tarih</label><input type="date" id="sD"></div>
+      <div id="sEW"><label>Bitiş</label><input type="date" id="sE"></div>
+      <div id="sTW"><label>Saat</label><input type="time" id="sTm"></div>
+    </div>
+    <label class="chk" id="sHalfW"><input type="checkbox" id="sHalf"> Yarım gün izin</label>
+    <label class="chk" id="sOkW"><input type="checkbox" id="sOk"> ✅ Tamamlandı</label>
+    <div class="acalc" id="sCalc"></div>
+    <label>Açıklama <span style="opacity:.6">(isteğe bağlı)</span></label>
+    <textarea id="sNote" maxlength="300"></textarea>
+    <button class="icsb" id="sIcs" type="button">📲 Telefonun takvimine ekle (30 dk önce hatırlatır)</button>
+    <div class="sfoot"><button class="dl" id="sDel" type="button" aria-label="Sil">🗑</button><button id="sCancel" type="button">Vazgeç</button><button class="sv" id="sSave" type="button">Kaydet</button></div>
+  </div>
+</div>
+<div class="atoast" id="aToast"></div>
+<script src="takvimp.js"></script>
+<script src="ics.js"></script>
+<script src="takvimaktar.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="ustserit.js"></script>
+</body>
+</html>

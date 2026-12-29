@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="tr" data-tema-koru="\.(calc|k|lcd|bed|brand|solar|prt|led|bmdisp|brb)\b|\.sjH">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hesaplamalar</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Hesaplamalar · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/hesap.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="hesap.css">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="stick">
+    <header>
+      <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+      <h1>🧮 Hesaplamalar</h1>
+      <span style="width:46px"></span>
+    </header>
+    <div class="tabs" id="tabs">
+      <button data-t="calc" class="on"><b>🧮</b>Makine</button>
+      <button data-t="cetvel" data-yeni="cetvel3|2026-10-24|•"><b>📏</b>Cetvel</button>
+      <button data-t="mesafe" data-yeni="t-mesafe|2026-10-17|•"><b>📐</b>Mesafe</button>
+      <button data-t="faiz" data-yeni="t-faiz|2026-10-17|•"><b>💵</b>Faiz</button>
+      <button data-t="maas" data-yeni="t-maas|2026-12-23|•" title="Maaş hesabı: brütten nete, netten brüte"><b>💼</b>Maaş</button>
+      <button data-t="tarih" data-yeni="t-tarih|2026-10-17|•"><b>📆</b>Tarih</button>
+      <button data-t="yuzde" data-yeni="t-yuzde|2026-10-17|•"><b>％</b>Yüzde</button>
+      <button data-t="klavye" data-yeni="t-klavye|2026-10-27|•"><b>💡</b>Pratik</button>
+      <button data-t="pusula" data-yeni="t-pusula|2026-11-06|•"><b>🧭</b>Pusula</button>
+      <button data-t="sarj" data-yeni="t-sarj|2026-11-08|•"><b>🔌</b>Şarj</button>
+      <button data-t="kaza" data-yeni="t-kaza|2026-11-08|•" title="Kaza Tutanağı Asistanı"><b>🚗</b>Kaza</button>
+      <button data-t="dilekce" data-yeni="t-dilekce|2026-11-14|•" title="Dilekçe Örnekleri"><b>📝</b>Dilekçe</button>
+      <button data-t="enf" data-yeni="t-enf|2026-11-29|•" title="Enflasyon ve politika faizi"><b>📈</b>Enflasyon</button>
+    </div>
+  </div>
+
+  <!-- ===== Hesap makinesi ===== -->
+  <section class="panel on" id="calc" data-skin="seritli">
+    <div class="calcbox" data-tema-koru-alan><div class="calc">
+      <div class="brand"><b>Sadolayn</b><div class="solar"></div><span class="prt"><i class="led"></i>PRINT</span><span class="brb"><button type="button" id="skinB" aria-label="Görünüm" data-yeni="gorunum|2026-10-20|•">🎨</button><button type="button" id="snd" aria-label="Tuş sesi">🔊</button></span><i id="mdl">SL-12</i></div>
+      <div class="skinpop" id="skinPop" hidden><b>Makinenin görünümü</b><button type="button" data-s="seritli"><i class="sw sw-s"></i>Şeritli</button><button type="button" data-s="klasik"><i class="sw sw-k"></i>Klasik</button><button type="button" data-s="pastel"><i class="sw sw-p"></i>Pastel</button></div>
+      <div class="lcd"><div class="ind"><span id="iM">M</span><span id="iE">E</span><span id="iK">−</span></div><div class="op" id="lOp"></div><div class="num" id="lNum">0</div></div>
+      <div class="bed"><div class="keys" id="keys">
+        <button class="k o sm" data-k="MC">MC</button><button class="k o sm" data-k="MR">MR</button><button class="k o sm" data-k="M-">M−</button><button class="k o sm" data-k="M+">M+</button><button class="k r sm" data-k="C">C</button>
+        <button class="k o" data-k="%">%</button><button class="k n" data-k="7">7</button><button class="k n" data-k="8">8</button><button class="k n" data-k="9">9</button><button class="k op" data-k="/">÷</button>
+        <button class="k o sm" data-k="±">+/−</button><button class="k n" data-k="4">4</button><button class="k n" data-k="5">5</button><button class="k n" data-k="6">6</button><button class="k op" data-k="*">×</button>
+        <button class="k o sm" data-k="CE">CE</button><button class="k n" data-k="1">1</button><button class="k n" data-k="2">2</button><button class="k n" data-k="3">3</button><button class="k op" data-k="-">−</button>
+        <button class="k o" data-k="⌫">⌫</button><button class="k n z" data-k="0">0</button><button class="k n" data-k=",">,</button><button class="k op" data-k="+">+</button>
+      </div>
+      <div class="keys" style="margin-top:9px"><button class="k n sm" data-k="00" style="grid-column:span 2">00</button><button class="k o sm" data-k="√">√</button><button class="k eq" data-k="=" style="grid-column:span 2">=</button></div></div>
+    </div></div>
+    <div class="rulobox"><div class="tape" id="tape"><div id="tapeIn"><span class="e">— rulo boş —</span></div></div></div>
+    <div class="tapebar"><button id="tPdf">📄 PDF indir</button><button id="tCopy">📋 Kopyala</button><button id="tClear">🧻 Kopar</button></div>
+    <div class="smart">🧠 <b>Bu hesap makinesi akıllıdır!</b><br>10'u 3'e bölüp 3 ile çarparsan tertemiz <b>10</b> bulursun.<br><s>9,9999999</s> diyen makinelere itibar etme 😁</div>
+  </section>
+
+  <!-- ===== Mesafe ölçer ===== -->
+  <section class="panel" id="mesafe">
+    <div class="card" style="padding:12px 14px">
+      <div class="two"><div><label style="margin-top:0">Boyun</label><div class="field"><input id="mBoy" inputmode="decimal" placeholder="ör. 182"><span>cm</span></div></div>
+      <div><label style="margin-top:0">Göz hizan (otomatik)</label><div class="field"><input id="mEye" inputmode="decimal" value="160"><span>cm</span></div></div></div>
+      <p class="hint" style="margin-top:6px">Boyunu bir kez yaz, yeter. Telefon göz hizasında tutulacağı için hesap <b>boy − 12 cm</b> ile yapılır.</p>
+    </div>
+    <div class="cam" id="cam">
+      <video id="vid" playsinline muted autoplay></video>
+      <div class="ph" id="camPh"><div style="font-size:40px">📐</div><div>Telefonu <b>dik</b> ve <b>göz hizanda</b> tut.<br>Artıyı ölçeceğin şeyin <b>dibine</b> getir.</div><button type="button" class="btn-go" id="camGo" style="width:auto;padding:12px 22px">📷 Kamerayı aç</button></div>
+      <div class="guide" id="guide" hidden></div>
+      <div class="cross" id="cross" hidden><i></i></div>
+      <div class="lvl" id="lvl" hidden></div>
+      <div class="hud" id="hud" hidden><div><span>Uzaklık</span><b id="mD">–</b></div><div style="text-align:right"><span>Yükseklik</span><b id="mH">–</b></div></div>
+      <div class="camstep" id="camStep" hidden><button type="button" id="mLock">🔒 Uzaklığı kilitle</button><button type="button" id="mTop">↺ Baştan</button></div>
+    </div>
+    <div class="card">
+      <h2>Nasıl ölçülür? (3 adım)</h2>
+      <svg viewBox="0 0 320 120" style="width:100%;height:auto;display:block;margin:4px 0 8px" aria-hidden="true">
+        <line x1="10" y1="104" x2="310" y2="104" stroke="#555" stroke-width="2"/>
+        <circle cx="40" cy="30" r="9" fill="none" stroke="#bbb" stroke-width="2"/><line x1="40" y1="39" x2="40" y2="78" stroke="#bbb" stroke-width="2"/><line x1="40" y1="78" x2="30" y2="104" stroke="#bbb" stroke-width="2"/><line x1="40" y1="78" x2="50" y2="104" stroke="#bbb" stroke-width="2"/><line x1="40" y1="52" x2="54" y2="34" stroke="#bbb" stroke-width="2"/>
+        <rect x="52" y="24" width="7" height="13" rx="1.5" fill="#e0a24f"/>
+        <line x1="58" y1="30" x2="262" y2="103" stroke="#e0a24f" stroke-width="2" stroke-dasharray="5 4"/>
+        <line x1="58" y1="30" x2="262" y2="18" stroke="#3fc283" stroke-width="2" stroke-dasharray="5 4"/>
+        <rect x="256" y="18" width="12" height="86" fill="#3a3a3a" stroke="#888"/>
+        <text x="150" y="98" font-size="11" fill="#e0a24f" text-anchor="middle">① dibine nişan → uzaklık</text>
+        <text x="160" y="16" font-size="11" fill="#3fc283" text-anchor="middle">② tepesine nişan → yükseklik</text>
+        <line x1="22" y1="30" x2="22" y2="104" stroke="#8a8a8a"/><text x="16" y="67" font-size="10" fill="#8a8a8a" text-anchor="middle" transform="rotate(-90 16 67)">göz hizası</text>
+      </svg>
+      <ol class="hint" style="margin:0;padding-left:18px;font-size:13px">
+        <li><b>Boyunu yaz</b>, sonra <b>Kamerayı aç</b>. Telefonu dik ve göz hizanda tut.</li>
+        <li>Ekrandaki <b>artıyı</b> ölçeceğin şeyin <b>yere değdiği noktaya</b> getir (ağacın dibi, duvarın zemine değdiği yer…). Üstte <b>uzaklık</b> canlı yazar. <b>🔒 Uzaklığı kilitle</b>'ye bas.</li>
+        <li>Yüksekliği de merak ediyorsan telefonu yavaşça kaldır, artıyı aynı şeyin <b>tepesine</b> getir: <b>yükseklik</b> yazar.</li>
+      </ol>
+      <p class="hint">İpucu: Olduğun yerde dur, sadece telefonu eğ. Düz zeminde 15 metreye kadar en iyi sonucu verir; uzaklık arttıkça hata büyür. Ölçüm, telefonun eğim sensörüyle trigonometri kullanılarak yapılır.</p>
+      <div class="tapebar"><button type="button" id="camStop">⏹ Kamerayı kapat</button></div>
+    </div>
+  </section>
+
+  <!-- ===== Faiz ===== -->
+  <section class="panel" id="faiz">
+    <div class="card">
+      <div class="ftop">
+        <div class="seg" id="fMod"><button data-m="kredi" class="on">Kredi (yıl 360 gün)</button><button data-m="mevduat">Vadeli mevduat (365/366)</button></div>
+        <div class="leap" id="fLeap"></div>
+        <div class="ftiles"><div class="gun"><small>☀️ Günlük faiz</small><b id="fDay">–</b><i id="fDay2"></i></div><div><small id="fTotL">Toplam faiz</small><b id="fTot">–</b><i id="fTot2"></i></div></div>
+      </div>
+      <label>Tutar</label><div class="field"><input id="fP" inputmode="decimal" value="100.000"><span>TL</span></div>
+      <div class="two">
+        <div><label>Yıllık faiz</label><div class="field"><input id="fR" data-hatirla inputmode="decimal" value="" placeholder="Faiz oranını gir"><span>%</span></div></div>
+        <div><label>Gün</label><div class="field"><input id="fG" inputmode="numeric" value="30"><span>gün</span></div></div>
+      </div>
+      <div class="chips" id="fVade"></div>
+      <div class="two">
+        <div><label>Başlangıç (isteğe bağlı)</label><input type="date" id="fA"></div>
+        <div><label>Bitiş (isteğe bağlı)</label><input type="date" id="fB"></div>
+      </div>
+      <div class="two" id="fKrBox">
+        <div><label>BSMV (faiz üzerinden)</label><div class="field"><input id="fBsmv" inputmode="decimal" placeholder="0"><span>%</span></div></div>
+        <div><label>KKDF (faiz üzerinden)</label><div class="field"><input id="fKkdf" inputmode="decimal" placeholder="0"><span>%</span></div></div>
+      </div>
+      <div id="fStBox" hidden><label id="fTaxL">Stopaj</label><div class="field"><input id="fTax" inputmode="decimal" value=""><span>%</span></div><p class="hint" id="fStNote" style="margin-top:6px"></p></div>
+      <div class="res"><div class="big"><small id="fBigL">Faiz</small><span id="fOut">–</span></div><div class="rows" id="fRows" style="margin-top:6px"></div></div>
+      <div class="warn" id="fWarn" hidden></div>
+      <p class="hint" id="fNote"></p>
+    </div>
+  </section>
+
+  <!-- ===== Maaş (23 Aralık 2026): brütten nete, netten brüte, işverene maliyet. Oranlar hesapp.js MAAS / MAAS_YIL, hesap maas.js ===== -->
+  <section class="panel" id="maas">
+    <div class="card">
+      <h2>💼 Maaş hesabı</h2>
+      <div class="seg" id="msYon"><button type="button" data-y="bn" class="on">Brütten nete</button><button type="button" data-y="nb">Netten brüte</button></div>
+      <label for="msT" id="msTL">Aylık brüt maaş</label><div class="field"><input id="msT" inputmode="decimal" placeholder="Örn. 75.000"><span>TL</span></div>
+      <div class="chips" id="msCip"><button type="button" data-v="asg" class="on">Asgari ücret</button><button type="button" data-v="50000">50.000</button><button type="button" data-v="75000">75.000</button><button type="button" data-v="100000">100.000</button></div>
+      <div class="msIki" id="msIki" aria-live="polite"></div>
+      <p class="msFark" id="msFark"></p>
+      <div class="msTab" id="msTab"></div>
+      <div class="warn" id="msUyari" hidden></div>
+    </div>
+    <div class="card">
+      <h2>📅 Yıl boyunca net maaş</h2>
+      <p class="hint msUst" id="msAyNot"></p>
+      <div class="msTab ay" id="msAy"></div>
+    </div>
+    <p class="hint msDip" id="msDip"></p>
+  </section>
+
+  <!-- ===== Tarih ===== -->
+  <section class="panel" id="tarih">
+    <div class="card">
+      <h2>İki tarih arası</h2>
+      <div class="two"><div><label>Başlangıç</label><input type="date" id="tA"></div><div><label>Bitiş</label><input type="date" id="tB"></div></div>
+      <div class="chips" id="tQ"><button data-q="0">Bugün</button><button data-q="m">Ay sonu</button><button data-q="y">Yıl sonu</button><button data-q="30">+30 gün</button><button data-q="90">+90 gün</button><button data-q="365">+1 yıl</button><button data-q="bil">📊 Bilanço günü</button><button data-q="ppk">🏦 PPK günü</button></div>
+      <div class="res"><div class="big"><small>Aradaki gün</small><span id="tOut">–</span></div><div class="rows" id="tRows" style="margin-top:6px"></div></div>
+      <div class="warn" id="tWarn" hidden></div>
+    </div>
+    <div class="card">
+      <h2>📌 Yaklaşan önemli günler</h2>
+      <div class="ev" id="evBil"></div>
+      <div class="ev" id="evPpk" style="margin-top:10px"></div>
+      <p class="hint">Bir satıra dokun: bugünden o güne kaç gün olduğunu yukarıda hesaplar. Bilanço dönemleri: 31 Mart · 30 Haziran · 30 Eylül · 31 Aralık. PPK faiz kararı, toplantı günü <b>saat 14:00</b>'te açıklanır (TCMB takvimi).</p>
+    </div>
+    <div class="card">
+      <h2>Tarihe gün ekle / çıkar</h2>
+      <div class="two"><div><label>Tarih</label><input type="date" id="aD"></div><div><label>Gün (geri saymak için ±)</label><div class="field"><input id="aN" inputmode="numeric" value="45" data-eksi><span><button type="button" id="aNeg" aria-label="Eksi ya da artı yap" style="background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);font-size:15px;padding:2px 8px;margin-right:6px;cursor:pointer">±</button>gün</span></div></div></div>
+      <div class="res"><div class="big"><small>Sonuç</small><span id="aOut">–</span></div><div class="rows" id="aRows" style="margin-top:6px"></div></div>
+    </div>
+  </section>
+
+  <!-- ===== Enflasyon + Politika faizi (29 Kasım 2026) ===== -->
+  <section class="panel" id="enf">
+    <div class="card">
+      <h2>📈 Paranın değeri</h2>
+      <p class="hint" style="margin:-4px 0 4px">Bir tutarın, TÜFE'ye göre başka bir tarihteki karşılığı.</p>
+      <label for="eP">Tutar</label><div class="field"><input id="eP" inputmode="decimal" value="10.000"><span>TL</span></div>
+      <div class="eTar">
+        <div><label for="eAa">O zaman</label><div class="eAy"><select id="eAa" aria-label="Başlangıç ayı"></select><select id="eAy" aria-label="Başlangıç yılı"></select></div></div>
+        <button type="button" id="eSw" class="eSw" aria-label="Tarihlerin yerini değiştir" title="Tarihlerin yerini değiştir">⇄</button>
+        <div><label for="eBa">Şimdi</label><div class="eAy"><select id="eBa" aria-label="Bitiş ayı"></select><select id="eBy" aria-label="Bitiş yılı"></select></div></div>
+      </div>
+      <div class="chips" id="eQ"><button data-q="1">1 yıl önce</button><button data-q="3">3 yıl</button><button data-q="5">5 yıl</button><button data-q="10">10 yıl</button><button data-q="20">20 yıl</button></div>
+      <div class="res"><div class="big"><small id="eBigL">Bugünkü karşılığı</small><span id="eOut">–</span></div><p class="eCum" id="eCum"></p><div class="rows" id="eRows" style="margin-top:6px"></div></div>
+      <details class="eKar">
+        <summary>Maaşım / fiyatım enflasyona yetişti mi?</summary>
+        <label for="eN">Şimdiki tutar</label><div class="field"><input id="eN" inputmode="decimal" placeholder="Örn. bugünkü maaşın"><span>TL</span></div>
+        <div class="warn" id="eNOut" hidden></div>
+      </details>
+      <p class="hint" id="eNot"></p>
+    </div>
+    <div class="card">
+      <h2>🏦 Politika faizi · enflasyon</h2>
+      <div class="ftiles eTiles" id="pTiles"></div>
+      <div class="seg" id="pRng" style="margin-top:10px"><button data-r="1">1 yıl</button><button data-r="3">3 yıl</button><button data-r="5" class="on">5 yıl</button></div>
+      <div class="pGraf" id="pGraf" role="img" aria-label="Politika faizi ve yıllık enflasyon grafiği"></div>
+      <div class="pLeg"><span><i class="pl-f"></i>Politika faizi</span><span><i class="pl-e"></i>Yıllık enflasyon (TÜFE)</span><span><i class="pl-r"></i>Reel faiz +</span></div>
+      <p class="pBilgi" id="pBilgi">Grafiğe dokun ya da parmağını gezdir: o ayın değerleri burada görünür.</p>
+      <h3 class="pH3">Faiz kararları</h3>
+      <div class="pKar" id="pKar"></div>
+      <p class="hint" id="pNot"></p>
+    </div>
+  </section>
+
+  <!-- ===== KDV & ÖTV + Yüzde ===== -->
+  <section class="panel" id="yuzde">
+    <div class="card">
+      <h2>🧾 KDV & ÖTV</h2>
+      <label>Ne hesaplıyorsun?</label>
+      <select id="vCat"></select>
+      <div id="vSub"></div>
+      <div class="rate" id="vRate"></div>
+      <label>Fiyat</label><div class="field"><input id="vP" inputmode="decimal" value="50.000"><span>TL</span></div>
+      <div class="seg" id="vDir" style="margin-top:8px"><button data-d="in" class="on">Vergiler dâhil fiyat</button><button data-d="ex">Vergisiz fiyat</button></div>
+      <div id="vManual" hidden>
+        <label>KDV oranı</label><div class="seg" id="kO"><button data-o="0">%0</button><button data-o="1">%1</button><button data-o="10">%10</button><button data-o="20" class="on">%20</button></div>
+        <div id="vOtvBox"><label>ÖTV oranı</label><div class="field"><input id="vO" inputmode="decimal" value="0"><span>%</span></div></div>
+      </div>
+      <div class="res"><div class="big"><small id="vBigL">Vergiler toplamı</small><span id="vOut">–</span></div><div class="vbar" id="vBar"></div><div class="rows" id="vRows" style="margin-top:6px"></div></div>
+      <p class="hint" id="vNote"></p>
+    </div>
+    <div class="card">
+      <h2>🏠 Tapu harcı (ev alım-satım)</h2>
+      <label>Satış bedeli (tapuda beyan edilecek)</label><div class="field"><input id="tpP" inputmode="decimal" value="3.000.000"><span>TL</span></div>
+      <div class="two">
+        <div><label>Emlak vergi değeri (isteğe bağlı)</label><div class="field"><input id="tpE" inputmode="decimal" placeholder="0"><span>TL</span></div></div>
+        <div><label>Döner sermaye ücreti</label><div class="field"><input id="tpD" inputmode="decimal" placeholder="0"><span>TL</span></div></div>
+      </div>
+      <div class="res"><div class="big"><small>Toplam tapu harcı (%4)</small><span id="tpOut">–</span></div><div class="rows" id="tpRows" style="margin-top:6px"></div></div>
+      <p class="hint">Tapu harcı satış bedelinin <b>%2'si alıcıdan, %2'si satıcıdan</b> alınır (binde 20 + binde 20 = toplam %4). Beyan edilen bedel <b>emlak vergi değerinin altında olamaz</b>; düşük beyan edilirse harç vergi değeri üzerinden hesaplanır ve ceza çıkabilir. Döner sermaye ücretini her yıl Tapu ve Kadastro Genel Müdürlüğü belirler (2026'da il ve ilçeye göre yaklaşık 3.400–6.700 TL). Taraflar anlaşırsa harcın tamamını biri ödeyebilir.</p>
+    </div>
+    <div class="card">
+      <h2>％ Yüzde</h2>
+      <div class="two"><div><label>Sayı (A)</label><div class="field"><input id="yA" inputmode="decimal" value="250"></div></div><div><label>Sayı (B)</label><div class="field"><input id="yB" inputmode="decimal" value="20"></div></div></div>
+      <div class="rows" id="yRows" style="margin-top:12px"></div>
+    </div>
+  </section>
+
+  <!-- ===== Cetvel ===== -->
+  <section class="panel" id="cetvel">
+    <div class="ruler-wrap" id="rwrap">
+      <canvas id="ruler"></canvas>
+      <canvas id="rulerR"></canvas>
+      <div class="rinfo"><span id="rDev"></span><b id="rLen">–</b><b class="h" id="rLenH"></b>Sağ ve sol cetvelin üst ucu 0, alttakinin sol ucu 0'dır. Ekrana dokununca o noktaya kadar ölçer; alttaki cetvelde yatay ölçer. Cetvel boyu ekranına göre ayarlanır.</div>
+      <div class="rline" id="rLine" hidden></div><div class="rtag" id="rTag" hidden></div>
+      <div class="rbot" id="rbot"><div class="rtag h" id="rTagH" hidden></div><canvas id="rulerB"></canvas></div>
+    </div>
+    <div class="card">
+      <h2>Cetveli telefonuna ayarla</h2>
+      <p class="hint" style="margin-top:0">Her telefonun ekran yoğunluğu farklıdır. Bir banka kartını aşağıdaki çerçevenin üstüne yatay koy ve kaydırıcıyla çerçeveyi kartın genişliğine eşitle (kart genişliği her yerde 85,6 mm). Ayar bu cihazda hatırlanır.</p>
+      <div id="calOpen">
+        <div class="card-cal" id="cardBox">💳 Kartı buraya yatır<br>çerçeve = kart genişliği</div>
+        <input type="range" id="cal" min="2" max="12" step="0.01" aria-label="Cetvel ayarı">
+        <div class="rnudge" id="calNudge" hidden>👌 Kart çerçeveye tam oturduysa ayarı <b>kilitle</b>; yanlışlıkla kaydırıp bozmazsın.</div>
+        <div class="tapebar"><button id="calLock" style="border-color:var(--ok);color:var(--ok)">🔒 Ayarı kilitle</button><button id="calReset">Varsayılana dön</button></div>
+      </div>
+      <div id="calLocked" hidden>
+        <div class="rlock"><span style="font-size:26px">🔒</span><div><b>Ayarın kilitli, için rahat olsun 😊</b><br>Cetvel artık bu telefona göre ölçüyor. Kaydırıcı kapalı olduğu için yanlışlıkla bozulmaz.</div></div>
+        <div class="tapebar"><button id="calUnlock">🔓 Kilidi aç</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Klavye ve karakter cebi ===== -->
+  <section class="panel" id="klavye">
+    <div class="card kv">
+      <h2>😀 E-posta konu kısmına bile emoji</h2>
+      <div class="kvTus" aria-label="Windows tuşu artı nokta tuşu">
+        <div class="kvCap">⊞<small>Windows</small></div>
+        <span class="kvArti">+</span>
+        <div class="kvCap nokta"><span>:<br>.</span><small>nokta</small></div>
+      </div>
+      <p class="kvYon kvEl">sağ Shift'in hemen solundaki,<br>üstünde iki nokta üst üste olan tuş ↑</p>
+      <p class="hint" style="font-size:13px">İkisine aynı anda bas, emoji paneli açılır. E-postanın <b>konu satırında</b>, Teams ya da Cisco mesajında, Excel hücresinde, her yazı yazılan yerde çalışır. Panelin üstündeki sekmelerde semboller ve ¯\_(ツ)_/¯ gibi yüz ifadeleri de var. Açıkken yazmaya başlarsan arar.</p>
+      <div class="kvAra"><span>🍏 Mac'te: <b>Control + Command + Boşluk</b></span><span>📱 Telefonda: klavyedeki <b>😊</b> tuşu</span></div>
+      <label style="margin-top:14px">Konu satırı için hazır başlangıçlar (dokun, kopyalansın)</label>
+      <div class="kvKonu" id="kvKonu"></div>
+    </div>
+
+    <div class="card kv">
+      <h2>✨ Tek dokunuşla kopyala</h2>
+      <p class="hint" style="margin:0 0 10px">Dokun, kopyalansın; sonra istediğin yere yapıştır. Altındaki küçük yazı, Windows'ta klavyeden nasıl yazılacağı.</p>
+      <div class="kvSon" id="kvSon" hidden><b>Son kullandıkların</b><div class="kvGrid" id="kvSonGrid"></div></div>
+      <div class="seg kvSek" id="kvSek"></div>
+      <div class="kvGrid" id="kvGrid"></div>
+    </div>
+
+    <div class="card kv">
+      <h2>🗺️ Kısayol haritası ve defteri</h2>
+      <p class="hint" style="margin:0 0 12px">Sarı tuşlara ya da defterdeki ⊞ satırlarına dokun; not kâğıdı o kısayolu anlatır.</p>
+      <div class="kvNot kvEl" id="kvNot" aria-live="polite"></div>
+      <svg id="kvKlavye" role="img" aria-label="Türkçe Q klavye, seçili kısayolun tuşları sarı"></svg>
+      <div class="kvNav"><button type="button" id="kvOnce" aria-label="Önceki kısayol">‹</button><span id="kvSira"></span><button type="button" id="kvSonra" aria-label="Sonraki kısayol">›</button></div>
+      <div class="seg kvDefSek" id="kvDefSek"><button type="button" class="on" data-d="win">⊞ Windows</button><button type="button" data-d="ctrl">Ctrl</button><button type="button" data-d="alt">Alt · Excel</button></div>
+      <div class="kvDefter" id="kvDefter"></div>
+    </div>
+
+    <div class="card kv">
+      <h2>⌨️ Alt kodu ve AltGr</h2>
+      <ol class="kvAdim">
+        <li><b>Num Lock</b> açık olsun.</li>
+        <li><b>Alt</b> tuşunu basılı tut.</li>
+        <li>Sağdaki sayı tuşlarından kodu yaz (ör. <b>0178</b>), Alt'ı bırak: <b>²</b></li>
+      </ol>
+      <p class="hint">Dizüstünde ayrı sayı tuşları yoksa Alt kodu çalışmayabilir; o zaman yukarıdan kopyala ya da Windows + nokta panelindeki semboller sekmesini kullan.</p>
+      <p class="kvAlinti kvEl">"Metrekare yazacağıma m² yazmak daha kestirme… ALT+0137 yaptım, hooop ‰. Elinizin altında bulunsun!"<small>Sadolayn'ın Excel'indeki nottan</small></p>
+      <label style="margin-top:14px">Türkçe Q klavyede AltGr ile (sağdaki Alt)</label>
+      <div class="kvAltgr" id="kvAltgr"></div>
+    </div>
+  </section>
+
+  <!-- ===== Pusula (6 Kasım 2026): sensörle yön; kadranda sessiz yeşil nokta kıble yönünü gösterir ===== -->
+  <!-- ===== Elektrikli araç şarjı (8 Kasım 2026, yeniden tasarım): şarj · yolculuk · V2L · yıllık. Hesap sarj.js'te.
+       Üstteki sonuç kartı (.sjH…) iki temada da koyu kalır (html data-tema-koru). ===== -->
+  <section class="panel" id="sarj">
+    <div class="sjMod" id="sjMod" role="tablist" aria-label="Şarj hesabı türü">
+      <button data-m="sarj" class="on" role="tab"><b>⚡</b>Şarj</button><button data-m="yol" role="tab"><b>🛣️</b>Yolculuk</button><button data-m="v2l" role="tab"><b>🔋</b>V2L</button><button data-m="yil" role="tab"><b>💰</b>Yıllık</button>
+    </div>
+
+    <!-- Sonuç kartı -->
+    <div class="sjH" id="sjH" data-tema-koru-alan>
+      <button type="button" class="sjHArac" id="sjAracBtn" aria-haspopup="dialog"><span class="sjHAracIc" aria-hidden="true">🚗</span><span class="sjHAracAd"><b id="sjAracAd">Kia Niro EV</b><small id="sjAracOz"></small></span><span class="sjHAracGit">Değiştir ›</span></button>
+      <div class="sjHBat" aria-hidden="true"><div class="sjHBatIc"><i id="sjBarA"></i><i id="sjBarB"></i><span id="sjBatYazi"></span></div><div class="sjHBatUc"></div></div>
+      <div class="sjHSon"><div class="sjHS1"><small id="sjT1L">Ödeyeceğin</small><b id="sjT1">–</b><em id="sjT1b"></em></div><div><small id="sjT2L">Süre</small><b id="sjT2">–</b><em id="sjT2b"></em></div></div>
+      <div class="sjHCip" id="sjCip"></div>
+    </div>
+    <div class="sjHMini" id="sjMini" aria-hidden="true" data-tema-koru-alan><span>⚡</span><b id="sjM1">–</b><i id="sjM2"></i></div>
+
+    <!-- ⚡ Şarj -->
+    <div class="sjP" id="sjP-sarj">
+      <div class="sjKart">
+        <h4>🔋 Şarj seviyesi</h4>
+        <div class="sjSl"><label for="sjNow">Şu an</label><input type="range" id="sjNow" min="0" max="99" step="1" value="20"><output id="sjNowO"></output></div>
+        <div class="sjSl hedef"><label for="sjHedef">Hedef</label><input type="range" id="sjHedef" min="1" max="100" step="1" value="80"><output id="sjHedefO"></output></div>
+        <div class="sjPil" id="sjHedefC"><button data-v="80">%80'e kadar</button><button data-v="90">%90</button><button data-v="100">%100</button></div>
+      </div>
+      <div class="sjKart">
+        <h4>📍 Nerede şarj ediyorsun?</h4>
+        <div class="sjYer" id="sjYer">
+          <button data-y="ev" class="ev"><b>🏠</b>Evde<small id="sjYerEv">11 kW</small></button>
+          <button data-y="ac" class="ac"><b>🅿️</b>AC istasyon<small id="sjYerAc">22 kW</small></button>
+          <button data-y="dc" class="dc"><b>⚡</b>DC hızlı<small id="sjYerDc">120 kW</small></button>
+        </div>
+        <div class="sjPil sjGucPil" id="sjGucPil"></div>
+        <div class="sjGucEl" id="sjGucEl" hidden><label for="sjGuc">Şarj cihazının gücü</label><div class="field"><input id="sjGuc" inputmode="decimal" value="11"><span>kW</span></div></div>
+        <label for="sjFiyat" id="sjFiyatL">Evdeki elektrik fiyatı</label><div class="field"><input id="sjFiyat" inputmode="decimal" placeholder="fiyatı yaz"><span>TL/kWh</span></div>
+      </div>
+      <div class="sjKart"><h4>📋 Ayrıntılar</h4><div class="rows" id="sjRows"></div></div>
+    </div>
+
+    <!-- 🛣️ Yolculuk -->
+    <div class="sjP" id="sjP-yol" hidden>
+      <div class="sjKart">
+        <div class="sjYol" aria-hidden="true">
+          <div class="sjYolUc"><span>🏠</span><b id="sjYolA">%90</b></div>
+          <div class="sjYolCizgi"><i id="sjYolDolu"></i><span id="sjYolArac">🚗</span><em id="sjYolKmY">250 km</em></div>
+          <div class="sjYolUc"><span>🏁</span><b id="sjYolB">–</b></div>
+        </div>
+        <div class="sjSl"><label for="sjKm">Yol</label><input type="range" id="sjKm" min="10" max="1000" step="10" value="250"><output id="sjKmO"></output></div>
+        <div class="sjSl"><label for="sjYNow">Çıkışta</label><input type="range" id="sjYNow" min="5" max="100" step="1" value="90"><output id="sjYNowO"></output></div>
+      </div>
+      <div class="sjKart">
+        <h4>🌤️ Yol ve hava</h4>
+        <div class="sjKos" id="sjEkC">
+          <button data-v="0"><b>☀️</b>Normal</button><button data-v="10"><b>🛣️</b>Otoyol<small>+%10</small></button><button data-v="20"><b>❄️</b>Kış, klima<small>+%20</small></button><button data-v="30"><b>🥶</b>Kış + otoyol<small>+%30</small></button>
+        </div>
+        <input type="hidden" id="sjEk" value="0">
+        <h4 style="margin-top:14px">🏁 Varışta en az kalsın</h4>
+        <div class="sjPil" id="sjMinC"><button data-v="5">%5</button><button data-v="10">%10</button><button data-v="20">%20</button></div>
+        <input type="hidden" id="sjMin" value="10">
+      </div>
+      <div class="sjKart">
+        <details class="sjKars"><summary>⛽ Benzinli araçla karşılaştır</summary>
+          <div class="two">
+            <div><label for="sjLt">Benzinli tüketim</label><div class="field"><input id="sjLt" inputmode="decimal" placeholder="ör. 6,5"><span>L/100</span></div></div>
+            <div><label for="sjYakit">Yakıt fiyatı</label><div class="field"><input id="sjYakit" inputmode="decimal" placeholder="pompa"><span>TL/L</span></div></div>
+          </div>
+        </details>
+        <div class="rows" id="sjYRows"></div>
+      </div>
+    </div>
+
+    <!-- 🔋 V2L -->
+    <div class="sjP" id="sjP-v2l" hidden>
+      <div class="sjKart">
+        <h4>🔌 Ne çalıştıracaksın? <small>birden çok seçebilirsin</small></h4>
+        <div class="sjCihaz" id="sjCihaz">
+          <button data-w="65"><b>💻</b>Dizüstü<small>65 W</small></button>
+          <button data-w="20"><b>📱</b>Telefon<small>20 W</small></button>
+          <button data-w="20" data-k="isik"><b>💡</b>Kamp ışığı<small>20 W</small></button>
+          <button data-w="60"><b>🧊</b>Mini buzdolabı<small>60 W</small></button>
+          <button data-w="100"><b>📺</b>Televizyon<small>100 W</small></button>
+          <button data-w="50"><b>🌀</b>Vantilatör<small>50 W</small></button>
+          <button data-w="1500"><b>🍳</b>Ocak<small>1500 W</small></button>
+          <button data-w="2000"><b>☕</b>Su ısıtıcı<small>2000 W</small></button>
+        </div>
+        <label for="sjW">Toplam güç <small>(cihaz etiketindeki watt)</small></label><div class="field"><input id="sjW" inputmode="decimal" value="65"><span>W</span></div>
+      </div>
+      <div class="sjKart">
+        <div class="sjSl"><label for="sjSaat">Süre</label><input type="range" id="sjSaat" min="0.5" max="24" step="0.5" value="3"><output id="sjSaatO"></output></div>
+        <div class="sjSl"><label for="sjVNow">Şu an</label><input type="range" id="sjVNow" min="5" max="100" step="1" value="80"><output id="sjVNowO"></output></div>
+        <h4 style="margin-top:6px">🛑 Batarya altına inmesin</h4>
+        <div class="sjPil" id="sjVMinC"><button data-v="10">%10</button><button data-v="20">%20</button><button data-v="30">%30</button></div>
+        <input type="hidden" id="sjVMin" value="20">
+        <div class="rows" id="sjVRows"></div>
+      </div>
+    </div>
+
+    <!-- 💰 Yıllık -->
+    <div class="sjP" id="sjP-yil" hidden>
+      <div class="sjKart">
+        <div class="sjSl buyuk"><label for="sjYilKm">Yılda</label><input type="range" id="sjYilKm" min="5000" max="60000" step="1000" value="15000"><output id="sjYilKmO"></output></div>
+        <div class="sjSl"><label for="sjEvPay">🏠 Evde</label><input type="range" id="sjEvPay" min="0" max="100" step="10" value="80"><output id="sjEvPayO"></output></div>
+        <p class="sjAlt" id="sjEvPayY"></p>
+      </div>
+      <div class="sjKart">
+        <h4>💵 Fiyatlar <small>bu cihazda saklanır</small></h4>
+        <div class="two">
+          <div><label for="sjYfEv">🏠 Ev elektriği</label><div class="field"><input id="sjYfEv" inputmode="decimal" placeholder="fiyatı yaz"><span>TL/kWh</span></div></div>
+          <div><label for="sjYfDc">⚡ DC istasyon</label><div class="field"><input id="sjYfDc" inputmode="decimal" placeholder="fiyatı yaz"><span>TL/kWh</span></div></div>
+        </div>
+        <div class="two">
+          <div><label for="sjYLt">⛽ Benzinli tüketim</label><div class="field"><input id="sjYLt" inputmode="decimal" placeholder="ör. 6,5"><span>L/100</span></div></div>
+          <div><label for="sjYYakit">Yakıt fiyatı</label><div class="field"><input id="sjYYakit" inputmode="decimal" placeholder="pompa"><span>TL/L</span></div></div>
+        </div>
+        <h4 style="margin-top:12px">🌤️ Yol ve hava payı</h4>
+        <div class="sjPil" id="sjYilEkC"><button data-v="0">Yok</button><button data-v="10">+%10</button><button data-v="20">+%20</button></div>
+        <input type="hidden" id="sjYilEk" value="0">
+      </div>
+      <div class="sjKart"><h4>📊 Yıllık karşılaştırma</h4><div class="sjCubuk" id="sjCubuk"></div><div class="rows" id="sjYilRows"></div></div>
+    </div>
+
+    <div class="warn" id="sjWarn" hidden></div>
+    <p class="hint" id="sjNote"></p>
+
+    <!-- Araç seçimi (alttan açılan pencere) -->
+    <div class="sjSh" id="sjSh" hidden>
+      <div class="sjShK" role="dialog" aria-modal="true" aria-labelledby="sjShB">
+        <div class="sjShUst"><h3 id="sjShB">🚗 Aracını seç</h3><button type="button" class="sjShX" id="sjShX" aria-label="Kapat">✕</button></div>
+        <div class="sjAraclar" id="sjAraclar"></div>
+        <details class="sjDuz" id="sjDuzD"><summary>✏️ Değerleri kendim yazacağım</summary>
+          <div class="two">
+            <div><label for="sjBat">Batarya (kullanılabilir)</label><div class="field"><input id="sjBat" inputmode="decimal" placeholder="ör. 60"><span>kWh</span></div></div>
+            <div><label for="sjTuk">Ortalama tüketim</label><div class="field"><input id="sjTuk" inputmode="decimal" placeholder="ör. 15"><span>kWh/100</span></div></div>
+          </div>
+          <div class="two">
+            <div><label for="sjAcMax">En yüksek AC</label><div class="field"><input id="sjAcMax" inputmode="decimal" placeholder="ör. 11"><span>kW</span></div></div>
+            <div><label for="sjDcMax">En yüksek DC</label><div class="field"><input id="sjDcMax" inputmode="decimal" placeholder="ör. 100"><span>kW</span></div></div>
+          </div>
+        </details>
+        <p class="hint" id="sjAracNot"></p>
+        <button type="button" class="sjShTamam" id="sjShTamam">Tamam</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pusula">
+    <div class="card psCard">
+      <div class="psTop"><div><h2 style="margin:0">🧭 Pusula</h2><p class="hint" style="margin:2px 0 0">Telefonu düz tut; kadran yönünle döner.</p></div><button type="button" class="psBtn" id="psBtn">Başlat</button></div>
+      <div class="psDial" id="psDial" aria-live="polite">
+        <div class="psIndex"></div>
+        <svg viewBox="0 0 320 320" id="psSvg" aria-label="Pusula kadranı"></svg>
+        <div class="psRead"><b id="psDeg">–</b><span id="psDir">pusulayı başlat</span></div>
+      </div>
+      <div class="psYer"><span id="psIl">Yer</span><select id="psSel" aria-label="İl"><option value="">İl seç</option></select><button type="button" id="psGps" aria-label="Konumumu kullan">📍</button></div>
+      <p class="hint psNot" id="psNot"></p>
+    </div>
+  </section>
+</div>
+
+<script src="sayi.js"></script>
+<script src="numfmt.js"></script>
+<script src="hesapp.js"></script>
+<script src="pusula.js"></script>
+<script src="sarj.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="ustserit.js"></script>
+<script src="hesap-ic.js"></script>
+<script src="yeni.js"></script>
+<script src="faizhatira.js"></script>
+<script src="enflasyon.js"></script>
+<script src="maas.js"></script>
+</body>
+</html>

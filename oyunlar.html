@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oyunlar</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Oyunlar · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/oyunlar.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0d0d0d;
+    --ink: #f2f2f2;
+    --muted: #8a8a8a;
+    --accent: #e0a24f;
+    --line: #262626;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  h1 { margin: 0 0 4px; font-size: 34px; letter-spacing: 2px; color: var(--accent); }
+  h1.logo { margin: 0 0 6px; line-height: 0; }
+  h1.logo img {
+    width: min(320px, 82vw);
+    height: auto;
+    filter: drop-shadow(0 4px 18px rgba(224,162,79,.25));
+    animation: glow 1.2s ease-out;
+  }
+  @keyframes glow { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: scale(1); } }
+  p { margin: 0 0 28px; color: var(--muted); letter-spacing: 1px; }
+  .list { width: 100%; max-width: 380px; display: grid; gap: 12px; }
+  a.game {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    color: var(--ink);
+    text-decoration: none;
+    transition: border-color .15s, transform .1s;
+  }
+  a.game:active { transform: scale(.98); border-color: var(--accent); }
+  .icon { font-size: 36px; width: 48px; text-align: center; }
+  .t { font-size: 19px; font-weight: 700; }
+  .d { font-size: 14px; color: var(--muted); margin-top: 2px; }
+  .arrow { margin-left: auto; color: var(--accent); font-size: 22px; }
+  a.game.isb {
+    background: linear-gradient(135deg, #2a3fe0 0%, #1a2bb8 55%, #13208f 100%);
+    border-color: #3a50f0;
+  }
+  a.game.isb .t { color: #e6e8ee; }
+  a.game.isb .d { color: #b9c0d6; }
+  a.game.isb .arrow { color: #d9dce3; }
+  .isb-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,.14);
+    color: #e6e8ee;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .sep { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 2px; margin: 10px 4px 0; }
+  .quote {
+    margin-top: 34px;
+    max-width: 380px;
+    width: 100%;
+    text-align: center;
+    padding: 18px 16px 0;
+    border-top: 1px solid var(--line);
+  }
+  .quote q {
+    display: block;
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 21px;
+    color: var(--accent);
+    quotes: "“" "”";
+  }
+  .quote span { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); letter-spacing: 1px; }
+  .top { position: sticky; top: 0; z-index: 30; background: #000; padding: 10px 0; width: 100%; max-width: 380px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+  .top a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .top h1 { margin: 0; font-size: 22px; }
+  body { justify-content: flex-start; }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>/* Geniş ekran (PC, 1000 px ve üstü): telefonda hiçbir şey değişmez */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .top { max-width: 820px; }
+  .list { max-width: 820px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+  <div class="top"><a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a><h1>🎮 Oyunlar</h1><span style="width:46px"></span></div>
+  <p style="font-size:12px;color:#8a8a8a;margin:0 0 10px;text-align:center">⭐ Yıldızlar yalnızca oyun içi skordur; gerçek bir değeri yoktur, satın alınamaz, bozdurulamaz.</p>
+  <div class="list">
+    <a class="game" href="satranc.html" data-yeni="satranc1|2026-11-08|YENİ">
+      <div class="icon">♟️</div>
+      <div><div class="t">Satranç</div><div class="d">Sadolayn'a karşı · 4 zorluk, ipucu ve geri al · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="amiral.html" data-yeni="amiral1|2026-11-08|YENİ">
+      <div class="icon">⚓</div>
+      <div><div class="t">Amiral Battı</div><div class="d">Filonu diz, Sadolayn'ın gemilerini batır · 3 zorluk · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="solotest.html" data-yeni="solotest2|2026-11-27|YENİLENDİ">
+      <div class="icon">🔘</div>
+      <div><div class="t">Solo Test</div><div class="d">Piyon atlat, tek piyon kalsın · 4 tahta, ipucu ve sınırsız geri al</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="bulmaca.html" data-yeni="bulmaca2|2026-11-06|YENİ">
+      <div class="icon">🔢</div>
+      <div><div class="t">Sayı Bulmaca</div><div class="d">+ / − ipuçlarıyla Sadolayn'a karşı · 3–6 basamak, 3 zorluk · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="batak.html" data-yeni="batak5|2026-10-24|YENİLENDİ">
+      <div class="icon">♠️</div>
+      <div><div class="t">Batak</div><div class="d">İhaleli batak, 3 rakibe karşı · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="king.html" data-yeni="king5|2026-10-24|YENİLENDİ">
+      <div class="icon">👑</div>
+      <div><div class="t">King</div><div class="d">20 el, koz ve cezalar · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="balayi.html" data-yeni="balayi5|2026-10-24|YENİLENDİ">
+      <div class="icon">💞</div>
+      <div><div class="t">Balayı King</div><div class="d">İki kişilik King, açık-kapalı kartlarla · ⭐ Yıldız</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="tavla.html" data-yeni="tavla4|2026-10-23|YENİLENDİ">
+      <div class="icon">🎲</div>
+      <div><div class="t">Tavla</div><div class="d">Ahşap tavla, mars 2 puan · 1-3-5 puanlık maç</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="solitaire.html" data-yeni="sol4|2026-10-21|YENİLENDİ">
+      <div class="icon">🃏</div>
+      <div><div class="t">Solitaire</div><div class="d">3'lü açılır · önce bir dilek tut 🌙</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="pilot.html">
+      <div class="icon">✈️</div>
+      <div><div class="t">UçUç</div><div class="d">Nehirde uç, vur, yakıtını doldur</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="bilmece.html" data-yeni="bilmece6|2026-10-23|YENİLENDİ">
+      <div class="icon">🧩</div>
+      <div><div class="t">Sayı Bilmecesi</div><div class="d">80 bilmece + 30 zorlu İşlem Bulmacası · ipucu için 5 İş Bankası sorusu</div></div>
+      <div class="arrow">›</div>
+    </a>
+    <a class="game" href="tahmin.html" data-yeni="tahmin2|2026-10-21|YENİLENDİ">
+      <div class="icon">🔢</div>
+      <div><div class="t">Asal Tahmin</div><div class="d">Tuttuğum asal sayıyı bul · 1–50, 1–100 ve zor seviye</div></div>
+      <div class="arrow">›</div>
+    </a>
+  </div>
+<script src="isq.js"></script>
+<script src="oyunsaat.js"></script>
+<script src="oyunquiz.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="yeni.js"></script>
+<script src="kurhat.js" data-once=".list"></script>
+</body>
+</html>

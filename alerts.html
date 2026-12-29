@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sadolayn Alerts</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Sadolayn Alerts · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/alerts.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0d0d0d;
+    --field: #161616;
+    --ink: #f2f2f2;
+    --muted: #8a8a8a;
+    --accent: #e0a24f;
+    --line: #262626;
+    --ok: #4cc38a;
+    --bad: #ff6b6b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 12px 16px 32px;
+    line-height: 1.5;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  .hero h2 { margin: 0 0 4px; font-size: 22px; color: var(--accent); }
+  .hero p { margin: 0; color: #c9c9c9; font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+  .steps div { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 10px 8px; text-align: center; font-size: 12px; color: var(--muted); }
+  .steps b { display: block; font-size: 20px; margin-bottom: 2px; }
+  label { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin: 4px 0 8px; }
+  .row { display: flex; gap: 8px; }
+  input {
+    flex: 1; min-width: 0; padding: 13px 14px; font-size: 16px; border-radius: 12px;
+    background: var(--field); color: var(--ink); border: 1px solid var(--line); outline: none;
+  }
+  input:focus { border-color: var(--accent); }
+  button {
+    border: none; border-radius: 12px; padding: 13px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
+    background: var(--field); color: var(--ink); border: 1px solid var(--line);
+  }
+  button.main { background: var(--accent); color: #000; border-color: var(--accent); }
+  button:disabled { opacity: .4; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; min-height: 8px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 8px 7px 12px; border-radius: 20px; background: #2a2010; border: 1px solid #5a4320; color: #f3d3a0; font-size: 14px; }
+  .chip button { padding: 0; width: 22px; height: 22px; border-radius: 50%; font-size: 13px; line-height: 1; background: #3a2c14; border: none; color: #f3d3a0; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .sugg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .sugg button { padding: 6px 10px; font-size: 13px; font-weight: 500; border-radius: 16px; color: var(--muted); }
+  .actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; margin-top: 14px; }
+  .msg { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 14px; display: none; }
+  .msg.ok { display: block; background: #0f2a1d; border: 1px solid #1f5a3d; color: #a8ecc9; }
+  .msg.bad { display: block; background: #2a1212; border: 1px solid #5a2222; color: #ffc2c2; }
+  .abon { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .abon h4 { margin: 0 0 8px; font-size: 13px; color: var(--muted); letter-spacing: .5px; font-weight: 700; }
+  .ab { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 12px; background: #111; border: 1px solid #262626; margin-bottom: 6px; }
+  .ab i { font-style: normal; font-size: 20px; line-height: 1.2; }
+  .ab div { flex: 1; min-width: 0; } .ab div > b { display: block; font-size: 14px; word-break: break-all; } .ab span { display: block; font-size: 12.5px; color: #bdbdbd; line-height: 1.45; margin-top: 2px; } .ab small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .ab.ok { border-color: #1f5a3d; } .ab.wait { border-color: #4a3a14; } .ab.off { opacity: .7; }
+  .ab .abFark { display: block; margin-top: 8px; padding: 8px 10px; border-radius: 10px; background: #1d1608; border: 1px solid #5a4214; color: #f0d9a8; }
+  .ab .abFark .abG { display: block; width: 100%; margin: 8px 0 6px; padding: 9px 10px; border-radius: 10px; border: 0; background: var(--accent, #e0a24f); color: #000; font: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+  .ab button { flex: none; background: none; border: 1px solid #333; color: #aaa; border-radius: 9px; padding: 5px 8px; font-size: 12px; cursor: pointer; }
+  .msg.info { display: block; background: #1a1608; border: 1px solid #4a3a14; color: #f0d9a8; }
+  .pv h3 { margin: 12px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+  .pv h3:first-child { margin-top: 0; }
+  .news { display: block; padding: 10px 0; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+  .news b { display: block; font-size: 15px; font-weight: 600; }
+  .news span { color: var(--muted); font-size: 12px; }
+  .none { color: var(--muted); font-size: 14px; padding: 6px 0; }
+  .faq { font-size: 14px; color: #c9c9c9; }
+  .faq b { color: var(--ink); }
+  .faq p { margin: 0 0 10px; }
+  .faq p:last-child { margin: 0; }
+  .stick { position: sticky; top: 0; z-index: 30; background: #000; margin: 0 -16px 12px; padding: 10px 16px; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  .stick.stuck { border-bottom-color: #222; box-shadow: 0 8px 18px rgba(0,0,0,.55); }
+  .stick > :last-child { margin-bottom: 0; }
+  .yer { margin: 0 0 12px; padding: 14px; border-radius: 16px; border: 1px solid #6b5222; background: radial-gradient(120% 140% at 0% 0%, rgba(224,162,79,.22), rgba(0,0,0,0) 60%), #0c0a07; }
+  .yerTop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .yerEt { font-size: 11.5px; font-weight: 800; letter-spacing: 1px; color: #c9a050; }
+  .yerTop b { font-size: 18px; color: #f3dca8; } .yerTop em { font-style: normal; font-size: 28px; color: #fff; font-variant-numeric: tabular-nums; }
+  .yerBar { height: 10px; margin: 10px 0 8px; border-radius: 5px; background: #1f1a12; overflow: hidden; }
+  .yerBar i { display: block; height: 100%; width: 0; border-radius: 5px; background: linear-gradient(90deg, #3fc283, #e0a24f 70%, #ef6a4c); transition: width 1s ease; }
+  .yer small { font-size: 12.5px; color: var(--muted); }
+  .yer.az { border-color: #a8541f; } .yer.az small { color: #ffb37a; font-weight: 600; }
+  .yer.dolu { border-color: #5a1f1f; } .yer.dolu small { color: #f3a0a0; }
+  /* ===== Gündem Radarı ===== */
+  .radar-hero { position: relative; overflow: hidden; margin: 0 0 12px; padding: 18px 16px 0; border-radius: 20px; border: 1px solid #3a2f1c;
+    background: radial-gradient(90% 70% at 85% 30%, rgba(224,162,79,.18), rgba(0,0,0,0) 60%), radial-gradient(70% 60% at 0% 100%, rgba(63,194,131,.10), rgba(0,0,0,0) 60%), #080706; }
+  .rh-txt { position: relative; z-index: 2; max-width: 54%; }
+  .rh-et { font-size: 11px; font-weight: 800; letter-spacing: 2.5px; color: #8a7450; }
+  .radar-hero h2 { margin: 4px 0 8px; font-size: 30px; line-height: 1.05; font-weight: 800; color: #fff; letter-spacing: -.5px; }
+  .radar-hero h2 em { font-style: normal; background: linear-gradient(90deg, #f6dc9a, #e0a24f 50%, #3fc283); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .radar-hero p { margin: 0; font-size: 14px; line-height: 1.5; color: #c9bfae; } .radar-hero p b { color: #f3dca8; }
+  .radar { position: absolute; right: -6px; top: 14px; width: 176px; height: 176px; border-radius: 50%; background: radial-gradient(circle, rgba(63,194,131,.10), rgba(0,0,0,0) 70%); }
+  .radar > i { position: absolute; inset: 0; margin: auto; border-radius: 50%; border: 1px solid rgba(63,194,131,.28); }
+  .radar .r2 { width: 66%; height: 66%; } .radar .r3 { width: 33%; height: 33%; } .radar .r1 { box-shadow: 0 0 0 1px rgba(63,194,131,.08) inset; }
+  .radar .sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(63,194,131,.45), rgba(63,194,131,0) 70deg, rgba(0,0,0,0) 360deg); animation: sweep 3.2s linear infinite; }
+  @keyframes sweep { to { transform: rotate(360deg); } }
+  .radar .core { position: absolute; left: 50%; top: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; background: #0e0c08; border: 1px solid #6b5222; box-shadow: 0 0 18px rgba(224,162,79,.35); }
+  .blip { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 99px; font-size: 11px; font-weight: 700; white-space: nowrap; color: #062616; background: #9ff0c8; box-shadow: 0 0 12px rgba(63,194,131,.7); animation: blip 3.2s ease-in-out infinite; }
+  .blip::before { content: ""; position: absolute; left: -9px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #3fc283; box-shadow: 0 0 8px #3fc283; }
+  @keyframes blip { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+  .ticker { position: relative; z-index: 2; display: flex; align-items: center; gap: 8px; margin: 18px -16px 0; padding: 9px 12px; border-top: 1px solid #2a2418; background: rgba(0,0,0,.55); }
+  .tk-et { flex: none; font-size: 11px; font-weight: 800; letter-spacing: 1px; color: #ef6a4c; animation: blip 1.6s infinite; }
+  .tk-win { flex: 1; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+  .tk-run { display: inline-block; white-space: nowrap; font-size: 12.5px; color: #d9cdb6; padding-left: 100%; animation: tk 60s linear infinite; }
+  .tk-run b { color: #e0a24f; margin: 0 12px; }
+  @keyframes tk { to { transform: translateX(-100%); } }
+  .flow { display: flex; align-items: center; gap: 6px; margin: 0 0 12px; }
+  .flow > div { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; padding: 9px 8px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 11.5px; line-height: 1.3; color: #bdbdbd; }
+  .flow b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #f6dc9a, #c9953c); color: #000; font-size: 12px; }
+  .flow > i { flex: none; width: 10px; height: 2px; background: #3a2f1c; }
+  .chip { animation: pop .35s cubic-bezier(.3,1.6,.5,1); }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } }
+  .cumle { margin-top: 10px; padding: 11px 12px; border-radius: 12px; border: 1px dashed #5a4320; background: #120e07; font-size: 13px; color: #d9cdb6; }
+  .cumle b { color: #f3dca8; } .cumle .cw { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 6px; }
+  .cumle .cw button { padding: 5px 10px; border-radius: 99px; font-size: 12.5px; font-weight: 700; background: #2a2010; border: 1px solid #6b5222; color: #f3d3a0; }
+  .cumle small { display: block; color: var(--muted); font-size: 12px; line-height: 1.45; } .cumle a { color: #e0a24f; }
+  .bildirim { display: flex; gap: 10px; align-items: center; margin: -2px 0 12px; padding: 11px 13px; border-radius: 16px; background: rgba(30,30,30,.92); border: 1px solid #333; box-shadow: 0 10px 26px rgba(0,0,0,.5); animation: notif .5s cubic-bezier(.2,1.3,.4,1); }
+  @keyframes notif { from { transform: translateY(-14px); opacity: 0; } }
+  .bi-ic { flex: none; width: 34px; height: 34px; border-radius: 9px; display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #f6dc9a, #c9953c); font-size: 17px; }
+  .bildirim b { display: block; font-size: 13px; color: #fff; } .bildirim b small { font-size: 11px; font-weight: 500; color: #8a8a8a; } .bildirim span { display: block; font-size: 12.5px; color: #c9c9c9; line-height: 1.4; }
+  /* ===== Telefon bildirimi ===== */
+  .push { position: relative; overflow: hidden; border-color: #2c3a2f; background: radial-gradient(110% 120% at 100% 0%, rgba(63,194,131,.14), rgba(0,0,0,0) 55%), var(--card); }
+  .push .ph { display: flex; gap: 12px; align-items: center; }
+  .push .pi { flex: none; width: 46px; height: 46px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 23px; background: linear-gradient(160deg, #9ff0c8, #2fae72); box-shadow: 0 6px 18px rgba(63,194,131,.35); }
+  .push .pi.on { animation: ring 2.4s ease-in-out infinite; }
+  @keyframes ring { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(14deg); } 80% { transform: rotate(-12deg); } 85% { transform: rotate(8deg); } 90% { transform: rotate(-4deg); } }
+  .push h3 { margin: 0; font-size: 16px; } .push h3 small { font-size: 11px; font-weight: 800; letter-spacing: 1px; padding: 2px 7px; border-radius: 99px; margin-left: 6px; vertical-align: 2px; background: #1f5a3d; color: #a8ecc9; }
+  .push .ps { font-size: 13px; color: #b9c7bd; margin-top: 2px; line-height: 1.45; }
+  .push .pb { display: grid; gap: 8px; margin-top: 12px; }
+  .push .pb.two { grid-template-columns: 1fr 1fr; }
+  .push button.go { background: linear-gradient(160deg, #6fe0a8, #2fae72); color: #04140b; border: none; }
+  .push .pk { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .push .pk span { font-size: 12.5px; padding: 4px 10px; border-radius: 99px; background: #10241a; border: 1px solid #1f5a3d; color: #a8ecc9; }
+  .push .ios { margin-top: 12px; display: grid; gap: 8px; }
+  .push .ios div { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--field); font-size: 13.5px; color: #d6d6d6; }
+  .push .ios b { flex: none; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #2fae72; color: #04140b; font-size: 12px; }
+  .push .pmsg { margin-top: 10px; font-size: 13px; color: #a8ecc9; } .push .pmsg.bad { color: #ffb3b3; } .push .pmsg:empty { display: none; }
+  .push .pdiff { margin-top: 8px; font-size: 12.5px; color: #f0d9a8; }
+  @media (prefers-reduced-motion: reduce) { .push .pi.on { animation: none; } }
+  .ticker:hover .tk-run { animation-play-state: paused; }
+  @media (prefers-reduced-motion: reduce) { .radar .sweep, .blip, .tk-et { animation: none; } .tk-run { animation-duration: 90s; } }
+  /* açık mod elle düzeltme */
+  html[data-tema="acik"] .push h3 small { background: #dff3e8; color: #17603e; }
+/* Bilgisayar (1000 px ve üstü): radar üstte tam genişlik; altında solda kelimeler, sağda abonelik ve SSS. Telefonda değişiklik yok. */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .wrap { max-width: 1120px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 22px; align-items: start; }
+  .wrap > .stick, .wrap > .radar-hero { grid-column: 1 / -1; }
+}
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="stick">
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>🔔 Sadolayn Alerts</h1>
+    <span style="width:46px"></span>
+  </header>
+  </div>
+
+  <section class="radar-hero">
+    <div class="rh-txt">
+      <span class="rh-et">SADOLAYN ALERTS</span>
+      <h2>Gündem <em>Radarı</em></h2>
+      <p>Kelimeni radara koy. Her sabah <b>10:00</b>'da son 24 saatin haberleri kahvenle birlikte e-postanda ya da <b>telefonunda</b>.</p>
+    </div>
+    <div class="radar" id="radar" aria-hidden="true">
+      <i class="r1"></i><i class="r2"></i><i class="r3"></i><span class="sweep"></span><span class="core">🔔</span>
+      <div id="blips"></div>
+    </div>
+    <div class="ticker" aria-label="Son başlıklar"><span class="tk-et">● GÜNDEM</span><div class="tk-win"><div class="tk-run" id="tk">Gündem yükleniyor…</div></div></div>
+  </section>
+
+  <div class="aSol"><!-- Bilgisayarda sol sütun; telefonda sıradan bir kutu -->
+  <div class="flow">
+    <div><b>1</b><span>Kelimeni yaz</span></div><i></i>
+    <div><b>2</b><span>E-posta ya da bildirim</span></div><i></i>
+    <div><b>3</b><span>10:00'da oku ☕</span></div>
+  </div>
+
+  <div class="yer" id="yer" hidden>
+    <div class="yerTop"><span class="yerEt">📬 Kontenjan</span><b><em id="yerN">–</em> yer kaldı</b></div>
+    <div class="yerBar"><i id="yerBar"></i></div>
+    <small id="yerAlt">Ücretsiz bülten, e-posta gönderim sınırı nedeniyle şimdilik 80 kişiyle sınırlı.</small>
+  </div>
+  <div id="setupNote" class="msg info">Bülten sistemi kurulum aşamasında. Kelimelerini şimdiden hazırlayabilirsin; önizleme ve abonelik çok yakında açılacak.</div>
+
+  <div class="card">
+    <label for="kw">📡 Radardaki kelimelerin</label>
+    <div class="row">
+      <input id="kw" placeholder="kelime ya da cümle yaz…" maxlength="60" autocomplete="off" enterkeyhint="done">
+      <button id="add" class="main" style="padding:13px 18px">Ekle</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="hint">En fazla 10 kelime. Cümle de yazabilirsin; içinden aranacak kelimeleri ben çıkarırım. Tam ifade için tırnak: <b>"yapay zeka"</b> · hariç tutmak için eksi: <b>kredi -kart</b></div>
+    <div class="cumle" id="cumle" hidden></div>
+    <div class="sugg" id="sugg"></div>
+  </div>
+
+  <div class="bildirim" id="bildirim" hidden>
+    <span class="bi-ic">🔔</span>
+    <div><b>Sadolayn Alerts <small>· örnek bildirim · 10:00</small></b><span id="biTx"></span></div>
+  </div>
+
+  </div>
+  <div class="aSag"><!-- Bilgisayarda sağ sütun -->
+  <div class="card">
+    <label for="email">E-posta adresin</label>
+    <input id="email" type="email" placeholder="ornek@mail.com" autocomplete="email" inputmode="email" style="width:100%">
+    <p class="r" style="font-size:12px;color:#8a8a8a;margin:6px 0 0">Lütfen iş e-postanı değil kişisel e-postanı yaz (Gmail, iCloud vb.).</p>
+    <div class="actions">
+      <button id="preview">👀 Önizle</button>
+      <button id="sub" class="main">🔔 Abone ol</button>
+    </div>
+    <div id="msg" class="msg"></div>
+    <div id="abon"></div>
+  </div>
+
+  <div class="card push" id="push">
+    <div class="ph"><span class="pi" id="pIc">📲</span><div><h3 id="pT">Telefonuma bildirim gelsin<small>YENİ</small></h3><div class="ps" id="pS">Her sabah 10:00'da kelimelerinle ilgili haber varsa telefonuna bildirim düşer. E-posta gerekmez.</div></div></div>
+    <div id="pBody"></div>
+    <div class="pmsg" id="pMsg"></div>
+  </div>
+  <div class="card pv" id="pv" style="display:none"></div>
+
+  <div class="card faq">
+    <p><b>Haberler nereden geliyor?</b> Google Haberler'in Türkçe sonuçlarından; her bağlantı haberin yayımlandığı siteye gider.</p>
+    <p><b>Ne zaman gelir?</b> Her gün 10:00 civarı (±15 dk). O gün kelimenle ilgili haber yoksa e-posta gönderilmez.</p>
+    <p><b>Kelimeleri nasıl değiştiririm?</b> Aynı e-postayla yeniden abone ol; onay verince yeni liste geçerli olur.</p>
+    <p><b>Nasıl çıkarım?</b> Her e-postanın altında "Abonelikten çık" bağlantısı var, tek tıkla biter.</p>
+    <p><b>Telefon bildirimi nasıl çalışır?</b> “Bildirim aç” deyip izin verince telefonun, seçtiğin kelimelerle kaydedilir; e-posta istemez. Android'de Chrome ile hemen çalışır. iPhone'da önce siteyi Safari'den “Ana Ekrana Ekle” yapıp oradan açman gerekir (Apple kuralı). İstediğin an aynı karttan kapatabilirsin.</p>
+    <p><b>Gizlilik ve KVKK aydınlatma:</b> Bu bülten kişisel bir projedir; herhangi bir kurum adına hazırlanmamış, bir kurumca onaylanmamıştır. Abone olurken yalnızca e-posta adresin ve seçtiğin kelimeler, telefon bildiriminde ise yalnızca bildirim kaydı ve kelimeler alınır. Bu bilgiler sadece sana haber göndermek için, Google altyapısında saklanır; kimseyle paylaşılmaz, reklam için kullanılmaz. Onay vermeden hiçbir bülten gönderilmez. Abonelikten istediğin an çıkabilirsin; bilgilerinin tamamen silinmesini istersen ana sayfadaki öneri formundan yazman yeterli.</p>
+    <p><b>Ne kadar saklanır?</b> E-posta aboneliğinden çıkınca gönderim durur; adresin ve kelimelerin, silinmesini isteyene kadar kayıtta kalır (onaylanmamış kayıtlar da). Telefon bildirimini kapatınca bildirim kaydın silinir. Çalan fiyat alarmı yedi gün sonra silinir; çalmayan alarm sen silene kadar durur.</p>
+    <p><b>Nerede saklanır?</b> Kayıtlar Google hizmetlerindedir (E-Tablolar, Gmail, Firebase). Google, bilgileri Türkiye dışındaki sunucularında da saklayıp işleyebilir; yani bilgilerin yurt dışına aktarılabilir.</p>
+    <p><b>Hakların:</b> 6698 sayılı KVKK'nın 11. maddesindeki hakların saklıdır. Veri sorumlusu: Sadolayn (site sahibi) · iletişim: sadolaynalerts@gmail.com; silme talepleri için bu adrese yazabilir ya da ana sayfadaki öneri formunu kullanabilirsin.</p>
+  </div>
+  </div>
+</div>
+
+<script src="alerts-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="ustserit.js"></script>
+</body>
+</html>

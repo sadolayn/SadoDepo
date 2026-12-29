@@ -1,0 +1,62 @@
+/* gorsel.css — ana sayfa görselliği (22 Aralık 2026). gorsel.js ile birlikte çalışır; betik çalışmazsa sayfa eski hâliyle kalır. */
+/* ---- 1) Canlı ufuk ---- */
+#gok { position: absolute; top: 0; left: 0; right: 0; height: 300px; overflow: hidden; pointer-events: none; z-index: -1;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 46px), transparent); mask-image: linear-gradient(#000 calc(100% - 46px), transparent);
+  --u: #02040c; --o: #0a1430; --a: #1d2a52; --i: 0; --t1: #101a38; --t2: #0a1024; --t3: #000; --c: #e0a24f; }
+#gok > * { position: absolute; }
+#gok .gkZ { inset: 0; background: linear-gradient(var(--u), var(--o) 55%, var(--a)); }
+#gok .gkY { left: 0; top: 0; width: 100%; height: 240px; fill: #fff3d6; opacity: var(--i); }
+#gok .gkP { animation: gkP 5s ease-in-out infinite; }
+@keyframes gkP { 50% { opacity: .25; } }
+#gok .gkT { left: 0; bottom: 0; width: 100%; height: 150px; }
+#gok .t1 { fill: var(--t1); } #gok .t2 { fill: var(--t2); } #gok .t3 { fill: var(--t3); }
+#gok .c1, #gok .c2, #gok .c3 { fill: none; stroke: var(--c); stroke-width: 1.1; opacity: .28; } #gok .c2 { opacity: .5; } #gok .c3 { opacity: .85; }
+#gok .gkC { left: 50%; bottom: 38px; width: 40px; height: 40px; transform: translate(-50%, -50%); }
+#gok .gkC svg { position: relative; display: block; width: 100%; height: 100%; }
+#gok .gkC i { position: absolute; inset: -70px; border-radius: 50%; background: radial-gradient(circle, var(--p, rgba(255,226,170,.34)), transparent 68%); }
+#gok .gn circle { fill: #ffd98a; }
+#gok .ayK { fill: #1b2748; } #gok .ayA { fill: #fbecc8; }
+#gok[data-f="gece"] { --i: .9; }
+#gok[data-f="safak"] { --u: #0b1026; --o: #3a2547; --a: #c0683f; --i: .25; --t1: #4a2a3c; --t2: #24162a; --c: #ffc27a; --p: rgba(255,178,102,.5); }
+#gok[data-f="gunduz"] { --u: #04101f; --o: #0d3350; --a: #2f6f8c; --t1: #174a63; --t2: #0b2737; --c: #f3d38a; --p: rgba(255,226,160,.42); }
+#gok[data-f="aksam"] { --u: #0a0a22; --o: #46204a; --a: #c4553a; --i: .35; --t1: #4b2238; --t2: #231024; --c: #ffb566; --p: rgba(255,150,84,.5); }
+/* açık tema: aynı sahne, aydınlık tonlar; taban sayfa zeminine karışır */
+html[data-tema="acik"] #gok { --t3: var(--bg, #eef3fa); --c: #b07a2a; }
+html[data-tema="acik"] #gok[data-f="gece"] { --u: #d3dcf0; --o: #dfe6f5; --a: #eee9ee; --t1: #c3cde4; --t2: #d6deee; --i: 0; }
+html[data-tema="acik"] #gok[data-f="safak"] { --u: #dfe8f8; --o: #f6e3dd; --a: #ffd7b0; --t1: #eec4ae; --t2: #f1dcd3; --i: 0; }
+html[data-tema="acik"] #gok[data-f="gunduz"] { --u: #c9e2f6; --o: #dcedf9; --a: #f3f4ea; --t1: #b4d3e4; --t2: #d0e3ee; --i: 0; }
+html[data-tema="acik"] #gok[data-f="aksam"] { --u: #dcdcf2; --o: #f3d9dd; --a: #ffcda4; --t1: #e3b3ae; --t2: #ecd3d2; --i: 0; }
+html[data-tema="acik"] #gok .gn circle { fill: #f2ac3c; } html[data-tema="acik"] #gok .ayK { fill: #b9c5de; } html[data-tema="acik"] #gok .ayA { fill: #fffdf4; }
+html.gokVar .top.kompakt .hello .mid { margin-bottom: 74px; }
+html.gokVar:not([data-tema="acik"]) .hello .mid p.welcome { color: #d5cfc4; }
+html.gokVar .kayan { background-color: rgba(8,8,8,.8); } html.gokVar[data-tema="acik"] .kayan { background-color: rgba(255,255,255,.86); }
+@media (min-width: 1000px) { html.smVar #gok { left: 64px; } }
+@media (min-width: 1200px) { html.smVar #gok { left: 220px; } }
+
+/* ---- 2) Çizgi ikon madalyonları ---- */
+.mn .ik.cz { width: 42px; height: 42px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 13px; color: #e8b767;
+  background: radial-gradient(120% 120% at 20% 0, rgba(243,211,138,.17), rgba(224,162,79,.04) 65%); border: 1px solid rgba(224,162,79,.26); transition: background-color .2s ease, border-color .2s ease; }
+.mn .ik.cz svg { display: block; }
+.mn .row { gap: 13px; }
+.mn .tile .ik.cz { margin-bottom: 6px; } .mn .tile .t { margin-top: 0; }
+@media (hover: hover) { .mn .row:hover { background: rgba(224,162,79,.05); } .mn :is(.row, .tile):hover .ik.cz { border-color: #e0a24f; background-color: rgba(224,162,79,.1); } .mn .tile:hover { border-color: #5a4320; } }
+html[data-tema="acik"] .mn .ik.cz { color: #8a5a12; background: linear-gradient(150deg, #fffaf0, #f6ecd9); border-color: #e2cb9d; }
+.k4 .kbu span.cz { color: #e8b767; } .k4 .kbu span.cz svg { display: block; } html[data-tema="acik"] .k4 .kbu span.cz { color: #8a5a12; }
+.k4 .kb.sic .kbu span.cz { color: #ef6a4c; } html[data-tema="acik"] .k4 .kb.sic .kbu span.cz { color: #b8442a; }
+
+/* ---- 3) Kartlar ---- */
+.pk .n { font: 400 42px/1 Georgia, "Times New Roman", serif; letter-spacing: -.02em; font-variant-numeric: lining-nums; }
+.k4 .kbu b { font: 400 30px/1 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+.pk.sah .rdr { position: absolute; right: -46px; bottom: -46px; width: 172px; height: 172px; border: 0; opacity: .75; z-index: 0;
+  background: repeating-radial-gradient(circle, transparent 0 27px, rgba(168,216,191,.4) 27.5px 28.2px, transparent 28.7px 28.8px); }
+.pk.sah .rdr::after { background: conic-gradient(from 0deg, transparent 72%, rgba(127,224,176,.5)); }
+.pk.sah .t, .pk.sah .a { position: relative; z-index: 1; }
+.one.isb { position: relative; overflow: hidden; }
+.one.isb::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .34;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 160' fill='none' stroke='%23f3d38a' stroke-width='1'%3E%3Cpath opacity='.55' d='M0 150C90 142 130 104 200 108S310 60 420 18'/%3E%3Cpath opacity='.32' d='M0 158C100 152 140 122 210 124S320 82 420 46'/%3E%3Cpath opacity='.18' d='M20 160C120 158 160 138 220 139S330 106 420 74'/%3E%3C/svg%3E") right bottom / auto 100% no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000); mask-image: linear-gradient(90deg, transparent 35%, #000); }
+.one.isb > * { position: relative; z-index: 1; }
+
+/* ---- 4) Geniş ekranda Cebindeki araçlar tam satır: yanında boşluk kalmaz ---- */
+@media (min-width: 720px) { .mn > .mnB[data-dz="arac"] { grid-column: 1 / -1; } .mn > .mnB[data-dz="arac"] .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { #gok .gkP { animation: none; } }

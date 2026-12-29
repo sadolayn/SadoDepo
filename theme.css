@@ -1,0 +1,154 @@
+/* Sadolayn ortak renk sistemi
+   Tüm sayfalar aynı zemin, kart ve vurgu renklerini kullanır; renkli kutucuklar bu paletten seçilir.
+   Yeni bir sayfa ya da menü yaparken renkleri buradan al. */
+:root {
+  /* Zemin ve metin */
+  --s-bg: #000000;
+  --s-card: #0d0d0d;
+  --s-field: #161616;
+  --s-line: #262626;
+  --s-ink: #f2f2f2;
+  --s-muted: #8a8a8a;
+  /* Marka */
+  --s-gold: #e0a24f;     /* Sadolayn altını: ana vurgu */
+  --s-bank: #4a63ff;     /* İş Bankası mavisi */
+  /* Kutucuk paleti (menülerde sırayla) */
+  --s-green: #3fc283;
+  --s-blue: #5aa9f0;
+  --s-purple: #b48cf0;
+  --s-orange: #ef8a4c;
+  --s-teal: #3fbfd6;
+  --s-red: #ef5a5a;
+  --s-pink: #ff4fa3;
+  --s-olive: #a8c94a;
+  --s-yellow: #f0c64a;
+  /* Durum */
+  --s-ok: #3fc283;
+  --s-warn: #e8b52b;
+  --s-bad: #ef6a4c;
+}
+/* Yazı netliği: tarayıcı metni kendi kafasına göre büyütmesin (Samsung İnternet yatay/masaüstü modunda şişiriyordu),
+   harf aralıkları ve ligatürler düzgün otursun, sahte kalın/italik üretilmesin */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; text-rendering: optimizeLegibility; }
+body { font-synthesis: none; }
+
+
+/* ===== Başlık yazısı yedeği (7 Kasım 2026) =====
+   Sitenin başlık yazısı Georgia. Telefonda ve Mac'te Georgia hazır; bazı Windows kurulumlarında yoksa tarayıcı Times'a düşüyor,
+   başlıklar ince ve bulanık görünüyordu. Aşağıdaki tanım: cihazda gerçek Georgia varsa onu kullan (local), yoksa Georgia ile aynı
+   ölçülerde tasarlanmış açık kaynak Gelasio'yu (OFL, lib/gelasio-*.woff2, değişken ağırlık 400–700) yükle. Sayfaların yazı yığınları değişmedi.
+   28 Aralık 2026: ince ve kalın kesim ayrı tanımlandı. Tek tanımda, Georgia kurulu bilgisayarda kalın başlıklar da ince kesimle çiziliyordu. */
+@font-face { font-family: "Georgia"; font-style: normal; font-weight: 400 599; font-display: swap; src: local("Georgia"), url(lib/gelasio-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Georgia"; font-style: normal; font-weight: 600 700; font-display: swap; src: local("Georgia Bold"), local("Georgia-Bold"), url(lib/gelasio-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Georgia"; font-style: normal; font-weight: 400 599; font-display: swap; src: local("Georgia"), url(lib/gelasio-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Georgia"; font-style: normal; font-weight: 600 700; font-display: swap; src: local("Georgia Bold"), local("Georgia-Bold"), url(lib/gelasio-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Georgia"; font-style: italic; font-weight: 400 599; font-display: swap; src: local("Georgia Italic"), local("Georgia-Italic"), url(lib/gelasio-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Georgia"; font-style: italic; font-weight: 600 700; font-display: swap; src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url(lib/gelasio-italic-latin-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Georgia"; font-style: italic; font-weight: 400 599; font-display: swap; src: local("Georgia Italic"), local("Georgia-Italic"), url(lib/gelasio-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Georgia"; font-style: italic; font-weight: 600 700; font-display: swap; src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url(lib/gelasio-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ===== Yazı netliği katmanı (7 Kasım 2026) =====
+   Amaç: boyut aynı kalsın, gri yazılar bir ton açılsın (siyahta #8a8a8a 5,9:1 → #a8a8a8 9:1), başlık/düğme yazıları biraz kalın.
+   Sayfalar kendi --muted değişkenini tanımladığı için değişken yerine ortak sınıflar hedeflenir. Açık modda zaten koyu gri kullanılıyor. */
+:root { --s-muted: #a8a8a8; --s-muted2: #b8b8b8; }
+html:not([data-tema="acik"]) :is(.hint, .note, .row .d, .tile .d, .fv small, .alt a small, .aclAlt, .aclPN, .camp small, .eksrc, .tsum i, .ts i, .bmh, .rlFoot, .favIp, .araYok, .temaNot, .knot, .kyS small, .pyHead p, .quote span, p.welcome) { color: var(--s-muted) !important; }
+/* Parlak zeminli öğeler (altın düğme, rozet, takvim yaprağı) bu katmandan etkilenmez: yalnızca açıklama metinleri hedeflenir. */
+html:not([data-tema="acik"]) :is(.card > label, .panel label, .tlab, .sep, .legend, .gd span) { color: var(--s-muted2); }
+/* Kart adları ve kutucuk yazıları: aynı punto, daha kalın */
+.row .t, .tile .t, .one .t, .fv b, .alt a b, .camp h3, .camp .t, .ccal b, .appr b, .tabs button, .menu button, #cats .chip, #tabs button, .seg button, .chips button, .tfil button, .nsub button, .sek button, .kyS li b, .kfilt { font-weight: 700; }
+/* Giriş alanları ve yer tutucular */
+html:not([data-tema="acik"]) ::placeholder { color: #9a9a9a !important; opacity: 1; }
+/* Alt bilgi (ortak.js) */
+html:not([data-tema="acik"]) footer.copyright { color: #a8a8a8 !important; }
+html:not([data-tema="acik"]) footer.copyright span { color: #a0a0a0 !important; }
+html:not([data-tema="acik"]) footer.copyright a { color: #c8c8c8 !important; }
+
+/* Renkli kutucuk: style="--c: var(--s-blue)" vererek kullanılır */
+.s-tile { --c: var(--s-gold); border: 1px solid color-mix(in srgb, var(--c) 55%, #000); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 36%, #000), color-mix(in srgb, var(--c) 10%, #060606)); color: color-mix(in srgb, var(--c) 35%, #fff); border-radius: 11px; }
+.s-tile.on { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 45%, #fff), var(--c)); border-color: #fff; color: #000; box-shadow: 0 4px 14px color-mix(in srgb, var(--c) 45%, transparent); }
+
+/* ===== Açık mod ("gün ışığı ve altın") =====
+   tema.js sayfayı <html data-tema="acik"> ile işaretler. Oyun sayfaları tema.js yüklemez, hep koyu kalır.
+   Zemin sıcak kâğıt beyazı, kartlar beyaz, altın yazılar okunabilsin diye koyulaştırıldı (beyaz üzerinde ≥4.5:1). */
+html[data-tema="acik"] {
+  --s-bg: #edf2f8;
+  --s-card: #ffffff;
+  --s-field: #e6edf5;
+  --s-line: #b7c3d3;
+  --s-ink: #10151c;
+  --s-muted: #3d4653;
+  --s-gold: #8a5a12;      /* yazı altını (koyu) */
+  --s-gold-dolgu: #e0a24f; /* düğme/rozet dolgusu: koyu yazıyla kullanılır */
+  --s-ok: #1f8a57;
+  --s-warn: #9a6a00;
+  --s-bad: #c2412a;
+  color-scheme: light;
+}
+html[data-tema="acik"] .s-tile { border-color: color-mix(in srgb, var(--c) 45%, #fff); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, #fff), color-mix(in srgb, var(--c) 7%, #fff)); color: color-mix(in srgb, var(--c) 55%, #000); }
+html[data-tema="acik"] .s-tile.on { border-color: color-mix(in srgb, var(--c) 70%, #000); color: #000; }
+/* Ortak parçalar (ortak.js footer, yukarı düğmesi, hata kutusu, hareket.css) */
+html[data-tema="acik"] footer.copyright { color: #3d4653 !important; }
+html[data-tema="acik"] footer.copyright span { color: #454e5b !important; }
+html[data-tema="acik"] footer.copyright a { color: #2e3642 !important; }
+html[data-tema="acik"] #ortakYukari { background: rgba(255,255,255,.95) !important; color: #8f5d12 !important; border-color: #e2cfa6 !important; box-shadow: 0 6px 18px rgba(80,60,20,.18) !important; }
+html[data-tema="acik"] .ortakHata { background: #fff; border-color: #b7c3d3; color: #232a34; }
+html[data-tema="acik"] .ortakHata b { color: #10151c; }
+html[data-tema="acik"] .ortakHata small { color: #454e5b; }
+html[data-tema="acik"] .ortakEski { background: #fff7e6; border-color: #e2cfa6; color: #6b4a12; box-shadow: 0 6px 18px rgba(80,60,20,.18); }
+html[data-tema="acik"] .row.bas { background: #f6ecd9; }
+
+/* Tema anahtarı (Görünüm: Otomatik · Açık · Koyu) — ana sayfada */
+.temaSec { display: flex; gap: 3px; padding: 3px; border-radius: 12px; border: 1px solid var(--line, #262626); background: var(--card, #0d0d0d); }
+.temaSec button { flex: 1 1 0; min-width: 0; min-height: 38px; border: 0; border-radius: 9px; background: transparent; color: var(--muted, #8a8a8a); font: 600 13.5px system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; transition: background-color .2s ease, color .2s ease; }
+.temaSec button[aria-pressed="true"] { background: #e0a24f; color: #1a1206; font-weight: 800; }
+
+/* Menü kutucukları: tek dil (15 Aralık 2026) — Bankacılık, İş Bankası Gündemi menüsü, Haberler başlıkları, Hesaplamalar sekmeleri. Bankacılık'ta kutucuk ızgarası "tabs kutulu" sınıfını taşır.
+   Düz kart zemini, ince çizgi, altta kutucuğun kendi renginden (--c) ince bir iz; seçili olan Sadolayn altını.
+   Renkli degrade kutucuklar ana sayfanın sade çizgisiyle uyumsuzdu. Yeni sayı zaten kırmızı rozetle gösterildiği için kırmızı kenar kalktı.
+   Kurallar sayfaların kendi stillerinden sonra geldiği ve !important olduğu için eski renkli kuralları ezer; --c değerleri sayfalarda duruyor. */
+:where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):not(.active):not(.on) {
+  background: #0d0d0d !important;
+  border: 1px solid #262626 !important;
+  border-bottom: 2.5px solid color-mix(in srgb, var(--c, #e0a24f) 62%, #262626) !important;
+  color: #ececec !important;
+  box-shadow: none !important;
+  font-weight: 600;
+}
+:where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):is(.active, .on) {
+  background: color-mix(in srgb, #e0a24f 20%, #0d0d0d) !important;
+  border: 1px solid #e0a24f !important;
+  border-bottom: 2.5px solid #e0a24f !important;
+  color: #fff3dc !important;
+  box-shadow: none !important;
+}
+:where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt) { border-radius: 12px; transition: transform .15s, background-color .2s ease, border-color .2s ease; }
+@media (hover: hover) { :where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):not(.active):not(.on):hover { border-color: #5a4320 !important; border-bottom-color: #e0a24f !important; } }
+/* Bankacılık'taki grup başlıkları (Bireysel / Ticari): renkli şerit yerine sade küçük başlık */
+.tabs.kutulu .tlab.t1, .tabs.kutulu .tlab.t2 { background: none !important; border-left: 0 !important; padding-left: 4px; letter-spacing: .12em; color: #8a8a8a !important; }
+/* Açık mod karşılığı (boyacı bu kurallara dokunmaz) */
+html[data-tema="acik"] :where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):not(.active):not(.on) {
+  background: #fff !important;
+  border-color: #c9d3e0 !important;
+  border-bottom-color: color-mix(in srgb, var(--c, #e0a24f) 55%, #c9d3e0) !important;
+  color: #16202e !important;
+}
+html[data-tema="acik"] :where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):is(.active, .on) {
+  background: #fbf1dc !important;
+  border-color: #c98a2b !important;
+  color: #16202e !important;
+}
+@media (hover: hover) { html[data-tema="acik"] :where(.tabs.kutulu button, .menu button, #cats .chip, #tabs button, .tfil.mtiles button.mt):not(.active):not(.on):hover { border-color: #c98a2b !important; } }
+html[data-tema="acik"] .tabs.kutulu .tlab.t1, html[data-tema="acik"] .tabs.kutulu .tlab.t2 { color: #5b6778 !important; }
+/* Düz sekme şeritleri (Takvim): kutucuk dili uygulanmaz; 15 Aralık 2026 öncesindeki açık mod kuralları aynen korunur. */
+html[data-tema="acik"] :where(.tabs:not(.kutulu):not(#tabs) button):not(.active):not(.on) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, #fff), color-mix(in srgb, var(--c) 8%, #fff)) !important;
+  border-color: color-mix(in srgb, var(--c) 50%, #fff) !important;
+  color: color-mix(in srgb, var(--c) 35%, #10151c) !important;
+}
+/* Kendi rengi (--c) olmayan sekmede seçili olan görünmüyordu (ör. Takvim sekmeleri); 22 Kasım 2026'dan beri Sadolayn altını */
+html[data-tema="acik"] :where(.tabs:not(.kutulu):not(#tabs) button):is(.active, .on) {
+  background: linear-gradient(160deg, color-mix(in srgb, var(--c, #e0a24f) 35%, #fff), color-mix(in srgb, var(--c, #e0a24f) 65%, #fff)) !important;
+  border-color: color-mix(in srgb, var(--c, #e0a24f) 80%, #000) !important;
+  color: #000 !important;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--c, #e0a24f) 35%, transparent) !important;
+}

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Döviz &amp; Emtia</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Döviz &amp; Emtia · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/piyasa.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root {
+    --bg: #000000;
+    --card: #0d0d0d;
+    --field: #161616;
+    --ink: #f2f2f2;
+    --muted: #8a8a8a;
+    --faint: #8a8a8a;
+    --accent: #e0a24f;
+    --line: #262626;
+    --up: #3fbf7f;
+    --down: #ef5d5d;
+    --upbg: rgba(63,191,127,.14);
+    --downbg: rgba(239,93,93,.14);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    padding: 12px 16px 32px; line-height: 1.45;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap { max-width: 640px; margin: 0 auto; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  header h1 { margin: 0; font-size: 20px; }
+  .upd { text-align: center; color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; margin-bottom: 12px; }
+  h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Güncel */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .tile { background: var(--field); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; cursor: pointer; text-align: left; color: var(--ink); font: inherit; }
+  .tile.sel { border-color: var(--accent); }
+  .tile .n { font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+  .tile .v { font-size: 20px; font-weight: 700; margin: 2px 0 2px; }
+  .tile .v small { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .tile .c { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 8px; white-space: nowrap; }
+  .tile .c .g { font-weight: 700; }
+  .grid .tile { display: flex; flex-direction: column; justify-content: flex-start; }
+  .tile .usd { font-size: 12px; color: #b9a888; margin: -1px 0 3px; }
+  /* Güncel başlığında dönem seçici (ana sayfadaki Döviz & Emtia ile ortak seçim) */
+  .ghead { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; } .ghead h2 { margin: 0; }
+  .ghead small { font-size: 12px; color: var(--muted); text-align: right; }
+  /* Dönem düğmeleri: tek dokunuşla seçilir (6 Kasım 2026: açılır liste telefonda tam ekran pencere açıyordu, üç dokunuş gerekiyordu) */
+  .seg { display: flex; width: 100%; box-sizing: border-box; gap: 4px; margin: 0 0 10px; padding: 3px; border-radius: 12px; background: var(--field); border: 1px solid var(--line); }
+  .seg button { flex: 1 1 0; min-width: 0; min-height: 34px; padding: 2px 2px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 12.5px system-ui, sans-serif; cursor: pointer; line-height: 1.15; }
+  .seg button.on { background: var(--accent); color: #1a1206; font-weight: 800; }
+  .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .up { color: var(--up); } .down { color: var(--down); }
+
+  /* Grafik */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip { padding: 7px 12px; border-radius: 18px; background: var(--field); border: 1px solid var(--line); color: var(--muted); font-size: 13px; cursor: pointer; font-weight: 600; }
+  #ranges { gap: 4px; flex-wrap: nowrap; } #ranges .chip { flex: 1 1 auto; padding: 8px 4px; text-align: center; font-size: 12.5px; white-space: nowrap; } @media (max-width: 340px) { #ranges { flex-wrap: wrap; } } /* 7 aralık telefonda tek satıra sığsın */
+  .chip.on { background: var(--accent); color: #000; border-color: var(--accent); }
+  .chart { position: relative; height: 220px; touch-action: pan-y; }
+  .chart svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .tip { position: absolute; top: 0; pointer-events: none; background: #1d1d1d; border: 1px solid #3a3a3a; border-radius: 10px; padding: 6px 9px; font-size: 12px; white-space: nowrap; display: none; transform: translateX(-50%); z-index: 2; }
+  .tip b { display: block; font-size: 14px; }
+  .chead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+  .chead .big { font-size: 22px; font-weight: 700; }
+  .chead .chg { font-size: 13px; }
+
+  /* Tablo */
+  .tbl { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+  table { border-collapse: separate; border-spacing: 0; width: 100%; min-width: 560px; font-size: 13px; }
+  th, td { padding: 8px 7px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--card); z-index: 1; }
+  td.p { border-radius: 6px; }
+  td.p.pos { background: var(--upbg); }
+  td.p.neg { background: var(--downbg); }
+  tr.tot td { font-weight: 700; border-bottom: none; }
+  .seg { display: inline-flex; background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 3px; margin-bottom: 10px; }
+  .seg button { border: none; background: none; color: var(--muted); padding: 7px 12px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .seg button.on { background: var(--accent); color: #000; }
+
+  /* Simülatör */
+  .inrow { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+  label.f { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  input[type=text], input[type=date], input[type=number] {
+    width: 100%; padding: 12px; font-size: 16px; border-radius: 12px; background: var(--field);
+    color: var(--ink); border: 1px solid var(--line); outline: none; font-family: inherit;
+  }
+  input:focus { border-color: var(--accent); }
+  input[type=date] { color-scheme: dark; }
+  .quick { display: flex; gap: 6px; flex-wrap: wrap; margin: -4px 0 12px; }
+  .quick button { padding: 5px 10px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); color: var(--muted); font-size: 12px; cursor: pointer; }
+  .gel .gBas { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .gel .gEt { font-size: 11px; color: var(--muted); border: 1px dashed var(--line); border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+  .gAd { display: flex; align-items: center; gap: 8px; font: italic 600 15px Georgia, serif; color: var(--ink); margin: 16px 0 10px; }
+  .gAd span { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font: 700 12px system-ui, sans-serif; color: #000; background: var(--accent); font-style: normal; }
+  .gAd small { font: 12px system-ui, sans-serif; color: var(--muted); }
+  .gY { margin-top: -4px; }
+  .gOrnB { font-size: 12px; color: var(--muted); margin: -2px 0 8px; }
+  .gOrn { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; }
+  .gOrn button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; min-height: 48px; border-radius: 12px; background: var(--field); border: 1px solid var(--line); color: var(--ink); font-size: 12.5px; cursor: pointer; text-align: left; transition: transform .15s, border-color .2s ease, background .2s ease; }
+  .gOrn button b { font-size: 15px; font-variant-numeric: tabular-nums; }
+  .gOrn button:active { transform: scale(.975); }
+  /* Samsung İnternet: art arda dokunuşlar çift dokunma yakınlaştırmasına takılıp tıklama kaybolmasın */
+  button, .chip, input { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .gOrn button { -webkit-user-select: none; user-select: none; }
+  .gSec { margin: 8px 0 0; font-size: 12.5px; color: var(--accent); min-height: 18px; }
+  .gSon.yeni { animation: gYeni .45s cubic-bezier(.2,.7,.2,1); }
+  @keyframes gYeni { from { opacity: .45; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .gSon.yeni { animation: none; } }
+  .gOrn button.on { border-color: var(--accent); background: rgba(224,162,79,.12); }
+  .gOrn button.on b { color: var(--accent); }
+  .gEnfS { display: grid; grid-template-columns: 1fr 120px; gap: 8px; align-items: end; }
+  .gSon { margin-top: 18px; border: 1px solid #5a4320; border-radius: 16px; padding: 16px 14px 12px; background: linear-gradient(160deg, rgba(224,162,79,.14), rgba(224,162,79,.02) 60%); }
+  .gSon .l { font-size: 12px; color: var(--muted); letter-spacing: .5px; text-align: center; }
+  .gSon .big { font: italic 700 34px Georgia, serif; text-align: center; color: var(--ink); margin: 4px 0 10px; font-variant-numeric: tabular-nums; }
+  .gSon .pl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gSon .pl div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+  .gSon .pl small { display: block; font-size: 11.5px; color: var(--muted); }
+  .gSon .pl b { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .gSon .chart { height: 170px; margin: 12px 0 4px; }
+  .gLej { font-size: 11.5px; color: var(--muted); text-align: center; }
+  .gKil { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .gKil div { border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; background: var(--field); }
+  .gKil div.sec { border-color: var(--accent); }
+  .gKil small { display: block; font-size: 11.5px; color: var(--muted); }
+  .gKil b { display: block; font-size: 15.5px; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .gKil i { display: block; font-style: normal; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+  @media (prefers-reduced-motion: reduce) { .gOrn button { transition: none; } }
+  .quick .yilK { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+  .quick .yilK input { width: 56px; padding: 5px 8px; border-radius: 14px; font-size: 13px; text-align: center; }
+  .quick button.on { background: var(--accent); border-color: var(--accent); color: #000; font-weight: 700; }
+  .res { display: grid; gap: 8px; }
+  .ri { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 12px; background: var(--field); border: 1px solid var(--line); border-radius: 12px; }
+  .ri .a { font-weight: 700; }
+  .ri .then { font-size: 12px; color: var(--muted); grid-column: 1; }
+  .ri .now { text-align: right; font-weight: 700; }
+  .ri .pct { text-align: right; font-size: 13px; font-weight: 700; }
+  .ri .bar { grid-column: 1 / -1; height: 4px; background: #222; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+  .ri .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+  .ri.base { border-style: dashed; }
+  .rank { display: inline-block; width: 20px; color: var(--faint); font-weight: 600; }
+
+  .alloc { display: grid; gap: 10px; }
+  .al { display: grid; grid-template-columns: 92px 1fr 64px; align-items: center; gap: 10px; }
+  .al span { font-size: 14px; font-weight: 600; }
+  .al span small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+  .al input[type=range] { width: 100%; accent-color: var(--accent); }
+  .al input[type=number] { padding: 8px 6px; text-align: right; font-size: 15px; }
+  .sum { display: flex; justify-content: space-between; align-items: center; margin: 12px 0; font-size: 14px; }
+  .sum b.bad { color: var(--down); }
+  .presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .presets button { padding: 6px 10px; border-radius: 14px; background: var(--field); border: 1px solid var(--line); color: var(--ink); font-size: 12px; cursor: pointer; }
+  .hero { text-align: center; padding: 14px 0 8px; }
+  .hero .l { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+  .hero .big { font-size: 32px; font-weight: 800; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 14px; }
+  .stats div { background: var(--field); border: 1px solid var(--line); border-radius: 12px; padding: 9px; text-align: center; }
+  .stats small { display: block; font-size: 11px; color: var(--muted); }
+  .stats b { font-size: 16px; }
+  .note { font-size: 12px; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+  .stick { position: sticky; top: 0; z-index: 30; background: #000; margin: 0 -16px 12px; padding: 10px 16px; border-bottom: 1px solid transparent; transition: border-color .2s, box-shadow .2s; }
+  .stick.stuck { border-bottom-color: #222; box-shadow: 0 8px 18px rgba(0,0,0,.55); }
+  .stick > :last-child { margin-bottom: 0; }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>/* Geniş ekran (PC, 1000 px ve üstü): telefonda hiçbir şey değişmez */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .wrap { max-width: 1000px; }
+  #tiles.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="stick">
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>💱 Döviz &amp; Emtia</h1>
+    <span style="width:46px"></span>
+  </header>
+  <div class="upd" id="upd">Yükleniyor…</div>
+  </div>
+
+  <div id="app"><div class="empty">Veriler yükleniyor…</div></div>
+  <div id="kurBandiAyar"></div><!-- alttaki canlı kur bandını aç/kapat (kurbant.js doldurur) -->
+</div>
+
+<script src="piyasa-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="ustserit.js"></script>
+<script src="numfmt.js"></script>
+<script src="alarm.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<script src="isimler.js"></script>
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Balayı King</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Balayı King · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/balayi.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  :root { --bg:#000; --card:#0d0d0d; --ink:#f2f2f2; --muted:#8a8a8a; --accent:#e0a24f; --red:#e0473a; --win:#3fc283; --line:#262626; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; max-width: var(--en, 480px); margin: 0 auto; padding: 8px 10px 10px; user-select: none; -webkit-user-select: none; }
+  header { display: flex; align-items: center; gap: 8px; }
+  header .home { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #161616; border: 1px solid #e0a24f; font-size: 20px; line-height: 1; text-decoration: none; }
+  header h1 { margin: 0; font-size: 19px; flex: 1; white-space: nowrap; }
+  .info { font-size: 12.5px; color: var(--muted); text-align: right; line-height: 1.3; min-width: 46px; }
+  .info b { color: var(--accent); }
+  .scores { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 7px 0; font-size: 13px; }
+  .scores div { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 5px 10px; }
+  .scores b { font-size: 17px; font-variant-numeric: tabular-nums; }
+
+  .table { --cw: 56px; --gap: 6px; position: relative; border-radius: 20px; border: 1px solid; overflow: hidden; padding: 6px 8px 7px; display: flex; flex-direction: column; gap: 5px; }
+  .table::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0; background: url("img/logo.webp") center 50% / 70% auto no-repeat; opacity: .2; filter: grayscale(1) brightness(2.4); }
+  .table > * { position: relative; z-index: 1; }
+  .who { display: flex; align-items: center; justify-content: space-between; font-size: 13px; padding: 0 2px; min-height: 18px; }
+  .who .nm { font-weight: 700; }
+  .who .bd { color: #dfe3ff; opacity: .85; }
+  .who.turn .nm { color: var(--accent); }
+  .who.turn .nm::after { content: " ●"; font-size: 10px; vertical-align: middle; }
+  .oppHand { display: flex; gap: 3px; align-items: center; }
+  .mini { width: 13px; height: 18px; border-radius: 3px; border-width: 1px !important; }
+  .mini::after { inset: 1px !important; }
+  .piles { display: grid; grid-template-columns: repeat(var(--kol, 5), var(--cw)); gap: var(--gap); justify-content: space-between; }
+  .pile { position: relative; width: var(--cw); height: calc(var(--cw) * 1.45 + 4px); }
+  .pile.empty::before { content: ""; position: absolute; inset: 0 0 4px; border: 1px dashed rgba(255,255,255,.25); border-radius: 7px; }
+  .pile .back { position: absolute; top: 4px; left: 0; }
+  .pile .card.top { position: absolute; top: 0; left: 0; }
+  .mid { display: flex; justify-content: center; align-items: center; gap: 22px; height: calc(var(--cw) * 1.45 + 10px); }
+  .slot { width: var(--cw); height: calc(var(--cw) * 1.45); border-radius: 7px; border: 1px dashed rgba(255,255,255,.18); }
+  .mid.choosing .slot { display: none; }
+
+  .card.win { box-shadow: 0 0 0 3px var(--win), 0 4px 12px rgba(0,0,0,.4); }
+  .card.ok { box-shadow: 0 0 0 2px var(--accent), 0 6px 12px rgba(0,0,0,.45); cursor: pointer; transform: translateY(-4px); transition: transform .12s; }
+  .card.no { filter: brightness(.55); }
+  .pop { animation: pop .18s ease-out; }
+  @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .status { min-height: 44px; /* iki satır: metin uzayınca masa zıplamasın */ display: flex; align-items: center; justify-content: center; text-align: center; font-size: 15px; padding: 4px; }
+  .panel { display: none; grid-template-columns: repeat(5, 1fr); gap: 6px; width: 100%; }
+  .panel.show { display: grid; }
+  .panel button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 7px 2px 6px; border-radius: 12px; border: 1px solid rgba(255,255,255,.25); background: rgba(0,0,0,.45); color: #fff; font: 700 12px system-ui, sans-serif; cursor: pointer; backdrop-filter: blur(3px); }
+  .panel button b { font-size: 24px; line-height: 1.05; }
+  .panel button small { font-weight: 600; color: var(--accent); font-size: 12px; }
+  .panel button.red b { color: #ff6b5e; }
+  .panel button:disabled { opacity: .3; cursor: default; }
+  .panel button:not(:disabled):active { transform: scale(.96); }
+  .hand { --cw: 56px; position: relative; height: calc(var(--cw) * 1.45 + 12px); margin-top: 2px; }
+  .hand .card { position: absolute; top: 8px; transition: left .2s, transform .12s; }
+  .lbl { text-align: center; font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+  .btn { min-width: 44px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 16px; font-weight: 600; cursor: pointer; }
+
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.8); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+  .overlay.show { display: flex; }
+  .modal { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px; width: 100%; max-width: 360px; text-align: center; max-height: 90vh; overflow: auto; }
+  .modal h2 { margin: 0 0 6px; font-size: 20px; }
+  .modal p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+  .modal table { width: 100%; border-collapse: collapse; margin-bottom: 16px; font-size: 14px; }
+  .modal td, .modal th { padding: 6px 4px; border-bottom: 1px solid var(--line); }
+  .modal th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .pos { color: var(--win); } .neg { color: var(--red); }
+  .modal .btn { width: 100%; background: var(--accent); border-color: var(--accent); color: #000; }
+  .rules { font-size: 13px; color: var(--muted); text-align: left; line-height: 1.5; margin: 0 0 14px; padding-left: 18px; }
+  /* Pencere, tarayıcının araç çubukları arasında kalan görünür alana sığar; sığmazsa kaydırılır (vh yerine dvh) */
+  .overlay, .ov { overflow-y: auto; overscroll-behavior: contain; }
+  .modal { margin: auto; max-height: 92vh; max-height: calc(100dvh - 32px); overflow-y: auto; }
+  .ykSec { display: flex; align-items: center; gap: 10px; margin: 2px 0 10px; padding: 9px 12px; background: #141414; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; text-align: left; }
+  .ykSec input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .ykSec i { width: 42px; height: 24px; border-radius: 999px; background: #3a3a3a; flex: none; position: relative; transition: background .2s; }
+  .ykSec i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #bdbdbd; transition: transform .2s, background .2s; }
+  .ykSec input:checked + i { background: var(--accent); }
+  .ykSec input:checked + i::after { transform: translateX(18px); background: #fff7e6; }
+  .ykSec input:focus-visible + i { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .ykSec span { font-size: 14.5px; line-height: 1.35; }
+  .ykSec small { display: block; font-size: 12px; color: #9a9a9a; margin-top: 2px; }
+  .mDet { text-align: left; margin: 0 0 8px; background: #141414; border: 1px solid var(--line); border-radius: 12px; padding: 5px 12px; }
+  .mDet summary { cursor: pointer; font-size: 14px; font-weight: 600; padding: 5px 0; color: var(--accent); }
+  .mDet .rules { margin: 6px 0 6px; }
+  .mDet .isimler, .mDet > div { margin-bottom: 6px; }
+  footer.copyright { margin-top: auto !important; padding-top: 10px !important; }
+  /* ===== Tablet, katlanır iç ekran ve bilgisayar (Aralık 2026): kart boyunu ve sütun sayısını balayi-ic.js seçer, yazılar burada büyür ===== */
+  @media (min-width: 700px) and (min-height: 601px) {
+    body > header h1 { font-size: 23px; } .info { font-size: 14.5px; }
+    .scores { font-size: 15px; gap: 10px; } .scores div { padding: 7px 14px; } .scores b { font-size: 20px; }
+    .table::before { background-size: auto 78%; }
+    .table { padding: 9px 14px 10px; gap: 8px; } .who { font-size: 15px; } .status { font-size: 17px; }
+    .panel button { font-size: 14px; padding: 9px 4px 8px; } .panel button b { font-size: 28px; } .panel button small { font-size: 13.5px; }
+    .modal { max-width: 420px; }
+  }
+  /* Dar telefon: başlık ve koz bilgisi yan yana sığar, ayar düğmesi kenardan taşmaz */
+  @media (max-width: 400px) { header { gap: 6px; } header h1 { font-size: 17px; } .info { font-size: 11.5px; } }
+  /* Telefon yatay: masa solda tam boy (yığınlar tek sıra), başlık, puan, durum ve el sağda */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #telAc { display: none !important; } /* bilgisayardaki "Telefonda aç" düğmesi alçak pencerede tahtanın üstüne binmesin */
+    body { display: grid; max-width: none; min-height: 0; height: 100vh; height: 100dvh; overflow-y: auto; padding: 6px 12px 4px; column-gap: 14px;
+      grid-template-columns: minmax(0, 2fr) minmax(250px, 1fr); grid-template-rows: auto auto minmax(0, 1fr) auto auto auto; }
+    .table { grid-column: 1; grid-row: 1 / -1; align-self: center; }
+    body > header { grid-column: 2; grid-row: 1; } body > header h1 { font-size: 17px; }
+    .scores { grid-column: 2; grid-row: 2; }
+    .status { grid-column: 2; grid-row: 3; font-size: 14px; min-height: 0; }
+    .lbl { grid-column: 2; grid-row: 4; } .hand { grid-column: 2; grid-row: 5; }
+    footer.copyright { grid-column: 2; grid-row: 6; margin: 0 !important; padding: 2px 0 0 !important; font-size: 11px; }
+    .panel button { padding: 5px 2px; } .panel button b { font-size: 20px; }
+  }
+  @media (orientation: landscape) and (max-height: 400px) { footer.copyright { display: none; } }
+</style>
+<script src="cardsound.js?v=3"></script>
+<script src="kartmasa.js?v=9" data-oyun="balayi"></script>
+<script src="isq.js"></script>
+<script src="token.js?v=3"></script>
+<script src="balayiai.js?v=2"></script>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body data-ses-dugmesi="yok">
+<script src="oyunsaat.js" data-kilit="sayfa"></script>
+<header>
+  <a class="home" href="oyunlar.html" title="Oyunlar" aria-label="Oyunlar">🎮</a>
+  <h1>💞 Balayı King</h1>
+  <div class="info" id="info">El: –</div>
+  <button class="kmBtn" id="ayarBtn" title="Ayarlar" aria-label="Ayarlar">⚙️</button>
+</header>
+<div class="scores" id="scores"></div>
+
+<div class="table" id="table">
+  <div class="who" id="who1"></div>
+  <div class="piles" id="piles1"></div>
+  <div class="mid" id="mid"><div class="slot" id="slot0"></div><div class="slot" id="slot1"></div><div class="panel" id="ctPanel"></div></div>
+  <div class="piles" id="piles0"></div>
+  <div class="who" id="who0"></div>
+</div>
+
+<div class="status" id="status"></div>
+<div class="lbl">Elindeki kartlar</div>
+<div class="hand" id="hand"></div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script src="balayi-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>

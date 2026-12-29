@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İş Bankası Gündemi · Sadolayn (kişisel)</title>
+<link rel="preload" as="image" href="img/ataturk.jpg">
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Sadolayn · İş Bankası Gündemi (resmî değildir)">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/isbank.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<link rel="stylesheet" href="isbank.css">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<style>/* Geniş ekran (PC, 1000 px ve üstü): telefonda hiçbir şey değişmez */
+/* 25 Kasım 2026: geniş düzen 1000 px yerine 720 px'ten başlar (Fold iç ekranı, tablet, yatay telefon); yan menü/alt çubuk mantığı değişmedi */
+@media (min-width: 720px) {
+  .wrap { max-width: 920px; }
+  .imini { padding-left: max(16px, calc((100% - 920px) / 2)); padding-right: max(16px, calc((100% - 920px) / 2)); }
+  .imenu { padding-left: max(16px, calc((100% - 920px) / 2)); padding-right: max(16px, calc((100% - 920px) / 2)); }
+  #list:has(> a.item) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 14px; align-items: start; }
+  #list:has(> a.item) > :not(a.item) { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<script src="isbank-ic.js"></script>
+<div class="imini" id="imini"><a class="ev" href="index.html" aria-label="Ana sayfa">🏠</a><div class="cur" id="iminiCur"></div><button type="button" id="iminiBtn" aria-expanded="false" aria-controls="imenu">Menü ▾</button></div>
+<div class="imenu" id="imenu" hidden></div>
+<div class="wrap">
+  <div class="stick">
+  <header>
+    <a href="index.html" style="display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#161616;border:1px solid #e0a24f;font-size:22px;line-height:1;text-decoration:none" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>🏛️ İş Bankası Gündemi<small style="display:block;font-size:11px;font-weight:400;color:#8a8a8a;margin-top:2px;letter-spacing:.2px">kişisel derleme · resmî değildir</small></h1>
+    <span style="width:52px"></span>
+  </header>
+  <div class="chipbar" id="chipbar"><button type="button" class="longbar" id="subeBar"><span>📊 Finansal bilgiler</span><i>·</i><span>📅 Finansal takvim</span><i>·</i><span>📄 Sunum</span><em id="subeNew" hidden></em></button><div class="menu" id="chips"></div></div>
+  </div>
+  <div id="altIz" aria-hidden="true"></div>
+  <div class="chipbar altkutu" id="altkutu" hidden><div class="altbas" id="altbas"></div><div class="nsub" id="nsub" hidden></div><div class="tfil" id="tfil" hidden></div></div>
+  <a class="copBant" id="copBant" href="cop31.html" hidden data-tema-koru-alan><span class="cbI" aria-hidden="true">🌍</span><span class="cbM"><b>COP31 Antalya · İş Bankası programı</b><small id="copBantA">Oturumlar, konuşmacılar ve takvime ekleme</small></span><span class="cbG">Program ›</span></a>
+  <div id="soon"></div>
+  <div class="upd" id="upd"></div>
+  <div id="list"><div class="kb" aria-hidden="true">
+    <svg viewBox="0 0 140 140" width="54" height="54">
+      <defs>
+        <clipPath id="kbIc"><rect x="18" y="52" width="104" height="74" rx="20"/></clipPath>
+        <linearGradient id="kbM" x1="0" x2="1"><stop offset="0" stop-color="#8d9399"/><stop offset=".22" stop-color="#eef1f3"/><stop offset=".5" stop-color="#b9bfc4"/><stop offset=".8" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d838a"/></linearGradient>
+        <linearGradient id="kbG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#ffe6a6"/><stop offset=".5" stop-color="#e9b85a"/><stop offset="1" stop-color="#b8862e"/></linearGradient>
+      </defs>
+      <path d="M40 46 V30 Q40 14 70 14 Q100 14 100 30 V46" fill="none" stroke="url(#kbM)" stroke-width="6" stroke-linecap="round"/>
+      <rect x="34" y="40" width="12" height="16" rx="4" fill="url(#kbM)"/><rect x="94" y="40" width="12" height="16" rx="4" fill="url(#kbM)"/>
+      <g class="kbCoins"><circle class="kc c1" cx="12" cy="76" r="6"/><circle class="kc c2" cx="12" cy="76" r="5.5"/><circle class="kc c3" cx="12" cy="76" r="6"/></g>
+      <rect x="18" y="52" width="104" height="74" rx="20" fill="url(#kbM)"/>
+      <g clip-path="url(#kbIc)"><rect class="kbFill" x="18" y="52" width="104" height="74" fill="url(#kbG)" opacity=".92"/></g>
+      <rect x="18" y="52" width="104" height="74" rx="20" fill="none" stroke="#5d6369" stroke-width="1.5"/>
+      <path d="M30 58 Q70 54 110 58" stroke="#fff" stroke-opacity=".7" stroke-width="2" fill="none"/>
+      <rect x="14" y="70" width="8" height="14" rx="2" fill="#1a1a1a"/>
+    </svg>
+    <b>Yükleniyor…</b>
+
+  </div></div>
+
+  <div class="disc">
+    <b>ℹ️ Bu sayfa kişisel bir projedir; resmî değildir, Türkiye İş Bankası A.Ş. tarafından hazırlanmamış ve onaylanmamıştır.</b>
+    <p>Bilgiler kamuya açık kaynaklardan özenle derlenir ve düzenli olarak kontrol edilir. Ürün, kampanya ve koşulların en güncel ve kesin hâli için lütfen <a href="https://www.isbank.com.tr" target="_blank" rel="noopener">www.isbank.com.tr</a> ve <a href="https://www.maximum.com.tr" target="_blank" rel="noopener">www.maximum.com.tr</a> adreslerini ziyaret ediniz.</p>
+    <small>Kampanyalar gece ve gündüz günde birkaç kez, seçilmiş haberler günde bir kez, "Güncel" ve "Video" sekmeleri her saat otomatik güncellenir.</small>
+  </div>
+</div>
+
+<script src="isq.js"></script>
+<script src="ics.js"></script>
+<script src="isbankp.js"></script>
+<script src="isbank-ic2.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+<script src="isbank-ic3.js"></script>
+<script src="isbank-ic4.js"></script>
+<script src="isbank-ic5.js"></script>
+</body>
+</html>

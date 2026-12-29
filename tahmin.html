@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta name="theme-color" content="#000000">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Asal Tahmin</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Asal Tahmin · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/tahmin.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<style>
+  /* Asal Tahmin: tuttuğum asal sayıyı bul. Sade tek ekran: sayı tablosuna dokun. */
+  :root { --bg: #000; --card: #0d0d0d; --field: #141414; --line: #262626; --ink: #f2f2f2; --muted: #8a8a8a; --gold: #e0a24f; --up: #5aa9f0; --down: #ef6a4c; --win: #3fc283; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; max-width: 460px; margin: 0 auto; padding: 8px 14px calc(18px + env(safe-area-inset-bottom)); min-height: 100vh; user-select: none; -webkit-user-select: none; }
+  .top { display: flex; align-items: center; gap: 8px; }
+  .top h1 { flex: 1; text-align: center; margin: 0; font-size: 21px; }
+  .home { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 13px; background: #161616; border: 1px solid var(--gold); display: inline-flex; align-items: center; justify-content: center; font-size: 20px; text-decoration: none; }
+  .sub { text-align: center; color: var(--muted); font-size: 14.5px; margin: 8px 0 12px; }
+  .sub b { color: var(--ink); }
+  .seg { display: flex; gap: 4px; padding: 3px; background: #111; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 12px; }
+  .seg button { flex: 1; border: 0; background: none; color: #a8a8a8; padding: 9px 4px; border-radius: 9px; font: 700 14px system-ui, sans-serif; cursor: pointer; }
+  .seg button.on { background: var(--gold); color: #1a1205; }
+  .msg { min-height: 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 18px; font-weight: 700; margin-bottom: 10px; line-height: 1.3; }
+  .msg small { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 3px; }
+  .msg.up { color: var(--up); } .msg.down { color: var(--down); } .msg.win { color: var(--win); } .msg.lose { color: var(--down); }
+  /* Sayı tablosu */
+  .grid { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; } /* 320 px ekranda 10 sütun taşmasın */
+  .grid.uc button { font-size: 13px; letter-spacing: -.3px; }
+  .grid button { aspect-ratio: 1; border-radius: 9px; border: 1px solid var(--line); background: var(--field); color: var(--ink); font: 700 15px system-ui, sans-serif; font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; transition: opacity .3s, background .2s, border-color .2s; position: relative; }
+  .grid button:active { transform: scale(.94); }
+  /* Kısa ekranda kutular biraz yassılaşır: "Yeni oyun" ve skorlar kaydırmadan görünsün */
+  @media (max-height: 880px) { .grid button { aspect-ratio: 5 / 4; } }
+  /* Dar ekranda (320–360 px) düğmeler en az 30 px yüksek olsun; parmakla rahat dokunulsun (15 Kasım 2026) */
+  @media (max-width: 360px) { .grid { gap: 3px; } .grid button { aspect-ratio: auto; min-height: 30px; font-size: 14px; } .grid.uc button { font-size: 12.5px; } }
+  /* Telefon yatay: sayılar solda, bilgiler ve düğmeler sağda */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #telAc { display: none !important; } /* bilgisayardaki "Telefonda aç" düğmesi alçak pencerede tahtanın üstüne binmesin */
+    body { display: grid; max-width: 1000px; min-height: 0; column-gap: 18px; padding-top: 8px; padding-bottom: 8px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: repeat(9, auto) 1fr; }
+    body > * { grid-column: 2; }
+    body > .grid { grid-column: 1; grid-row: 1 / -1; height: calc(100vh - 16px); height: calc(100dvh - 16px); grid-auto-rows: minmax(0, 54px); align-content: center; }
+    .grid button { aspect-ratio: auto; min-height: 0; }
+    .sub { margin: 4px 0 8px; } .seg { margin-bottom: 6px; } .alt { margin-top: 6px; } .stats, .again { margin-top: 8px; }
+  }
+  .grid.ipucu button.asal { color: var(--gold); border-color: #4a3a1c; }
+  .grid button.disi { opacity: .16; cursor: default; }
+  .grid button.degil { color: #5a5a5a; background: #0a0a0a; }
+  .grid button.degil::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 1.5px; background: #5a5a5a; transform: rotate(-35deg); }
+  .grid button.up, .grid.ipucu button.up { background: rgba(90,169,240,.16); border-color: var(--up); color: var(--up); }
+  .grid button.down, .grid.ipucu button.down { background: rgba(239,106,76,.16); border-color: var(--down); color: var(--down); }
+  .grid button.ok, .grid.ipucu button.ok { background: var(--win); border-color: var(--win); color: #04170d; opacity: 1; }
+  .grid button.cevap, .grid.ipucu button.cevap { border: 2px solid var(--win); color: var(--win); opacity: 1; }
+  .shake { animation: shake .3s; }
+  @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+  .alt { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+  .hak { display: flex; gap: 5px; }
+  .hak i { width: 12px; height: 12px; border-radius: 50%; background: #262626; }
+  .hak i.on { background: var(--gold); }
+  .sw { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+  .sw input { display: none; }
+  .sw i { width: 38px; height: 22px; border-radius: 99px; background: #333; position: relative; transition: background .2s; }
+  .sw i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #ddd; transition: transform .2s; }
+  .sw input:checked + i { background: var(--gold); }
+  .sw input:checked + i::after { transform: translateX(16px); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; text-align: center; }
+  .stats div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px 2px; }
+  .stats b { display: block; font-size: 19px; } .stats span { font-size: 11.5px; color: var(--muted); }
+  .again { display: block; width: 100%; margin-top: 12px; padding: 13px; border-radius: 14px; border: 1px solid var(--gold); background: transparent; color: var(--gold); font: 700 16px system-ui, sans-serif; cursor: pointer; }
+  .again.ana { background: var(--gold); color: #1a1205; }
+  .bilgi { margin-top: 14px; font-size: 12.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+</style>
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<script src="oyunsaat.js" data-kilit="sayfa"></script>
+<header class="top">
+  <a class="home" href="oyunlar.html" title="Oyunlar" aria-label="Oyunlar">🎮</a>
+  <h1>🔢 Asal Tahmin</h1>
+  <span style="width:42px"></span>
+</header>
+<p class="sub" id="sub"></p>
+<div class="seg" id="seg"><button type="button" data-sev="50">1 – 50</button><button type="button" data-sev="100">1 – 100</button><button type="button" data-sev="zor">Zor · 701–800</button></div>
+<div class="msg" id="msg"></div>
+<div class="grid" id="grid"></div>
+<div class="alt"><span id="hakT"></span><span class="hak" id="hak"></span></div>
+<div class="alt"><label class="sw" id="ipW"><input type="checkbox" id="ipucu"><i></i>Asal sayıları göster</label><span id="kalan"></span></div>
+<button class="again" id="again" type="button">Yeni oyun</button>
+<div class="stats" id="stats"></div>
+<p class="bilgi" id="bilgi"></p>
+
+<script src="tahmin-ic.js"></script>
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</body>
+</html>
