@@ -1,6 +1,6 @@
 /* yilbasi.js — yeni yıl kutlaması (30 Aralık 2026). Yalnızca ana sayfada çalışır.
-   Başlıktaki logonun yerine el yazısıyla "Mutlu Yıllar" ve yeni yılın rakamı gelir (değişen rakam sayaç gibi döner), altında dilek satırı ve gece yarısına geri sayan, yaprakları dönen, Romen rakamlı, sağdan sola dizili retro sayaç durur.
-   Arkada, gökyüzü sahnesinin (gorsel.js) içinde havai fişekler patlar; sayfa açılınca birkaç saniyelik büyük bir gösteri bütün ekranda oynar (oturumda bir kez).
+   Başlıktaki logonun yerine el yazısıyla "Mutlu Yıllar" gelir; altında eski yıl altın rakamlarla belirir, değişen rakam kıvılcımlar içinde düşer ve yeni yılın rakamı yerine oturur, altında dilek satırı ve gece yarısına geri sayan, yaprakları dönen, Romen rakamlı, sağdan sola dizili retro sayaç durur.
+   Arkada, gökyüzü sahnesinin (gorsel.js) içinde havai fişekler patlar; yeni yıl yazılıp bitince birkaç saniyelik büyük bir gösteri bütün ekranda oynar (oturumda bir kez).
    Başlığa dokununca üç dileğin renginde üç fişek parmağın olduğu yere koşar. Gece yarısı sayfa açıksa büyük gösteri yeniden başlar.
    Her yıl 30 Aralık'ta kendiliğinden başlar, 1 Ocak gününün sonunda kendiliğinden biter (html.yy sınıfını anasayfa-bas.js koyar). Önizleme: ?yy=1 · Kapatma: aşağıda ACIK = false
    Matem günlerinde çalışmaz. Dışarıya istek gitmez; cihazda yalnızca "büyük gösteri bu oturumda oynadı" işareti tutulur (sekme kapanınca silinir). */
@@ -16,6 +16,7 @@
   var YIL = n0.getMonth() >= 6 ? n0.getFullYear() + 1 : n0.getFullYear(), HEDEF = new Date(YIL, 0, 1).getTime();
   var kayma = q ? HEDEF - Date.now() - q[1] * 1000 : 0;
   function simdi() { return Date.now() + kayma; }
+  var SAHNE = 3100; // yıl değişimi sahnesinin bittiği an (ms); süreler yilbasi.css içindekilerle aynı
   var azalt = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   // Romen rakamı (0–59 yeter). Romalılarda sıfır yok: sıfır yerine küçük bir yıldız durur.
@@ -23,11 +24,9 @@
   function romen(n) { return n ? ["", "X", "XX", "XXX", "XL", "L"][Math.floor(n / 10)] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10] : SIFIR; }
 
   // ---- yazılar ----
+  // eski yıl altın rakamlarla belirir; değişen rakam bir kıvılcım patlamasıyla aşağı düşüp söner, yenisi yukarıdan yerine oturur
   var eski = String(YIL - 1), yeni = String(YIL), rk = "";
-  for (var i = 0; i < yeni.length; i++) {
-    var ayni = eski[i] === yeni[i];
-    rk += '<b class="yyR' + (ayni ? " tek" : "") + '" style="--i:' + i + '"><span>' + (ayni ? "" : "<i>" + eski[i] + "</i>") + "<i>" + yeni[i] + "</i></span></b>";
-  }
+  for (var i = 0; i < yeni.length; i++) rk += eski[i] === yeni[i] ? "<b>" + yeni[i] + "</b>" : '<b class="dg"><i class="es">' + eski[i] + '</i><i class="yn">' + yeni[i] + "</i></b>";
   var kutu = document.createElement("span"); kutu.className = "yyK"; kutu.setAttribute("role", "img"); kutu.setAttribute("aria-label", "Sadolayn: Mutlu Yıllar " + YIL);
   kutu.innerHTML = '<span class="yyM" aria-hidden="true">Mutlu Yıllar</span><span class="yyU" aria-hidden="true"></span>' +
     '<span class="yyY" aria-hidden="true">' + rk + '<span class="yyS s0" style="--i:0"></span><span class="yyS s1" style="--i:1"></span><span class="yyS s2" style="--i:2"></span><span class="yyS s3" style="--i:3"></span></span>';
@@ -70,8 +69,8 @@
     [Math.min(g, 39), sa, dk, s % 60].forEach(function (x, k) { kart(kartlar[k], romen(x), ilk ? k * 110 : 0); });
     return true;
   }
-  // tabela yerine kayarak gelir (4,5 sn), sonra kartlar sırayla dönüp gerçek süreyi gösterir
-  setTimeout(function () { hazir = true; say(true); }, azalt ? 0 : 5000);
+  // tabela yerine kayarak gelir (4,4 sn), sonra kartlar sırayla dönüp gerçek süreyi gösterir
+  setTimeout(function () { hazir = true; say(true); }, azalt ? 0 : 4900);
   if (say()) var zm = setInterval(function () { if (!say()) { clearInterval(zm); geceYarisi(); } }, 1000);
 
   // ---- havai fişek motoru ----
@@ -113,6 +112,11 @@
       }
     }
     this.patla = patla;
+    this.kivilcim = function (x, y, n) { // fitil ucundan saçılan kısa ömürlü kıvılcımlar
+      if (!gorunur) return;
+      for (var i = 0; i < n; i++) { var a = Math.random() * 6.2832, v = 40 + Math.random() * 190; parca(x, y, Math.cos(a) * v, Math.sin(a) * v - 50, [6, 2, 3, 6][Math.floor(Math.random() * 4)], .25 + Math.random() * .45, { k: 1.5, g: 260, s: .94, iz: .035 }); }
+      basla();
+    };
     this.at = function (x1, y1, r, tur, guc, x0) { // fişek aşağıdan (x0) hedefe (x1, y1) çıkar, orada patlar
       if (r == null) r = Math.floor(Math.random() * RENK.length);
       fisek.push({ x0: x0 != null ? x0 : x1 + (Math.random() - .5) * W * .22, y0: Hh + 6, x1: x1, y1: y1, t: 0, T: .55 + Math.random() * .3 + (Hh - y1) / 2200, r: r, tur: tur || TUR[Math.floor(Math.random() * TUR.length)], guc: guc || 1 });
@@ -163,10 +167,10 @@
   }
 
   // ---- başlığın arkasındaki sahne: gökyüzünün içine, tepelerin arkasına ----
-  var gok = document.getElementById("gok"), arka = null;
+  var gok = document.getElementById("gok"), arka = null, fitil = null;
   if (gok) {
     var tv = document.createElement("canvas"); tv.id = "yyT"; gok.insertBefore(tv, gok.querySelector(".gkT"));
-    arka = new Sahne(tv, false); arka.oto(true);
+    arka = new Sahne(tv, false); setTimeout(function () { arka.oto(true); }, azalt ? 0 : SAHNE); // fişekler yıl değişince başlar
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { arka.gorunur(e[e.length - 1].isIntersecting); }).observe(gok);
     // dokununca: üç dileğin renginde üç fişek parmağın olduğu yere koşar ("peşinizi bırakmasın")
     var sayildi = false;
@@ -177,13 +181,26 @@
       [0, 1, 2].forEach(function (k) { setTimeout(function () { arka.at(x + (k - 1) * 16, y + Math.abs(k - 1) * 10, k, ["kure", "kalp", "yildiz"][k], .9, w * (.15 + .35 * k)); }, k * 130); });
       if (!sayildi && window.Rapor && Rapor.bolum) { sayildi = true; Rapor.bolum("havai-fisek"); }
     });
-    // yılın rakamı yerine oturduğu an arkasında iki küçük patlama
+    // rakam değişirken: değişen rakamın üstünde kısa bir kıvılcım yağmuru ve küçük bir patlama. Süre yilbasi.css'teki yyDus ile aynı (2,3 sn).
+    var izNo = 0;
+    fitil = function () {
+      if (azalt) return;
+      var no = ++izNo;
+      setTimeout(function () {
+        var d = kutu.querySelector(".yyY .dg"), t0 = performance.now(); if (no !== izNo || !d) return;
+        var a = d.getBoundingClientRect(), r = tv.getBoundingClientRect(), x = a.left - r.left + a.width / 2, y = a.top - r.top + a.height * .52;
+        arka.patla(x, y, 2, "citir", .5);
+        (function adim(z) { if (no !== izNo || z - t0 > 420) return; arka.kivilcim(x + (Math.random() - .5) * a.width * .6, y + (Math.random() - .5) * a.height * .4, 4); requestAnimationFrame(adim); })(t0);
+      }, 2300);
+    };
+    fitil();
+    // yeni rakam yerine oturunca yılın iki yanında iki küçük patlama
     if (!azalt) setTimeout(function () {
       var y = kutu.querySelector(".yyY"); if (!y) return;
       var a = y.getBoundingClientRect(), r = tv.getBoundingClientRect();
       arka.patla(a.left - r.left + a.width * .86, a.top - r.top + a.height * .5, 2, "citir", .75);
       arka.patla(a.left - r.left + a.width * .1, a.top - r.top + a.height * .4, 3, "kure", .55);
-    }, 3150);
+    }, SAHNE);
   }
 
   // ---- büyük gösteri: bütün ekranda, dokunmayı engellemeden ----
@@ -203,11 +220,11 @@
   var oynadi = false; try { oynadi = sessionStorage.getItem("yyG") === String(YIL); } catch (e) {}
   if (!oynadi || /[?&]yy=1(&|$)/.test(location.search)) {
     try { sessionStorage.setItem("yyG", String(YIL)); } catch (e) {}
-    setTimeout(function () { if (!document.hidden) gosteri(5.2); }, 500);
+    setTimeout(function () { if (!document.hidden) gosteri(5.2); }, SAHNE + 100); // önce yıl değişir; kutlama ondan sonra
   }
-  // gece yarısı sayfa açıksa: rakam yeniden döner, büyük gösteri baştan oynar
+  // gece yarısı sayfa açıksa: yıl değişimi sahnesi ve büyük gösteri baştan oynar
   function geceYarisi() {
-    [].forEach.call(kutu.querySelectorAll(".yyY > b, .yyR > span"), function (e) { e.style.animation = "none"; void e.offsetWidth; e.style.animation = ""; });
-    gosteri(9);
+    var y = kutu.querySelector(".yyY"); if (y) y.parentNode.replaceChild(y.cloneNode(true), y); if (fitil) fitil(); // sahne baştan oynar: eski yıl gelir, rakam değişir
+    setTimeout(function () { gosteri(9); }, azalt ? 0 : SAHNE);
   }
 })();
