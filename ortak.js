@@ -465,6 +465,15 @@
   IKON.acilis = '<path d="M4.500 9.500h12v5.500a4.500 4.500 0 0 1-4.500 4.500H9a4.500 4.500 0 0 1-4.500-4.500z"/><path d="M16.500 11h1.200a2.400 2.400 0 0 1 0 4.800h-1.300"/><path d="M8.500 3.500c-.9 1.200.9 1.900 0 3.200M12.500 3.500c-.9 1.200.9 1.900 0 3.200"/>';
   if (window.Ortak) window.Ortak.ikon = function (k, b) { return IKON_ON ? ikonSvg(k, b) : ""; };
   var UST = { 2027: "takvim", cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
+  IKON.taksit = '<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M3.5 9.8h17"/><path d="M7.500 14.500h.01M11 14.500h.01M14.500 14.500h.01" stroke-width="2.4"/>';
+  // Taksit yalnızca alt çubukta (30 Aralık 2026, ziyaretçi önerisi). Sırayı ziyaretçi değiştirebilir (altduzen.js); burada kayıtlı sıra uygulanır.
+  function altSira(L) {
+    var k = null; try { k = JSON.parse(localStorage.getItem("altSira") || "null"); } catch (e) {}
+    if (!Array.isArray(k)) return L;
+    var S = k.map(function (x) { return L.filter(function (m) { return m[0] === x; })[0]; }).filter(function (m, i, A) { return m && A.indexOf(m) === i; });
+    L.forEach(function (m, i) { if (S.indexOf(m) < 0) S.splice(i ? S.indexOf(L[i - 1]) + 1 : 0, 0, m); }); // sonradan eklenen sayfa, asıl komşusunun yanına girer
+    S.ozel = true; return S;
+  }
   function siteMenu() {
     var bd = document.body;
     if (!bd || OYUNLAR.test(SAYFA) || bd.getAttribute("data-footer") === "yok" || bd.getAttribute("data-menu") === "yok") { document.documentElement.classList.remove("smVar"); return; }
@@ -519,7 +528,13 @@
       if (m.length === 1) { yan += "<h6>" + m[0] + "</h6>"; return; }
       var on = m[0] === ben, a = ' href="' + m[0] + '.html"' + (on ? ' class="m on" aria-current="page"' : ' class="m"');
       yan += "<a" + a + ' title="' + esc(m[2]) + '"><span class="e" aria-hidden="true">' + (IKON_ON && ikonSvg(m[0], 18) || m[1]) + '</span><span class="l">' + esc(m[2]) + "</span></a>";
-      alt += "<a" + a.replace(' class="m on"', ' class="on"').replace(' class="m"', "") + "><span>" + (IKON_ON && ikonSvg(m[0], 22) || m[1]) + "</span>" + esc(m[3]) + "</a>";
+    });
+    var AL = MENU.filter(function (m) { return m.length > 1; });
+    AL.splice(AL.findIndex(function (m) { return m[0] === "banka"; }) + 1, 0, ["taksit", "💳", "Taksit hesapla", "Taksit", "banka.html#tk"]);
+    AL.forEach(function (m, i) { m.n = i; });
+    var SR = altSira(AL);
+    SR.forEach(function (m) {
+      alt += '<a href="' + (m[4] || m[0] + ".html") + '" data-k="' + m[0] + '" data-n="' + m.n + '"' + (m[0] === ben ? ' class="on" aria-current="page"' : "") + "><span>" + (IKON_ON && ikonSvg(m[0], 22) || m[1]) + "</span>" + esc(m[3]) + "</a>";
     });
     var as = document.createElement("aside"); as.id = "sMenu"; as.setAttribute("aria-label", "Site menüsü"); as.innerHTML = yan + '<div class="alt"></div>';
     var nv = document.createElement("nav"); nv.id = "sTab"; nv.setAttribute("aria-label", "Hızlı geçiş"); nv.innerHTML = '<div class="ic">' + alt + "</div>";
@@ -530,10 +545,12 @@
     // Canlı kur bandı (25 Kasım 2026): telefonda bu çubuğun üst şeridinde, bilgisayarda ekranın altında akar (kurbant.js).
     // Kendi alt çubuğu olan sayfalarda (Kaza, Dilekçe) yukarıdaki return yüzünden yüklenmez.
     var kb = document.createElement("script"); kb.src = "kurbant.js"; kb.defer = true; document.head.appendChild(kb);
+    var ad = document.createElement("script"); ad.src = "altduzen.js"; ad.defer = true; document.head.appendChild(ad); // çubuğu sıralama
     // Çubuk: bulunulan sayfaya kay; kaydırılacak yer varsa kenarda hafif solma
     var ic = nv.firstChild, on = ic.querySelector(".on");
     var kenar = function () { var x = ic.scrollLeft, w = ic.scrollWidth - ic.clientWidth; nv.classList.toggle("sl", x > 4); nv.classList.toggle("sg", x < w - 4); };
-    if (on) ic.scrollLeft = Math.max(0, on.offsetLeft - (ic.clientWidth - on.offsetWidth) / 2);
+    // Kendi sırasını kuran ziyaretçide çubuk baştan görünür; yalnızca bulunulan sayfa ekrana sığmıyorsa ona kayar
+    if (on && !(SR.ozel && on.offsetLeft + on.offsetWidth <= ic.clientWidth)) ic.scrollLeft = Math.max(0, on.offsetLeft - (ic.clientWidth - on.offsetWidth) / 2);
     ic.addEventListener("scroll", kenar, { passive: true }); addEventListener("resize", kenar); kenar();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siteMenu); else siteMenu();

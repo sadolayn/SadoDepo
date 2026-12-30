@@ -124,6 +124,7 @@
       '<label class="dzKmp"><span><b>Kompakt görünüm</b><small>Açıklamalar gizlenir, satırlar sıkılaşır; sayfa belirgin kısalır</small></span><input type="checkbox" class="dzSw" role="switch" id="dzKmpS"' + (D.kompakt ? " checked" : "") + "></label>" +
       '<div class="dzGr">Bölümler</div><div class="dzL">' + D.sira.map(function (k, i) { return satir(k, i, D.sira.length); }).join("") + "</div>" +
       '<div class="dzGr">Üst ve alt kısım</div><div class="dzL">' + ust.map(function (k) { return satir(k, 0, 1); }).join("") + "</div>" +
+      (window.AltDuzen && innerWidth < 1000 ? '<div class="dzAlt" style="margin-bottom:10px"><button type="button" class="dzSif dzMen" style="flex:1">Alttaki menü çubuğunu sırala ›</button></div>' : "") +
       '<div class="dzAlt"><button type="button" class="dzSif">Varsayılana dön</button><button type="button" class="dzTam">Tamam</button></div>';
   }
   function uygula() { yaz(D); sirala(); siniflar(false); if (typeof sonra === "function") sonra(); }
@@ -147,6 +148,7 @@
       document.body.appendChild(sh);
       sh.addEventListener("click", function (e) {
         if (e.target === sh || e.target.closest(".dzTam")) return kapa();
+        if (e.target.closest(".dzMen")) { kapa(); setTimeout(function () { window.AltDuzen.ac(); }, 270); return; } // alt çubuk (altduzen.js)
         if (e.target.closest(".dzSif")) { D = { gizli: [], sira: VARS.slice(), kompakt: false }; oynayan = null; uygula(); ciz(); return; }
         var b = e.target.closest("button[data-yon]");
         if (b) {
