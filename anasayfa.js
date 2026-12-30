@@ -1182,6 +1182,7 @@ try {
     ["Gelir Vergisi Dilimleri", "2027’de ne değişti?", "2027.html#gelir", "🪜", "vergi dilimi matrah oran"],
     ["Kimlik Tespiti Sınırı", "2027’de ne değişti?", "2027.html#kimlik", "🆔", "185 bin 370 bin masak nakit işlem"],
     ["Borç Yapılandırma, 48 Ay", "2027’de ne değişti?", "2027.html#yapilandirma", "🧩", "bddk kredi kartı ihtiyaç kredisi borcu taksit"],
+    ["Ekspertiz Raporu ve Büyük Kredi Sınırları", "2027’de ne değişti?", "2027.html#ekspertiz", "🏘️", "bddk değerleme raporu 30 milyon derecelendirme notu denetim mali tablo 11630"],
     ["Nakit Avans ve Kart Limiti Kuralları", "2027’de ne değişti?", "2027.html#avans", "🏧", "bddk taksitli nakit avans 40 bin limit gelir"],
     ["Yıllık Takvim", "Takvim & Ajanda", "takvim.html#yil", "📅", "tatil bayram"],
     ["Eczane", "En Yakınımda", "yakin.html#eczane", "💊", "nöbetçi"],

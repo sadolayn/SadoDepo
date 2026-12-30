@@ -123,11 +123,16 @@
   })();
 
   // ---------- Diğer değişiklikler ----------
+  function tablo(k, e, y) {
+    return '<table class="vade"><thead><tr><th scope="col">' + esc(k.baslik) + '</th><th scope="col">' + e + '</th><th scope="col">' + y + "</th></tr></thead><tbody>" + k.tablo.map(function (r) {
+      return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="' + (r[1] === r[2] ? "" : "n") + '">' + esc(r[2]) + "</td></tr>";
+    }).join("") + "</tbody></table>";
+  }
   $("kalem").innerHTML = Y.kalem.slice().sort(function (a, b) { return (a.y27 ? 0 : 1) - (b.y27 ? 0 : 1); }).map(function (k) {
     var b = k.birim ? " <u>" + esc(k.birim) + "</u>" : "";
     return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="' + (k.y27 ? "ok" : "bek") + '"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span>" + esc(k.ad) + "</h3></div>" +
-      '<div class="gec' + (k.y26 ? "" : " tek") + '">' + (k.y26 ? '<div class="es"><small>2026</small><b>' + esc(k.y26) + b + "</b>" + (k.y26not ? "<span>" + esc(k.y26not) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
-      (k.y27 ? '<div class="yn"><small>2027</small><b>' + esc(k.y27) + b + "</b>" + (k.y27not ? "<span>" + esc(k.y27not) + "</span>" : "") + "</div>" : '<div class="yn yok"><small>2027</small><b>' + YOK + "</b></div>") + "</div>" +
+      (k.tablo ? tablo(k, "2026", "2027") : '<div class="gec' + (k.y26 ? "" : " tek") + '">' + (k.y26 ? '<div class="es"><small>2026</small><b>' + esc(k.y26) + b + "</b>" + (k.y26not ? "<span>" + esc(k.y26not) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
+      (k.y27 ? '<div class="yn"><small>2027</small><b>' + esc(k.y27) + b + "</b>" + (k.y27not ? "<span>" + esc(k.y27not) + "</span>" : "") + "</div>" : '<div class="yn yok"><small>2027</small><b>' + YOK + "</b></div>") + "</div>") +
       '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kural ? " " + bag(k.kural, "Yeni yöntemin tebliği") : "") + (k.k26 ? " " + bag(k.k26, "2026 kaynağı") : "") + "</p>" + muhur(k.k27) + "</div></article>";
   }).join("");
 
@@ -135,9 +140,7 @@
   function git(g) { return g ? '<a class="git" href="' + esc(g[0]) + '">' + esc(g[1]) + ' <span aria-hidden="true">›</span></a>' : ""; }
   $("erken").innerHTML = Y.erken.map(function (k) {
     return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="ok"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span>" + esc(k.ad) + "</h3></div>" +
-      (k.tablo ? '<table class="vade"><thead><tr><th scope="col">' + esc(k.baslik) + '</th><th scope="col">Önce</th><th scope="col">Şimdi</th></tr></thead><tbody>' + k.tablo.map(function (r) {
-        return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="' + (r[1] === r[2] ? "" : "n") + '">' + esc(r[2]) + "</td></tr>";
-      }).join("") + "</tbody></table>" :
+      (k.tablo ? tablo(k, "Önce", "Şimdi") :
       '<div class="gec' + (k.once ? "" : " tek") + '">' + (k.once ? '<div class="es"><small>Önce</small><b>' + esc(k.once) + "</b>" + (k.onceNot ? "<span>" + esc(k.onceNot) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
       '<div class="yn"><small>Şimdi</small><b>' + esc(k.simdi) + "</b>" + (k.simdiNot ? "<span>" + esc(k.simdiNot) + "</span>" : "") + "</div></div>") +
       '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kOnce ? " " + bag(k.kOnce, "Önceki karar") : "") + "</p>" + muhur(k.k) + "</div>" + git(k.git) + "</article>";

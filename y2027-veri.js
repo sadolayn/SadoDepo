@@ -84,6 +84,7 @@
     // ---------- 5) Diğer değişiklikler ----------
     // k26: 2026 rakamının ayrı kaynağı (değişiklik metni eski rakamı da yazıyorsa gerekmez).
     // g: maas | vergi | arac | banka | gunluk.  y27 null ise kart "Henüz açıklanmadı" olur.
+    // Birden çok sınırı olan kalemde y26/y27 yerine tablo: [satır, 2026, 2027]; y27: true yazılır.
     kalem: [
       { id: "degerleme", g: "vergi", ik: "📈", ad: "Yeniden değerleme oranı", y26: "%25,49", y27: "%27,83",
         ac: "Vergi, harç ve cezaların çoğunda yeni yıl artışının başlangıç noktası. Bazı kalemlerde Cumhurbaşkanı kararıyla farklı oran uygulanabilir.",
@@ -103,6 +104,12 @@
         k26: { ad: "TCMB uygulama talimatı, sayfa 10", u: "https://www.tcmb.gov.tr/wps/wcm/connect/9fcd654e-65a7-4c42-8292-06ec3846e751/2023-39+say%C4%B1l%C4%B1+FT+Tebli%C4%9Fi+Uygulama+Talimat%C4%B1+-13+Ocak+2026.pdf?MOD=AJPERES" },
         kural: rg("2026-12-18", 33464, "2026/12/20261218-9.htm", "TCMB Tebliği (2026/15)"),
         k27: { ad: "TCMB, 2027 Yılı Parasal Sınırlar ve Azami Ücretler Tablosu", kurum: "TCMB", not: "2027 tablosu", u: "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Para_Transferlerinde_Uygulanacak_Parasal_Sinirlar_ve_+Azami_Ucretler" } },
+      { id: "ekspertiz", g: "banka", ik: "🏘️", ad: "İki ekspertiz raporu istenen gayrimenkul", y26: "10 milyon TL", y26not: "üzerindeki gayrimenkuller", y27: "30 milyon TL", y27not: "üzerindeki gayrimenkuller",
+        ac: "Banka, değeri bu sınırın üzerindeki gayrimenkul için iki ayrı kuruluştan değerleme raporu alır. İki değer arasındaki fark yüzde 20’yi aşarsa üçüncü rapor istenir; bu oran yüzde 10’du. Tutar her yıl yeniden değerleme oranında artacak.",
+        k27: bddk("2026-12-30", 11630, 1380) },
+      { id: "buyukkredi", g: "banka", ik: "📑", ad: "Büyük kredilerde belge ve not sınırı", y27: true, baslik: "Firmanın bankalardaki toplam riski (TL)", tablo: [["Denetimli mali tablo ve ek belgeler", "200 milyon", "600 milyon"], ["Kredi derecelendirme notu", "750 milyon", "2 milyar"]],
+        ac: "Kredi verilirken bu belgelerin zorunlu olduğu sınırlar yükseldi; istenen kredi de toplam riske eklenir. Kurul başka karar almazsa tutarlar her yıl yeniden değerleme oranında artacak.",
+        k27: bddk("2026-12-30", 11630, 1380) },
       { id: "trafik", g: "arac", ik: "🛡️", ad: "Trafik sigortası, araç başına maddi teminat", y26: "400.000 TL", y27: "550.000 TL",
         ac: "Kişi başına sağlık ve sakatlanma-ölüm teminatları da ayrı ayrı 3,6 milyondan 5 milyon TL’ye çıktı.",
         k26: rg("2025-12-27", 33120, "2025/12/20251227-10.htm", "SEDDK Yönetmeliği"),
