@@ -1,5 +1,5 @@
 /* yilbasi.js — yeni yıl kutlaması (30 Aralık 2026). Yalnızca ana sayfada çalışır.
-   Başlıktaki logonun yerine el yazısıyla "Mutlu Yıllar" ve yeni yılın rakamı gelir (değişen rakam sayaç gibi döner), altında dilek satırı ve gece yarısına geri sayan, yaprakları dönen retro sayaç durur.
+   Başlıktaki logonun yerine el yazısıyla "Mutlu Yıllar" ve yeni yılın rakamı gelir (değişen rakam sayaç gibi döner), altında dilek satırı ve gece yarısına geri sayan, yaprakları dönen, Romen rakamlı, sağdan sola dizili retro sayaç durur.
    Arkada, gökyüzü sahnesinin (gorsel.js) içinde havai fişekler patlar; sayfa açılınca birkaç saniyelik büyük bir gösteri bütün ekranda oynar (oturumda bir kez).
    Başlığa dokununca üç dileğin renginde üç fişek parmağın olduğu yere koşar. Gece yarısı sayfa açıksa büyük gösteri yeniden başlar.
    Her yıl 30 Aralık'ta kendiliğinden başlar, 1 Ocak gününün sonunda kendiliğinden biter (html.yy sınıfını anasayfa-bas.js koyar). Önizleme: ?yy=1 · Kapatma: aşağıda ACIK = false
@@ -18,6 +18,10 @@
   function simdi() { return Date.now() + kayma; }
   var azalt = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
 
+  // Romen rakamı (0–59 yeter). Romalılarda sıfır yok: sıfır yerine küçük bir yıldız durur.
+  var SIFIR = "✦";
+  function romen(n) { return n ? ["", "X", "XX", "XXX", "XL", "L"][Math.floor(n / 10)] + ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX"][n % 10] : SIFIR; }
+
   // ---- yazılar ----
   var eski = String(YIL - 1), yeni = String(YIL), rk = "";
   for (var i = 0; i < yeni.length; i++) {
@@ -30,19 +34,19 @@
   logo.appendChild(kutu);
   var dilek = document.createElement("p"); dilek.className = "yyD";
   dilek.innerHTML = '<span class="yyW w1">Sağlık<u>,</u></span> <span class="yyW w2">mutluluk<u>,</u></span> <span class="yyW w3">başarı</span> <span class="yyP">peşinizi bırakmasın ✨</span>';
-  // retro sayaç: eski tabelalar gibi yaprakları dönen kartlar (gün : saat : dakika : saniye)
+  // retro sayaç, Romen rakamlı: eski tabelalar gibi yaprakları dönen dört kart. Ekranda sağdan sola dizilir (CSS row-reverse): saniye : dakika : saat : gün
   var sayac = document.createElement("div"); sayac.className = "yyB"; sayac.setAttribute("role", "timer");
   sayac.innerHTML = [0, 1, 2, 3].map(function (k) {
-    return (k ? '<i class="ay" aria-hidden="true"></i>' : "") + '<span class="gr" aria-hidden="true"><span class="kt">' + [0, 1].map(function () { return '<span class="yyF"><b class="u">0</b><b class="a">0</b><b class="uf">0</b><b class="af">0</b></span>'; }).join("") + "</span></span>";
+    return (k ? '<i class="ay" aria-hidden="true"></i>' : "") + '<span class="kt" aria-hidden="true"><span class="yyF g' + k + '"><b class="u">' + SIFIR + '</b><b class="a">' + SIFIR + '</b><b class="uf">' + SIFIR + '</b><b class="af">' + SIFIR + "</b></span></span>";
   }).join("");
   mid.appendChild(dilek); mid.appendChild(sayac);
   H.classList.add("yyHz");
-  var kartlar = sayac.querySelectorAll(".yyF"), gunGr = sayac.querySelector(".gr"), gunAy = sayac.querySelector(".ay");
-  function kart(el, v, bekle) { // rakam değişince üst yaprak öne düşer, alttan yenisi açılır
+  var kartlar = sayac.querySelectorAll(".yyF"), gunGr = sayac.querySelector(".kt"), gunAy = sayac.querySelector(".ay");
+  function kart(el, v, bekle) { // sayı değişince üst yaprak öne düşer, alttan yenisi açılır
     if (el.getAttribute("data-d") === v) return;
     var b = el.children, eski = el.getAttribute("data-d"); el.setAttribute("data-d", v);
     if (eski == null && azalt) { b[0].textContent = b[1].textContent = v; return; }
-    if (eski == null) eski = "0";
+    if (eski == null) eski = SIFIR;
     clearTimeout(el._z); clearTimeout(el._b);
     el._b = setTimeout(function () {
       b[1].textContent = eski; b[2].textContent = eski; b[3].textContent = v; b[0].textContent = v;
@@ -53,7 +57,6 @@
 
   // ---- geri sayım ----
   var geldi = false, hazir = false, sonEt = "";
-  function iki(x) { return (x < 10 ? "0" : "") + x; }
   function say(ilk) {
     var f = HEDEF - simdi();
     if (f <= 0) {
@@ -64,8 +67,7 @@
     var et = "Yeni yıla " + (g ? g + " gün " : "") + sa + " saat " + dk + " dakika kaldı"; if (et !== sonEt) sayac.setAttribute("aria-label", sonEt = et);
     gunGr.style.display = gunAy.style.display = g ? "" : "none"; // son gün: gün hanesi kalkar
     if (!hazir) return true;
-    var r = iki(Math.min(g, 99)) + iki(sa) + iki(dk) + iki(s % 60);
-    for (var k = 0; k < 8; k++) kart(kartlar[k], r[k], ilk ? k * 70 : 0);
+    [Math.min(g, 39), sa, dk, s % 60].forEach(function (x, k) { kart(kartlar[k], romen(x), ilk ? k * 110 : 0); });
     return true;
   }
   // tabela yerine kayarak gelir (4,5 sn), sonra kartlar sırayla dönüp gerçek süreyi gösterir

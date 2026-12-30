@@ -48,16 +48,18 @@ html.yyHz h1.logo > img, html.yyHz .hello .mid p.welcome { display: none; }
 @keyframes yyNabiz { 0%, 12%, 100% { transform: none; } 6% { transform: scale(1.13); } }
 @keyframes yyKay { from { transform: translateX(-34px); opacity: 0; } to { transform: none; opacity: 1; } }
 
-/* ---- retro geri sayım: yaprakları dönen kartlar. Kartlar iki temada da siyah kalır (eski tabela gibi) ---- */
-.yyB { display: inline-flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; animation: yyKay .8s cubic-bezier(.2, .7, .2, 1) 4.5s both; }
-.yyB .gr { display: inline-flex; }
-.yyB .kt { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: #050505; box-shadow: 0 0 0 1px #5a4320, 0 3px 10px rgba(0, 0, 0, .5); }
-.yyB .ay { display: flex; flex-direction: column; justify-content: center; gap: 7px; height: 42px; }
+/* ---- retro geri sayım, Romen rakamlı: yaprakları dönen dört kart. Kartlar iki temada da siyah kalır (eski tabela gibi) ---- */
+/* sıra sağdan sola: en sağda gün, sola doğru saat, dakika, saniye; tabela da sağdan kayarak gelir */
+.yyB { display: inline-flex; flex-direction: row-reverse; align-items: center; gap: 6px; margin: 12px 0 0; font-size: clamp(13.5px, 4.3vw, 17px); animation: yyKayS .8s cubic-bezier(.2, .7, .2, 1) 4.5s both; }
+@keyframes yyKayS { from { transform: translateX(34px); opacity: 0; } to { transform: none; opacity: 1; } }
+.yyB .kt { display: inline-flex; padding: 3px; border-radius: 8px; background: #050505; box-shadow: 0 0 0 1px #5a4320, 0 3px 10px rgba(0, 0, 0, .5); }
+.yyB .ay { display: flex; flex-direction: column; justify-content: center; gap: 7px; }
 .yyB .ay::before, .yyB .ay::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #e0a24f; box-shadow: 0 0 5px rgba(224, 162, 79, .7); }
-.yyF { position: relative; display: block; width: 25px; height: 36px; perspective: 150px; font: 700 25px/36px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: #f6e3b4; text-align: center; }
+.yyF { position: relative; display: block; width: 4.75em; height: 2.2em; perspective: 240px; font: 700 1em/2.2em Georgia, "Times New Roman", serif; letter-spacing: .04em; color: #f6e3b4; text-align: center; white-space: nowrap; }
+.yyF.g0 { width: 2em; } .yyF.g1 { width: 3.7em; } /* gün en çok II, saat en çok XVIII, dakika ve saniye en çok XXXVIII */
 .yyF b { position: absolute; left: 0; width: 100%; height: 50%; overflow: hidden; font-weight: 700; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
-/* üst yarı: satır yüksekliği kartın boyu → rakamın üst yarısı görünür; alt yarı: satır yüksekliği 0 → alt yarısı görünür */
-.yyF .u, .yyF .uf { top: 0; line-height: 36px; border-radius: 4px 4px 0 0; background: linear-gradient(#2b2b2b, #1b1b1b); transform-origin: 50% 100%; }
+/* üst yarı: satır yüksekliği kartın boyu → yazının üst yarısı görünür; alt yarı: satır yüksekliği 0 → alt yarısı görünür */
+.yyF .u, .yyF .uf { top: 0; line-height: 2.2em; border-radius: 4px 4px 0 0; background: linear-gradient(#2b2b2b, #1b1b1b); transform-origin: 50% 100%; }
 .yyF .a, .yyF .af { top: 50%; line-height: 0; border-radius: 0 0 4px 4px; background: linear-gradient(#161616, #0e0e0e); transform-origin: 50% 0; }
 .yyF::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -.5px; background: #000; z-index: 3; } /* menteşe çizgisi */
 .yyF .uf, .yyF .af { visibility: hidden; z-index: 2; }
