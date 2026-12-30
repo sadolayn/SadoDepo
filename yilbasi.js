@@ -32,8 +32,8 @@
   dilek.innerHTML = '<span class="yyW w1">Sağlık<u>,</u></span> <span class="yyW w2">mutluluk<u>,</u></span> <span class="yyW w3">başarı</span> <span class="yyP">peşinizi bırakmasın ✨</span>';
   // retro sayaç: eski tabelalar gibi yaprakları dönen kartlar (gün : saat : dakika : saniye)
   var sayac = document.createElement("div"); sayac.className = "yyB"; sayac.setAttribute("role", "timer");
-  sayac.innerHTML = ["GÜN", "SAAT", "DAKİKA", "SANİYE"].map(function (ad, k) {
-    return (k ? '<i class="ay" aria-hidden="true"></i>' : "") + '<span class="gr" aria-hidden="true"><span class="kt">' + [0, 1].map(function () { return '<span class="yyF"><b class="u">0</b><b class="a">0</b><b class="uf">0</b><b class="af">0</b></span>'; }).join("") + '</span><span class="et">' + ad + "</span></span>";
+  sayac.innerHTML = [0, 1, 2, 3].map(function (k) {
+    return (k ? '<i class="ay" aria-hidden="true"></i>' : "") + '<span class="gr" aria-hidden="true"><span class="kt">' + [0, 1].map(function () { return '<span class="yyF"><b class="u">0</b><b class="a">0</b><b class="uf">0</b><b class="af">0</b></span>'; }).join("") + "</span></span>";
   }).join("");
   mid.appendChild(dilek); mid.appendChild(sayac);
   H.classList.add("yyHz");

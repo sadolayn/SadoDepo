@@ -11,7 +11,7 @@ html.yyHz h1.logo > img, html.yyHz .hello .mid p.welcome { display: none; }
 
 /* ---- "Mutlu Yıllar": soldan sağa yazılır, ucunda bir kıvılcım gezer, sonra üstünden ışık geçer ---- */
 .yyM { position: relative; display: block; padding: .08em .14em 0; font: 400 clamp(24px, 8.4vw, 46px)/1.2 "Great Vibes", "Dancing Script", Georgia, cursive;
-  background: linear-gradient(100deg, #d3953a 0%, #f3d38a 28%, #fffbe8 42%, #f3d38a 56%, #d3953a 100%) 100% 0 / 260% 100%;
+  background: linear-gradient(100deg, #d3953a 0%, #f3d38a 36%, #fffbe8 50%, #f3d38a 64%, #d3953a 100%) 100% 0 / 300% 100%;
   -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .6));
   animation: yyYaz 1.5s cubic-bezier(.45, 0, .25, 1) .3s both, yyIsi 5s ease-in-out 2.4s infinite; }
@@ -50,9 +50,8 @@ html.yyHz h1.logo > img, html.yyHz .hello .mid p.welcome { display: none; }
 
 /* ---- retro geri sayım: yaprakları dönen kartlar. Kartlar iki temada da siyah kalır (eski tabela gibi) ---- */
 .yyB { display: inline-flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; animation: yyKay .8s cubic-bezier(.2, .7, .2, 1) 4.5s both; }
-.yyB .gr { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; }
+.yyB .gr { display: inline-flex; }
 .yyB .kt { display: inline-flex; gap: 2px; padding: 3px; border-radius: 8px; background: #050505; box-shadow: 0 0 0 1px #5a4320, 0 3px 10px rgba(0, 0, 0, .5); }
-.yyB .et { font: 600 11px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; letter-spacing: 1.2px; color: #c9c0ae; text-shadow: 0 1px 4px rgba(0, 0, 0, .7); }
 .yyB .ay { display: flex; flex-direction: column; justify-content: center; gap: 7px; height: 42px; }
 .yyB .ay::before, .yyB .ay::after { content: ""; width: 4px; height: 4px; border-radius: 50%; background: #e0a24f; box-shadow: 0 0 5px rgba(224, 162, 79, .7); }
 .yyF { position: relative; display: block; width: 25px; height: 36px; perspective: 150px; font: 700 25px/36px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; font-variant-numeric: tabular-nums lining-nums; color: #f6e3b4; text-align: center; }
@@ -75,14 +74,13 @@ html.yyHz h1.logo > img, html.yyHz .hello .mid p.welcome { display: none; }
 #yyTam.bit { opacity: 0; }
 
 /* ---- açık tema: altın koyulaşır, gölgeler hafifler ---- */
-html[data-tema="acik"] .yyM { background-image: linear-gradient(100deg, #8a5510 0%, #b97a1c 28%, #e9b64f 42%, #b97a1c 56%, #8a5510 100%); filter: drop-shadow(0 1px 2px rgba(255, 255, 255, .7)); }
+html[data-tema="acik"] .yyM { background-image: linear-gradient(100deg, #6b3f08 0%, #8f5a10 36%, #c8922e 50%, #8f5a10 64%, #6b3f08 100%); -webkit-text-stroke: .5px #7a4a0c; filter: drop-shadow(0 1px 2px rgba(255, 255, 255, .8)); }
 html[data-tema="acik"] .yyY { filter: drop-shadow(0 2px 4px rgba(120, 80, 20, .25)); }
-html[data-tema="acik"] .yyY i { background-image: linear-gradient(180deg, #d9a23c 8%, #b97a1c 40%, #8a5510 90%); }
-html[data-tema="acik"] .yyS { background: #c98a1e; }
+html[data-tema="acik"] .yyY i { background-image: linear-gradient(180deg, #b98222 8%, #96600f 42%, #6b3f08 92%); }
 html[data-tema="acik"] .yyD .yyW u { color: #3b3326; }
 html[data-tema="acik"] .yyD { color: #3b3326; text-shadow: 0 1px 4px rgba(255, 255, 255, .8); }
 html[data-tema="acik"] .yyD .w1 { color: #128a53; } html[data-tema="acik"] .yyD .w2 { color: #cf3463; } html[data-tema="acik"] .yyD .w3 { color: #a56a0c; }
-html[data-tema="acik"] .yyB .et { color: #4a4336; text-shadow: 0 1px 3px rgba(255, 255, 255, .8); } html[data-tema="acik"] .yyB .kt { box-shadow: 0 0 0 1px #b98f45, 0 3px 8px rgba(80, 60, 20, .25); }
+html[data-tema="acik"] .yyS { background: #a56a0c; } html[data-tema="acik"] .yyB .kt { box-shadow: 0 0 0 1px #b98f45, 0 3px 8px rgba(80, 60, 20, .25); }
 html[data-tema="acik"] .yyG { background: rgba(255, 255, 255, .8); border-color: #b98f45; color: #8a5510; }
 
 /* "animasyonları azalt" açıkken: yazılar yerinde durur (ortak.js'teki genel kural süreleri sıfırlar), sürekli dönenler kapanır */
