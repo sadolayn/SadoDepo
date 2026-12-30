@@ -12,6 +12,12 @@ try {
 (function () { var n = new Date(); if (n.getMonth() === 10 && (n.getDate() === 10 || (n.getDate() === 9 && n.getHours() >= 12))) document.documentElement.classList.add("matem", "matem10"); /* 9 Kasım akşamı: fotoğraf da hemen geldi */ if (/ata10/.test(location.search)) document.documentElement.classList.add("matem", "matem10"); })();
 } catch (e) { console.error("anasayfa: 10 Kasım matemi", e); }
 
+// ---- yeni yıl kutlaması (30 Aralık 2026) ----
+try {
+/* 30 Aralık – 1 Ocak: logo yerine "Mutlu Yıllar" ve havai fişekler (yilbasi.js, yilbasi.css). Sınıf ilk boyamadan önce konur ki logo bir görünüp kaybolmasın. Önizleme: ?yy=1 */
+(function () { var n = new Date(), a = (n.getMonth() + 1) * 100 + n.getDate(), c = document.documentElement.classList; if ((a >= 1230 || a === 101 || /[?&]yy=1(&|$)/.test(location.search)) && !c.contains("matem")) c.add("yy"); })();
+} catch (e) { console.error("anasayfa: yeni yıl", e); }
+
 // ---- GoatCounter adres ayarı (eski satır 1589) ----
 try {
 // Ana sayfa iki adresten açılıyor (/SadoDepo/ ve ana ekrana eklenmiş uygulamada /SadoDepo/index.html): raporda tek satır olsun
