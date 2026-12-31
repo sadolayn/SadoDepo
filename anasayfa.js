@@ -58,7 +58,7 @@ try {
        ["03-18", "🇹🇷 18 Mart Çanakkale Zaferi; şehitlerimizi rahmetle anıyoruz", "Rahmetle anıyoruz", 1],
        ["07-15", "🇹🇷 15 Temmuz Demokrasi ve Millî Birlik Günü", "", 1],
        ["03-12", "🇹🇷 12 Mart: İstiklal Marşı'nın kabulü ve Mehmet Akif Ersoy'u anma günü"],
-       ["01-01", "🎉 Yeni yılımız kutlu olsun", "Mutlu yıllar"], ["12-31", "🎄 Yeni yıl yaklaşıyor", "İyi yıllar"],
+       ["01-01", "🎉 Yeni yılımız kutlu olsun", "Güzel günlere"], ["12-31", "🎄 Yeni yıl yaklaşıyor", "Güzel günlere"],
        ["05-01", "🛠️ 1 Mayıs Emek ve Dayanışma Günü"],
        ["11-24", "🍎 24 Kasım Öğretmenler Günü kutlu olsun"], ["03-08", "🌷 8 Mart Dünya Kadınlar Günü kutlu olsun"],
        ["03-14", "🩺 14 Mart Tıp Bayramı kutlu olsun"], ["02-14", "❤️ Bugün Sevgililer Günü"],
