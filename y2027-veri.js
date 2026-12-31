@@ -13,7 +13,7 @@
   function bddk(t, s, no) { return { ad: "BDDK Kurul Kararı (" + s + ")", kurum: "BDDK", t: t, s: s, u: "https://www.bddk.org.tr/Mevzuat/DokumanGetir/" + no }; }
 
   window.Y2027 = {
-    kontrol: "2026-12-27", // Resmî Gazete’nin en son bakılan sayısı
+    kontrol: "2026-12-31", // Resmî Gazete’nin en son bakılan sayısı
 
     // ---------- 1) Asgari ücret ----------
     asgari: {
@@ -82,14 +82,33 @@
     ],
 
     // ---------- 5) Diğer değişiklikler ----------
+    // ek: başka dayanaklar, [[kaynak, bağlantı yazısı], …].
     // k26: 2026 rakamının ayrı kaynağı (değişiklik metni eski rakamı da yazıyorsa gerekmez).
     // g: maas | vergi | arac | banka | gunluk.  y27 null ise kart "Henüz açıklanmadı" olur.
     // Birden çok sınırı olan kalemde y26/y27 yerine tablo: [satır, 2026, 2027]; y27: true yazılır.
     kalem: [
+      { id: "bagli", g: "maas", ik: "🔗", ad: "Asgari ücretle birlikte değişenler", y27: true, baslik: "Tutar (TL)", tablo: [["İşsizlik maaşı, asgari ücretlide", "13.111,72", "17.055,96"], ["İşsizlik maaşı, en çok", "26.223,44", "34.111,91"], ["Genel sağlık sigortası primi, aylık", "1.981,80", "2.577,96"], ["SGK priminin kesildiği en yüksek maaş", "297.270", "386.694"], ["BES’te devlet katkısı, yılda en çok", "79.272", "103.118,40"]],
+        ac: "Hepsi brüt asgari ücrete bağlı; 2027 tutarlarını kurallarına göre biz hesapladık. İşsizlik maaşında damga vergisi düşüldü. Sağlık primi, sigortası olmayıp primini kendi ödeyenler için.",
+        ek: [[{ u: "https://www.iskur.gov.tr/is-arayan/issizlik-sigortasi/issizlik-odenegi/" }, "İşsizlik maaşı kuralı"], [{ u: "https://www.sgk.gov.tr/Content/Post/2e0c9e1a-2cfe-4456-af10-49d3de0c58ba/Prime-Esas-Kazanc-Miktarlari-2026-01-14-10-35-39" }, "SGK sınırları"], [rg("2026-01-07", 33130, "2026/01/20260107-1.pdf", "Cumhurbaşkanı Kararı (10811)"), "BES kararı"]],
+        k27: rg("2026-12-25", 33471, "2026/12/20261225-6-1.pdf", "Asgari Ücret Tespit Komisyonu Kararı") },
       { id: "degerleme", g: "vergi", ik: "📈", ad: "Yeniden değerleme oranı", y26: "%25,49", y27: "%27,83",
         ac: "Vergi, harç ve cezaların çoğunda yeni yıl artışının başlangıç noktası. Bazı kalemlerde Cumhurbaşkanı kararıyla farklı oran uygulanabilir.",
         k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "MTV Genel Tebliği (Seri No: 58), madde 3"),
         k27: rg("2026-11-24", 33440, "2026/11/20261124-3.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)") },
+      { id: "emlak", g: "vergi", ik: "🏠", ad: "Evin ve arsanın vergi değeri", y26: null, y27: "%27,83 artıyor", y27not: "emlak vergisi de aynı oranda",
+        ac: "Vergi değeri artık yeniden değerleme oranının tamamı kadar artıyor; 7566 sayılı Kanun’dan önce yarısı kadar artardı. Vergi belediyeye iki taksitte ödenir.",
+        ek: [[rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-27.pdf", "Emlak Vergisi Kanunu Genel Tebliği (Seri No: 89)"), "Kuralın tebliği"]],
+        k27: rg("2026-11-24", 33440, "2026/11/20261124-3.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)") },
+      { id: "akaryakit", g: "vergi", ik: "⛽", ad: "Akaryakıtta kendiliğinden ÖTV artışı", y26: null, y27: "Yok", y27not: "Ocak-Haziran 2027",
+        ac: "Kanuna göre benzin, motorin ve LPG’nin ÖTV’si ocakta üretici enflasyonu kadar artacaktı; ilk altı ayda bu artış uygulanmayacak. Pompa fiyatı petrol ve kur nedeniyle yine değişebilir.",
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-4.pdf", "Cumhurbaşkanı Kararı (12186)") },
+      { id: "sigara", g: "vergi", ik: "🚬", ad: "Sigaranın ÖTV’si", y27: true, baslik: "4 Ocak’tan itibaren", tablo: [["Fiyat üzerinden alınan", "%42", "%40"], ["20’lik paket başına sabit", "23,74 TL", "28,05 TL"]],
+        ac: "Oran indi, paket başına alınan sabit vergi yükseldi. Enflasyona bağlı otomatik artış ilk altı ayda uygulanmayacak.",
+        k26: rg("2026-07-03", "33299|mükerrer", "2026/07/20260703M1-2.pdf", "Cumhurbaşkanı Kararı (11489)"),
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-3.pdf", "Cumhurbaşkanı Kararı (12185)") },
+      { id: "dijital", g: "vergi", ik: "📱", ad: "Dijital hizmet vergisi", y26: "%5", y27: "%2,5",
+        ac: "İnternet reklamı, uygulama ve dijital içerik satışı gibi hizmetlerden büyük dijital şirketlerin ödediği vergi yarıya iniyor.",
+        k27: rg("2025-12-25", 33118, "2025/12/20251225-21.pdf", "Cumhurbaşkanı Kararı (10767)") },
       { id: "dogum", g: "maas", ik: "👶", ad: "Doğum yardımı, ikinci çocuk", y26: "1.880 TL", y26not: "Aralık 2026", y27: "2.000 TL", y27not: "aylık, Ocak’tan itibaren",
         ac: "İkinci çocuk için her ay ödenen tutar iki adımda yükseldi.",
         k27: rg("2026-12-24", 33470, "2026/12/20261224-15.pdf", "Cumhurbaşkanı Kararı (12143)") },
@@ -110,10 +129,19 @@
       { id: "buyukkredi", g: "banka", ik: "📑", ad: "Büyük kredilerde belge ve not sınırı", y27: true, baslik: "Firmanın bankalardaki toplam riski (TL)", tablo: [["Denetimli mali tablo ve ek belgeler", "200 milyon", "600 milyon"], ["Kredi derecelendirme notu", "750 milyon", "2 milyar"]],
         ac: "Kredi verilirken bu belgelerin zorunlu olduğu sınırlar yükseldi; istenen kredi de toplam riske eklenir. Kurul başka karar almazsa tutarlar her yıl yeniden değerleme oranında artacak.",
         k27: bddk("2026-12-30", 11630, 1380) },
+      { id: "esnaf", g: "banka", ik: "🧰", ad: "Halkbank’ın destekli esnaf kredisi", y26: null, y27: "En az %33’ü", y27not: "faturayla satıcıya ya da nakde kapalı ticari karta",
+        ac: "Hazine faiz destekli işletme kredisinde 2027 boyunca geçerli. Krediden alınan ücret ve komisyonların toplamı da kredinin yüzde 2’sini aşamaz.",
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-10.pdf", "Cumhurbaşkanı Kararı (12192)") },
       { id: "trafik", g: "arac", ik: "🛡️", ad: "Trafik sigortası, araç başına maddi teminat", y26: "400.000 TL", y27: "550.000 TL",
         ac: "Kişi başına sağlık ve sakatlanma-ölüm teminatları da ayrı ayrı 3,6 milyondan 5 milyon TL’ye çıktı.",
         k26: rg("2025-12-27", 33120, "2025/12/20251227-10.htm", "SEDDK Yönetmeliği"),
         k27: rg("2026-12-15", 33461, "2026/12/20261215-2.htm", "SEDDK Yönetmeliği") },
+      { id: "moped", g: "arac", ik: "🛵", ad: "Motorlu bisiklete trafik sigortası", y26: "Aranmıyor", y27: "Zorunlu",
+        ac: "Motoru 50 cm³’ü, elektriklisi 4 kW’ı geçmeyen araçları işleten sorumluluğunun dışında tutan istisna kalktı; motosiklet gibi zorunlu sigortaya giriyorlar. İstisna artık elektrikli skuter için.",
+        k27: rg("2026-02-27", 33181, "2026/02/20260227-0.htm", "7574 sayılı Kanun, madde 28 ve 35") },
+      { id: "kiralama", g: "arac", ik: "🔑", ad: "Araç kiralarken depozito", y26: null, y27: "En çok 3 günlük kira", y27not: "1-6 günlük kiralamada; 7-29 günde en çok 7 günlük",
+        ac: "Depozito 7 gün içinde geri verilir. Teslimden 24 saat öncesine kadar iptal ücretsiz, 1 saate kadar gecikmeden bedel alınmaz, çek ve senet istenemez.",
+        k27: rg("2026-08-15", 33341, "2026/08/20260815-1.htm", "Ticaret Bakanlığı Yönetmeliği") },
       { id: "plaka", g: "arac", ik: "🔢", ad: "Araç plakaları", y26: "Karekodsuz", y27: "Karekodlu",
         ac: "1 Ocak’tan sonra basılan plakalarda karekod ve seri numarası olacak. Eski plakan geçerli; yeniden basım gerektiren bir işlem olmadıkça değiştirmen gerekmiyor.",
         k27: rg("2026-12-11", 33457, "2026/12/20261211-9.htm", "Karayolları Trafik Yönetmeliği değişikliği") },
@@ -124,6 +152,17 @@
         ac: "Bu tutarın altındaki tüketici uyuşmazlıklarında mahkemeye değil, hakem heyetine başvurulur.",
         k26: rg("2025-12-23", 33116, "2025/12/20251223-5.htm", "Ticaret Bakanlığı Tebliği"),
         k27: rg("2026-12-25", 33471, "2026/12/20261225-8.htm", "Ticaret Bakanlığı Tebliği") },
+      { id: "elektrik", g: "gunluk", ik: "💡", ad: "Evde destekli elektrik sınırı", y26: "4.000 kWh", y26not: "yılda", y27: "3.000 kWh", y27not: "yılda, ayda ortalama 250",
+        ac: "Bir yılda bundan çok elektrik kullanan ev, devlet desteği içermeyen daha yüksek tarifeden ödüyor.",
+        k26: rg("2025-10-31", 33063, "2025/10/20251031-8.pdf", "EPDK Kurul Kararı (13912)"),
+        k27: rg("2026-10-31", 33416, "2026/10/20261031-9.pdf", "EPDK Kurul Kararı (15005)") },
+      { id: "serbest", g: "gunluk", ik: "🔌", ad: "Elektrik şirketini seçebilme sınırı", y26: "500 kWh", y26not: "yılda", y27: "300 kWh", y27not: "yılda",
+        ac: "Yılda bu kadar elektrik kullanan abone, tedarikçisini kendisi seçip ikili anlaşma yapabilir.",
+        k26: rg("2025-12-23", 33116, "2025/12/20251223-9.pdf", "EPDK Kurul Kararı (14039)"),
+        k27: rg("2026-12-27", 33473, "2026/12/20261227-4.pdf", "EPDK Kurul Kararı (15162)") },
+      { id: "kasa", g: "gunluk", ik: "🧾", ad: "Yazar kasadan fatura", y26: "Bilgi fişi", y27: "e-Arşiv Fatura",
+        ac: "Faturalı alışverişte kasadan çıkan bilgi fişi artık kâğıt fatura yerine geçmiyor; izinli yazar kasalar doğrudan e-Arşiv Fatura kesebilecek. Faturasız alışverişteki olağan kasa fişi sürüyor.",
+        k27: rg("2026-11-24", 33440, "2026/11/20261124-2.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 598)") },
       { id: "poset", g: "gunluk", ik: "🛍️", ad: "Plastik poşet geri kazanım payı", y26: "107 kuruş", y27: "130 kuruş",
         ac: "Satış noktalarının poşet başına ödediği pay.",
         k26: rg("2025-12-30", 33123, "2025/12/20251230-6.htm", "Çevre Bakanlığı Tebliği (2026/1)"),
@@ -150,13 +189,27 @@
         k: bddk("2026-12-17", 11618, 1362) },
       { id: "limit", g: "banka", ik: "📏", ad: "Kart limitini gelire uydurma", once: "1 Ocak 2027", onceNot: "bütün limitlerin gelire uydurulacağı son gün", simdi: "Kaldırıldı", simdiNot: "kullanılmayan limiti azaltma kuralıyla birlikte",
         ac: "Banka başına 400.000 TL’ye kadar yeni kart ve limit artışı taleplerinde bankalar 1 Temmuz 2027’ye kadar eski uygulamayı sürdürebilir. Gelir bilgisini doğrulayacak veri paylaşım sistemi de o güne kadar kurulacak.",
-        kOnce: bddk("2026-01-29", 11367, 1326), k: bddk("2026-12-24", 11628, 1364) }
+        kOnce: bddk("2026-01-29", 11367, 1326), k: bddk("2026-12-24", 11628, 1364) },
+      { id: "raporveri", g: "banka", ik: "📤", ad: "Ekspertiz raporunun Tapu’ya bildirilmesi", simdi: "7 gün içinde", simdiNot: "uyum için 6 ay süre var",
+        ac: "Bankalar ve rapor yaptıran öteki kuruluşlar, gayrimenkul değerleme raporundaki verileri Tapu ve Kadastro’ya elektronik ortamda gönderecek. Süre bir kez 6 ay uzatılabilir.",
+        k: rg("2026-12-30", 33476, "2026/12/20261230-1.htm", "Taşınmaz değerleme verileri yönetmeliği") },
+      { id: "vergiborcu", g: "vergi", ik: "🗂️", ad: "Vergi borcunu taksitlendirme", simdi: "72 aya kadar", simdiNot: "son başvuru 5 Şubat 2027",
+        ac: "Vadesi 30 Kasım 2026’ya kadar geçmiş borçlar için, yıllık yüzde 18 faizle. KDV’de en çok 36 ay. 10 milyon TL’ye kadar teminat istenmiyor. ÖTV, BSMV ve 2026 geçici vergisi girmiyor.",
+        k: rg("2026-12-03", 33449, "2026/12/20261203-4.htm", "Tahsilat Genel Tebliği (Seri: B, Sıra No: 21)") },
+      { id: "istirak", g: "vergi", ik: "🏢", ad: "Şirketin ortaklık payı satışında istisna", once: "%50", onceNot: "kazancın vergiden ayrı tutulan kısmı", simdi: "%0", simdiNot: "31 Aralık 2026’dan itibaren",
+        ac: "Şirketler, en az iki yıl elde tuttuğu ortaklık payını satınca kazancın yarısı için kurumlar vergisi ödemiyordu. Artık kazancın tamamı vergiye giriyor.",
+        kOnce: rg("2024-11-27", 32735, "2024/11/20241127-24.pdf", "Cumhurbaşkanı Kararı (9160)"), k: rg("2026-12-31", 33477, "2026/12/20261231-6.pdf", "Cumhurbaşkanı Kararı (12188)") },
+      { id: "sermaye", g: "vergi", ik: "🏛️", ad: "Şirket sermayesini yükseltme süresi", once: "31 Aralık 2026", simdi: "31 Aralık 2027",
+        ac: "Sermayesi anonim şirkette 250.000, limitet şirkette 50.000 TL’nin altında kalanlara bir yıl daha verildi. Süresinde yükseltmeyen şirket dağılmış sayılıyor.",
+        k: rg("2026-10-17", 33403, "2026/10/20261017-12.htm", "Ticaret Bakanlığı Tebliği") }
     ],
 
     // ---------- 7) Mevduat stopajı: değişmedi, bu yüzden sayaca girmez ----------
     // Sayfa oranı hesapp.js içindeki STOPAJ satırından da okur; orada değişirse burada da kendiliğinden değişir.
     // Yeni karar çıkınca oran, k ve yeni alanlarını güncelle (yeni: true olunca kartta "Değişti" yazar).
-    stopaj: { oran: [17.5, 15, 10], yeni: false, k: rg("2025-07-09", 32951, "2025/07/20250709-6.pdf", "Cumhurbaşkanı Kararı (10041)") },
+    stopaj: { oran: [17.5, 15, 10], yeni: false, k: rg("2025-07-09", 32951, "2025/07/20250709-6.pdf", "Cumhurbaşkanı Kararı (10041)"),
+      // Oranı değiştirmeyen ama karıştırılan karar: kartta tek cümleyle anılır
+      not: "31 Aralık’taki karar yalnızca Hazine kâğıtlarının süresini 2027 sonuna uzattı, mevduata dokunmadı.", kNot: rg("2026-12-31", 33477, "2026/12/20261231-5.pdf", "Cumhurbaşkanı Kararı (12187)") },
 
     // ---------- 8) Sırada ne var? ----------
     sirada: [
@@ -164,7 +217,9 @@
       { t: "2027-01-04", ad: "Aralık enflasyonu", ac: "Memur ve emekli zammı ile kira artışındaki ortalama belli olur." },
       { t: "2027-01-21", ad: "TCMB faiz kararı", ac: "Yılın ilk Para Politikası Kurulu toplantısı." },
       { t: "2027-02-01", ad: "MTV birinci taksit için son gün", ac: "31 Ocak pazara geldiği için süre pazartesiye uzar." },
+      { t: "2027-02-05", ad: "Vergi borcunu taksitlendirmede son başvuru", ac: "72 aya kadar taksit için. İlk taksit de şubatta ödenir." },
       { t: "2027-03-17", ad: "Borç yapılandırmada son başvuru", ac: "Kart ve ihtiyaç kredisi borcunu 48 aya kadar yapılandırmak için tanınan 3 aylık süre dolar." },
+      { t: "2027-05-31", ad: "Emlak vergisinde birinci taksit için son gün", ac: "Birinci taksit mart, nisan ve mayısta; ikincisi kasımda ödenir." },
       { t: "2027-07-01", ad: "Kart limitinde yeni dönem", ac: "Gelir bilgisini doğrulayacak veri paylaşım sistemi için son gün. Banka başına 400.000 TL’ye kadar tanınan kolaylık da biter." }
     ],
 

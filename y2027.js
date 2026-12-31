@@ -133,7 +133,7 @@
     return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="' + (k.y27 ? "ok" : "bek") + '"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span>" + esc(k.ad) + "</h3></div>" +
       (k.tablo ? tablo(k, "2026", "2027") : '<div class="gec' + (k.y26 ? "" : " tek") + '">' + (k.y26 ? '<div class="es"><small>2026</small><b>' + esc(k.y26) + b + "</b>" + (k.y26not ? "<span>" + esc(k.y26not) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
       (k.y27 ? '<div class="yn"><small>2027</small><b>' + esc(k.y27) + b + "</b>" + (k.y27not ? "<span>" + esc(k.y27not) + "</span>" : "") + "</div>" : '<div class="yn yok"><small>2027</small><b>' + YOK + "</b></div>") + "</div>") +
-      '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kural ? " " + bag(k.kural, "Yeni yöntemin tebliği") : "") + (k.k26 ? " " + bag(k.k26, "2026 kaynağı") : "") + "</p>" + muhur(k.k27) + "</div></article>";
+      '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kural ? " " + bag(k.kural, "Yeni yöntemin tebliği") : "") + (k.k26 ? " " + bag(k.k26, "2026 kaynağı") : "") + (k.ek || []).map(function (e) { return " " + bag(e[0], e[1]); }).join("") + "</p>" + muhur(k.k27) + "</div></article>";
   }).join("");
 
   // ---------- Yıl bitmeden değişenler ----------
@@ -152,7 +152,7 @@
     function ciz(oran, yeni, k) {
       kutu.innerHTML = '<div class="kb"><h3><span aria-hidden="true">🧾</span>Mevduat stopajı</h3><span class="dr ' + (yeni ? "ok" : "ayni") + '">' + (yeni ? "Değişti" : "Şimdilik aynı") + "</span></div>" +
         '<div class="uclu">' + oran.map(function (o, i) { return "<div><small>" + VADE[i] + "</small><b>%" + String(o).replace(".", ",") + "</b></div>"; }).join("") + "</div>" +
-        '<div class="alt2"><p class="not">Vadeli hesabın faizinden kesilen vergi, TL hesapta vadeye göre. ' + (yeni ? "Yeni karar çıktı, oranlar güncellendi." : "2027 için yeni bir oran açıklanmadı. Karar çıkarsa bu kart da değişir.") + "</p>" + (k ? muhur(k) : "") + "</div>" + git(["banka.html#mev", "Mevduatının net getirisini hesapla"]);
+        '<div class="alt2"><p class="not">Vadeli hesabın faizinden kesilen vergi, TL hesapta vadeye göre. ' + (yeni ? "Yeni karar çıktı, oranlar güncellendi." : "2027 için yeni bir oran açıklanmadı. " + (s.not ? esc(s.not) + " " + bag(s.kNot, "O karar") : "Karar çıkarsa bu kart da değişir.")) + "</p>" + (k ? muhur(k) : "") + "</div>" + git(["banka.html#mev", "Mevduatının net getirisini hesapla"]);
     }
     ciz(s.oran, s.yeni, s.k);
     // Hesaplamalar sayfasındaki oran değişmişse onu göster: yalnızca aynı sitedeki dosyadan sayı okunur, kod çalıştırılmaz

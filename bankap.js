@@ -92,7 +92,7 @@ function yearFrac(start, days) {
   return { f, leapDays };
 }
 // Ek faiz / bilanço / PPK
-let PPK = { last: { date: "2026-10-22", rate: 36, lend: 39, borrow: 34.5 }, meetings: ["2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10"] };
+let PPK = { last: { date: "2026-12-10", rate: 36, lend: 39, borrow: 34.5 }, meetings: ["2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16"] };
 Ortak.json("data/ppk.json").then((j) => { PPK = j; calcMev(); }).catch(() => {});
 const fdt = (d) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 const fdtw = (d) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
@@ -884,8 +884,10 @@ const YON_IZLE = {
     (g.bankacilik || []).forEach((x) => parca.push(typeof x === "string" ? x : [x.baslik, x.aciklama, x.ozet].join(" ")));
     (g.bolumler || []).forEach((b) => (b.maddeler || []).forEach((m) => parca.push([m.baslik, m.aciklama].join(" "))));
     parca.push(g.ozet);
-    const metin = norm(parca.join(" · "));
+    const L = parca.map(norm);
     for (const [id, kl] of Object.entries(YON_IZLE)) {
+      // Geçici 67 kararı yalnızca Hazine kâğıtlarıyla ilgiliyse mevduatı etkilemez, uyarı çıkmaz (31.12.2026, Karar 12187)
+      const metin = (id === "m_yon" ? L.filter((t) => t.includes("mevduat") || !/hazine bono|devlet tahvil|kira sertifika|12187/.test(t)) : L).join(" · ");
       const k = kl.find((x) => metin.includes(x));
       if (k && !(bul[id] && bul[id].d > d)) bul[id] = { d, k };
     }
