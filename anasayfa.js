@@ -772,6 +772,10 @@ try {
   if (MATEM) dizi.unshift(["anma", "Cumhuriyetimizin ve Türkiye İş Bankası'nın Kurucusu Ulu Önder <b>Mustafa Kemal Atatürk</b>'ü, tarifsiz bir özlem, derin bir saygı ve sonsuz minnetle anıyoruz. <b class=\"yil\">1881 – ∞</b>", "", "anma"]);
   // PPK satırı (TCMB faiz kararı) varsa en başa gelir; ana sayfadaki PPK betiği Kayan.ppk(...) ile verir
   let ppk = null;
+  // 31 Aralık 2026: yılbaşı döneminde alt şeritte yalnızca "2027’de ne değişti?" geçer, dokununca sayfa doğrudan açılır (üst şeritte SON DAKİKA gelince kayboluyordu).
+  // Son günü (15 Ocak 2027) geçince eski satırlar ve PPK kendiliğinden döner. Matemde uygulanmaz.
+  const TEK = !MATEM && bugunTR <= "2027-01-15" ? ["2027.html", "🗓️ <b>2027’de ne değişti?</b> Asgari ücret, vergi, kredi, kart ve EFT kuralları resmî kaynağıyla tek sayfada <b class=\"gir\">Sayfayı aç</b>"] : null;
+  if (TEK) { kutu.href = TEK[0]; kutu.setAttribute("aria-label", "2027’de ne değişti? Sayfayı aç"); }
   // Matemde siyah şeritte yalnızca anma yazısı geçer; haber satırları (ÖNEMLİ duyurular, COP31, PPK) en üstteki şeride taşınır.
   // 23 Kasım 2026: "ust" işaretli satırlar her gün en üstteki GÜNDEM şeridinde geçer (YENİ satırları varsa arkalarına eklenir; SON DAKİKA hepsinin önüne geçer).
   let ustSon = "";
@@ -794,9 +798,10 @@ try {
     if (!k.dataset.ppkDinle) { k.dataset.ppkDinle = 1; s2.addEventListener("click", (e) => { if (e.target.closest("[data-ppk]")) { e.preventDefault(); ppk && ppk.tap && ppk.tap(); } const a = e.target.closest("a[data-g]"); if (a && window.Rapor) Rapor.bolum("gundem-" + a.dataset.g); }); }
   }
   function ciz() {
-    const tek = (ppk && !MATEM ? `<span class="kyOge ppk" data-h="ppk">${ppk.html}</span>` : "") +
+    const tek = TEK ? `<span class="kyOge" data-h="${TEK[0]}">${TEK[1]}</span>`.repeat(4) : (ppk && !MATEM ? `<span class="kyOge ppk" data-h="ppk">${ppk.html}</span>` : "") +
       dizi.filter((d) => (!d[2] || bugunTR <= d[2]) && (!MATEM || d[3] === "anma") && d[3] !== "ust").map(([h, x, , k]) => `<span class="kyOge${x === CAGRI[1] ? " son" : ""}${k ? " " + k : ""}" data-h="${h}">${x}</span>`).join("");
     ustSerit();
+    if (TEK && ser.childElementCount) return; // tek satır sabit: üst şerit yenilenince baştan başlamasın
     ser.innerHTML = tek + tek; // iki kopya: kesintisiz döngü
     kutu.hidden = false;
     requestAnimationFrame(() => { const w = ser.scrollWidth / 2; ser.style.setProperty("--sure", Math.max(25, Math.round(w / 55)) + "s"); });
@@ -842,6 +847,7 @@ try {
   kutu.addEventListener("click", (e) => {
     e.preventDefault();
     if (MATEM) { const o = e.target.closest(".kyOge"); if (o && o.dataset.h !== "anma") git(o.dataset.h); return; }
+    if (TEK) { git(TEK[0]); return; } // tek satır: liste açmadan sayfaya gider
     const gor = new Set(), L = [];
     ser.querySelectorAll(".kyOge").forEach((o) => { const k = o.dataset.h + "|" + o.innerHTML; if (gor.has(k)) return; gor.add(k); L.push({ html: o.innerHTML, sinif: o.className, run: () => git(o.dataset.h) }); });
     if (window.SeritListe && L.length) { window.Rapor && Rapor.bolum("kayan-liste"); SeritListe.ac("Kayan yazıda neler var", L); }
@@ -857,6 +863,7 @@ try {
     if (/^https:\/\/globeeawards\.com\//.test(h)) { window.Rapor && Rapor.bolum("kayan-globee"); window.open(h, "_blank", "noopener"); return; } // Globee kazananlar listesi
     if (/^https:\/\/www\.isbank\.com\.tr\//.test(h)) { window.Rapor && Rapor.bolum("kayan-isbank-duyuru"); window.open(h, "_blank", "noopener"); return; } // İş Bankası'nın kendi duyurusu
     if (h === "cop31.html") { window.Rapor && Rapor.bolum("kayan-cop31"); location.href = h; return; }
+    if (h === "2027.html") { window.Rapor && Rapor.bolum("kayan-2027"); location.href = h; return; }
     if (h.includes(".html")) { window.Rapor && Rapor.bolum(h.includes("kurum") ? "kayan-kurum" : "kayan-gazete-yakinda"); location.href = h; return; }
     window.Rapor && Rapor.bolum("kayan-" + h); location.href = "isbank.html#" + h;
   }
@@ -988,7 +995,6 @@ try {
 (function () {
   const GUN = 5;
   const YENI = [
-    ["🗓️", "2027’de ne değişti?", "asgari ücret, vergi, MTV ve harçlar resmî kaynağıyla", "2027.html", "2026-12-27"],
     ["💼", "Maaş Hesabı", "Hesaplamalar'da: brütten nete, netten brüte; 2026 ile 2027 yan yana", "hesap.html#maas", "2026-12-23"],
     ["🛡️", "Siber Nabız", "KVKK veri ihlali duyuruları ve günün siber güvenlik haberleri", "siber.html", "2026-12-16"],
     ["🏢", "Ticari Kazanç Hesabı", "Bankacılık'ta: bakiyeni ve oranı yaz, gecelik getiriyi gör", "banka.html#tkh", "2026-11-18"],
