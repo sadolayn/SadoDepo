@@ -573,10 +573,11 @@ let kkManual = false;
 // kmh: nakit çekim ve kredili mevduat hesabı (Ek Hesap) [akdi, gecikme]. Tarihi gelen dönem kendiliğinden geçerli olur.
 // 1.12.2026 satırı TCMB'de 24.11.2026'da ilan edildi (referans oran %3,11 → %2,94).
 // mx: Maximum oranlarının maximum.com.tr'de bu dönemin oranlarıyla aynı görüldüğü tarih (yalnızca doğrulandıysa yazılır).
+// 1.1.2027: maximum.com.tr aynı oranları yeni dilimlerle (40.000 / 200.000 TL) gösteriyor; TCMB'nin 1/1/2027 satırıyla aynı.
 // 1.12.2026: maximum.com.tr › Faiz ve Ücretler sayfasında alışveriş %3,08 / %3,58 / %4,08 ve nakit çekme %4,08 (BSMV ve KKDF hariç) görüldü; TCMB'nin 1/12/2026 satırıyla aynı.
 const TCMB_KK = [
   { bas: "2026-01-01", d: [[3.25, 3.55], [3.75, 4.05], [4.25, 4.55]], kmh: [4.25, 4.55], mx: "1 Kasım 2026" },
-  { bas: "2026-12-01", d: [[3.08, 3.38], [3.58, 3.88], [4.08, 4.38]], kmh: [4.08, 4.38], mx: "1 Aralık 2026" },
+  { bas: "2026-12-01", d: [[3.08, 3.38], [3.58, 3.88], [4.08, 4.38]], kmh: [4.08, 4.38], mx: "1 Ocak 2027" },
 ];
 const TCMB_KK_URL = "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Bankacilik+Verileri/Kredi_Karti_Islemlerinde_Uygulanacak_Azami_Faiz_Oranlari";
 // Dönem borcu dilimlerinin sınırları (TL). Tarihi gelen satır kendiliğinden geçerli olur.

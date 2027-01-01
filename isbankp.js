@@ -256,11 +256,10 @@ const ONE = [
   { ic: "🛒", kisa: "Market", ad: "Market alışverişi", re: /market|migros|carrefour|a101|şok|bim|getir/i, rehber: "Market kampanyaları ay başında yenilenebilir; birçok kampanyada katılım gerekebilir." },
   { ic: "📱", kisa: "Elektronik", ad: "Elektronik & teknoloji", re: /mediamarkt|samsung|apple|teknosa|vatan|elektronik|telefon|bilgisayar/i, rehber: "Telefon, bilgisayar ve beyaz eşyada MaxiPuan ve taksit fırsatları sık gelir; büyük alışverişten önce buraya bak.", tum: "https://www.maximum.com.tr/kampanyalar/elektronik-kampanyalari", tumAd: "Elektronik kampanyaları" },
   { ic: "🎓", kisa: "Eğitim", ad: "Eğitim · özel okul & dershane", re: /eğitim|egitim|okul|dershane|kurs|üniversite/i, sezon: [7, 8, 9, 0, 1],
-    sonra: "Özel okul ödemelerinde İş Bankası dönem dönem taksit kampanyaları yapıyor; güncel olanlar aşağıda listelenir. Hangi okulların dâhil olduğu kampanya sayfasındaki listede yazar.",
-    rehber: "Eğitim ödemelerinde ilave taksit: Aralık 2026 kampanyasında Maximum anlaşmalı seçili eğitim kurumlarında Maximum özellikli kredi kartlarıyla yapılan 2–9 taksitli işlemlere <b>3 ilave taksit</b> ekleniyor (1–31 Aralık 2026). İlave taksit, işlem sırasında POS'ta kurum tarafından seçilmelidir. Kurum listesi, geçerli kartlar ve koşullar kampanya sayfasında.", link: "https://www.isbank.com.tr/kampanyalar/egitim-odemelerinize-ilave-taksit-firsati", bitis: "2026-12-31" },
-  { ic: "🇹🇷", kisa: "TROY", ad: "TROY özellikli kartlar", re: /\btroy\b(?!\s*apple)/i, sonra: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir.", rehber: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler var: örneğin D&R'da 1.000 TL ve üzeri alışverişe <b>200 TL indirim</b>, toplamda 1.000 TL'ye kadar (25 Kasım – 31 Aralık 2026). Kapsam dışı mağazalar ve koşullar kampanya sayfasında.", link: "https://www.maximum.com.tr/kampanyalar/is-bankasi-troy-kartina-drcomtr-ve-dr-mobilde-indirim-firsati", bitis: "2026-12-31" },
-  { ic: "🎂", kisa: "25. yıl", ad: "Maximum 25. yıla özel", re: /25\.?\s?yıl/i, rehber: "Maximum 2026'da 25. yaşını kutluyor. Yıl boyunca \"25. yıla özel\" MaxiPuan, indirim ve taksit kampanyaları çıkıyor; yenileri listeye eklendikçe burada görünür." },
-  { ic: "🖤", kisa: "Black", ad: "Black'e özel", re: /black/i, rehber: "İş Black ve Maximiles Black sahiplerine özel ayrıcalıklar: ücretsiz para transferi, vadeli hesapta ek faiz, otopark, otel ve lounge indirimleri.", black: true },
+    rehber: "Özel okul ödemelerinde İş Bankası dönem dönem taksit kampanyaları yapıyor; güncel olanlar aşağıda listelenir. Hangi okulların dâhil olduğu kampanya sayfasındaki listede yazar." },
+  { ic: "🇹🇷", kisa: "TROY", ad: "TROY özellikli kartlar", re: /\btroy\b(?!\s*apple)/i, sonra: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler düzenli olarak çıkıyor; güncel olanlar aşağıda listelenir.", rehber: "TROY, Türkiye'nin yerli kart ödeme sistemi. TROY logolu İş Bankası kredi kartı, Bankamatik ve MaxiPara kartlarına özel indirimler var: örneğin TROY logolu Maximum, Maximiles ya da Bankamatik kartıyla farklı günlerde yapılan 1.500 TL ve üzeri restoran ödemelerine toplamda <b>800 TL'ye varan MaxiPuan</b> (2 Aralık 2026 – 4 Ocak 2027). Katılım gerekir; kapsam dışı kartlar ve koşullar kampanya sayfasında.", link: "https://www.maximum.com.tr/kampanyalar/troy-logolu-kartlar-ile-restoran-odemelerinde-maxipuan-firsati", bitis: "2027-01-04" },
+  { ic: "🎂", kisa: "25. yıl", ad: "Maximum 25. yıla özel", re: /25\.?\s?yıl/i, rehber: "Maximum 2026'da 25. yaşını kutladı. \"25. yıla özel\" bir kampanya listede olduğu sürece burada görünür." },
+  { ic: "🖤", kisa: "Black", ad: "Black'e özel", re: /black/i, rehber: "İş Black ve Maximiles Black sahiplerine özel ayrıcalıklar: vadeli hesapta ek faiz, indirimli Ek Hesap faizi, otopark, otel ve lounge indirimleri.", black: true },
   { ic: "⛽", kisa: "Akaryakıt", ad: "Akaryakıt & yol", re: /shell|opet|bp|akaryakıt|hgs|ogs|otopark/i, rehber: "Akaryakıt ve HGS kampanyaları sık sık çıkabilir; HGS talimatını kartına bağlayınca ödeme unutulmaz." },
   { ic: "✈️", kisa: "Seyahat", ad: "Seyahat & tatil", re: /ets|tatil|otel|uçak|bilet|tur|pazarama tatil/i, rehber: "Uçak bileti ve otelde peşin fiyatına taksit ve MaxiPuan fırsatları yaz ve bayram dönemlerinden önce artabilir.", tum: "https://www.maximum.com.tr/kampanyalar/seyahat-kampanyalari", tumAd: "Seyahat kampanyaları" },
   { ic: "🏥", kisa: "Sağlık", ad: "Sağlık · hastane, doktor, diş", re: /sağlık|saglik|hastane|doktor|hekim|eczane|diş|klinik|optik|göz/i, rehber: "Hastane, doktor muayenesi, diş ve göz kliniği gibi <b>peşin sağlık harcamalarında</b> Maximum dönem dönem faizsiz taksit kampanyası yapıyor (ör. \"Peşin sağlık harcamalarınızda 2 ay faizsiz taksitlendirme\"). Güncel olanlar aşağıda listelenir; koşullar kampanya sayfasında." },
@@ -275,12 +274,12 @@ function oneHtml() {
   const m = new Date().getMonth();
   const order = ONE.slice().sort((a, b) => ((b.sezon || []).includes(m) ? 1 : 0) - ((a.sezon || []).includes(m) ? 1 : 0));
   const match = (g) => camps.filter((c) => g.re.test(c.baslik + " " + c.ozet)).length + (g.black && blk && blk.ayricaliklar ? Math.min(6, blk.ayricaliklar.length) : 0);
-  const tiles = `<div class="otiles">${order.map((g, i) => { const n = match(g), hot = (g.sezon || []).includes(m) && (!g.bitis || daysLeft(g.bitis) > 0);
+  const tiles = `<div class="otiles">${order.map((g, i) => { const n = match(g), hot = n > 0 && (g.sezon || []).includes(m) && (!g.bitis || daysLeft(g.bitis) > 0); // kampanya yokken "TAM ZAMANI" denmez
       return `<button type="button" class="ot${hot ? " hot" : ""}" data-go="one${i}"><i>${g.ic}</i><span>${g.kisa || g.ad}</span>${n ? `<em>${n}</em>` : ""}</button>`; }).join("")}
     <button type="button" class="ot pay" data-tur="📲 Kartsız öde"><i>📲</i><span>Kartsız öde</span>${Date.now() < new Date("2026-11-03T00:00:00+03:00") ? '<em class="y">YENİ</em>' : ""}</button></div>`;
   return `<div class="ohead">⭐ Öne çıkanlar<span>Başlığa dokun, o bölüme git · kampanya satırına dokun, resmî sayfası açılır</span></div>` + tiles + order.map((g, i) => {
-    const L = camps.filter((c) => g.re.test(c.baslik + " " + c.ozet)).concat(g.black && blk && blk.ayricaliklar ? blk.ayricaliklar.slice(0, 6).map((k) => ({ baslik: k.baslik, bitis: k.bitis || "2026-12-31" })) : []);
-    const hot = (g.sezon || []).includes(m) && (!g.bitis || daysLeft(g.bitis) > 0);
+    const L = camps.filter((c) => g.re.test(c.baslik + " " + c.ozet)).concat(g.black && blk && blk.ayricaliklar ? blk.ayricaliklar.slice(0, 6).map((k) => ({ baslik: k.baslik, bitis: k.bitis || "2027-12-31" })) : []);
+    const hot = L.length > 0 && (g.sezon || []).includes(m) && (!g.bitis || daysLeft(g.bitis) > 0);
     return `<div class="ocard${hot ? " hot" : ""}" id="one${i}"><div class="oh"><i>${g.ic}</i><b>${g.ad}</b>${hot ? '<span class="newtag">TAM ZAMANI</span>' : ""}<em>${L.length ? L.length + " kampanya" : ""}</em></div>
       <p>${g.bitis && daysLeft(g.bitis) <= 0 ? g.sonra : g.rehber}${g.bitis && daysLeft(g.bitis) > 0 ? ` <b style="color:#ffb27a">${daysLeft(g.bitis) <= 1 ? "Son gün." : `Son ${sonN(daysLeft(g.bitis))} gün.`}</b>` : ""}</p>
       ${L.map((c) => { const t = `<span>${esc(c.baslik)}${c.url ? '&nbsp;<i class="oarr">↗</i>' : ""}</span><small>${daysLeft(c.bitis) <= 3 ? "🔥 " : ""}${trGun(c.bitis, "short")}</small>`;
@@ -300,9 +299,9 @@ const ODE = [
   { ic: "🅿️", ad: "İşPay", k: "İşPay", alt: "Online, kart bilgisi yok", p: "İnternet alışverişinde ödeme adımında İşPay'i seçersin; kart bilgisi girmeden kredi kartı, MaxiPuan, havale, Taksitli Ek Hesap ya da Anında Alışveriş Kredisi ile ödersin.", n: "Alışveriş sitesinin ödeme sayfasında \"İşPay\" seçeneğine dokun, İş Bankası ile onayla.", u: "https://www.isbank.com.tr/bankamizi-taniyin/is-bankasi-odeme-deneyimini-ispay-ile-tek-platformda-topladi", ua: "isbank.com.tr" },
 ];
 // Kartsız ödemeye kampanyalar (resmî sayfalardan doğrulandı; yollar: hangi ödeme yollarında geçerli)
-const ODE_K = [ // 1 Aralık 2026: mobil temassız/karekod 600 TL (Ekim) ve Shell (15 Kasım) bitti, yeni dönem yok; ETS İşPay 1–31 Aralık 2026 için yenilendi
-  { ic: "✈️", ad: "ETS'de İşPay ile 1.000 TL'ye varan ek MaxiPuan", tl: 1000, od: "Tek seferde 45.000 TL+ → 350 TL · 70.000 TL+ → 700 TL · 120.000 TL+ → <b>1.000 TL</b>", yollar: ["🅿️"], bas: "2026-12-01", bitis: "2026-12-31",
-    not: "Önce İşCep / Maximum Mobil › Kampanyalar › <b>KATIL</b>. Etstur sitesinde ödeme adımında <b>İşPay</b>'i seç ya da İşCep › Hayatım › Seyahatim › Etstur'dan öde. Kampanyadan bir kez yararlanılır; ayrıntı kampanya sayfasında.", u: "https://www.isbank.com.tr/kampanyalar/etsde-iscep-seyahatime-ozel-ek-maxipuan-firsati" },
+const ODE_K = [ // 1 Ocak 2027: ETS İşPay (31 Aralık 2026) bitti, yeni dönem görülmedi; mobil temassız/karekod 1 Aralık 2026 – 4 Ocak 2027 için yenilendi
+  { ic: "📲", ad: "Mobil temassız, saat ve TR Karekod ile 630 TL'ye varan MaxiPuan", tl: 630, od: "Farklı günlerde tek seferde 1.500 TL+ her ödeme → 30 TL · ilk kez verilen dijital slip talimatı → ek 30 TL · toplam en fazla <b>630 TL</b>", yollar: ["📱", "⌚", "🔳"], bas: "2026-12-01", bitis: "2027-01-04",
+    not: "Önce İşCep / Maximum Mobil › Kampanyalar › <b>KATIL</b>. Günde bir ödeme sayılır; mobil temassız yalnızca Android telefonlarda geçerlidir, kartın kendisiyle yapılan temassız ödeme kampanyaya girmez. Geçerli kartlar ve koşullar kampanya sayfasında.", u: "https://www.maximum.com.tr/kampanyalar/mobil-temassiz-ve-tr-karekod-odemelerinize-maxipuan-firsati" },
 ];
 const kGun = (k) => daysLeft(k.bitis);
 // Ödeme yolu kutucukları menünün altındaki yapışkan alt başlık kutusunda durur: dokununca sayfa kayar ama kutucuklar kaybolmaz
@@ -375,7 +374,7 @@ function isplusHtml() {
       <p>ℹ️ ${esc(J.dahil_degil)}</p>
     </details>`;
 }
-// Black Ek Hesap indirimli oranları (isbank.com.tr kampanya sayfası; ayrıcalığın bitişi 31.12.2026). 2.12.2026: TCMB'nin KMH azami faizi
+// Black Ek Hesap indirimli oranları (isbank.com.tr kampanya sayfası; ayrıcalığın bitişi 31.12.2027). 2.12.2026: TCMB'nin KMH azami faizi
 // 1.12.2026'da %4,08'e inince banka oranları yeniledi (%4,15 / %4,10 → %3,98 / %3,93). Azami faiz yeniden düşer de oranlar tavanın üstünde
 // kalırsa son: "YYYY-AA-GG" (son geçerli gün) ve eski: [mevcut v] eklenir; o tarihten sonra hücre bankanın sayfasına bağlanır.
 const EK_BLACK = { v: ["%3,98", "%3,93"], u: "https://www.isbank.com.tr/kampanyalar/is-black-ek-hesap-faiz-oraninda-indirim-ayricaligi" };
@@ -393,14 +392,13 @@ function blackHtml() {
       <table class="bt"><thead><tr><th></th><th>Black</th><th class="p">Black Plus</th></tr></thead><tbody>
         <tr><td>💰 Maksimum Vadeli Hesap'ta ek faiz</td><td>+%1</td><td class="p">+%3</td></tr>
         <tr><td>➕ Ek Hesap faiz oranı</td>${ekBlackHucre()}</tr>
-        <tr><td>🌍 Yurt dışı para transferi</td><td>–</td><td class="p">ayda ilk 2 ücretsiz<small style="display:block;font-weight:500;font-size:10.5px;opacity:.75">25.000 TL'ye kadar · muhabir masrafı hariç</small></td></tr>
-        <tr><td>🔐 Kiralık kasa depozitosu</td><td>–</td><td class="p">alınmaz</td></tr>
+        <tr><td>🌍 Yurt dışı para transferi</td><td>–</td><td class="p">ayda ilk 2 ücretsiz<small style="display:block;font-weight:500;font-size:10.5px;opacity:.75">aylık 70.000 TL'ye kadar · muhabir masrafı hariç</small></td></tr>
         <tr><td>📈 İş Portföy uzman görüşmesi</td><td>–</td><td class="p">3 ayda bir</td></tr>
       </tbody></table>
       <div class="bcom"><b>Diğer ayrıcalıklardan</b>
-        <span>💸 İşCep ve İnternet Şubesi'nden sınırsız ücretsiz havale/EFT/FAST</span><span>🏧 Yurt içi ATM'lerden ücretsiz para çekme</span><span>👤 Kişiye özel temsilci</span><span>☎️ Çözüm Merkezi'nde öncelik</span>
-        <span>💱 İŞ'te FX ile döviz-altın-gümüş</span><span>📰 Günlük piyasa ve aylık fon bülteni</span><span>✈️ Bilet.com'da uçuş ve transfer indirimi</span><span>🎭 Kültür-sanat harcamalarında indirim (Black %20, Black Plus %50; üst sınırlı)</span>
-        <span>🛡️ Anadolu Sigorta'da İşCep'e özel indirimler</span><span>🏖️ Girişte ücret alınmayan İş Black BES planı</span></div>
+        <span>🏧 Yurt içi Bankamatik'lerden ücretsiz para çekme</span><span>👤 Kişiye özel bankacı</span><span>☎️ Çözüm Merkezi'nde öncelik</span>
+        <span>💱 İŞ'te FX uygulaması</span><span>📰 Günlük piyasa bülteni ve İş Black Yatırım Gündemi</span><span>🎭 Kültür-sanat harcamalarında indirim (Black %20, Black Plus %50; üst sınırlı)</span>
+        <span>🤖 Seçili yapay zekâ platformu harcamalarında indirim</span><span>👗 Seçili giyim mağazalarında indirim (Black Plus)</span></div>
       <p>Kademe, İş Bankası'ndaki güncel ya da aylık ortalama varlığa göre belirlenir; koşullar bankanın sayfasında.</p>
       <a href="https://www.isbank.com.tr/is-black" target="_blank" rel="noopener">İş Black ayrıcalıklarının tamamı ↗</a>
     </div>
@@ -414,10 +412,11 @@ function blackHtml() {
         <li>🌍 Bilet ve konaklama kartla ödenirse yurt dışı seyahat sigortası (limitler kart sayfasında)</li>
         <li>🧭 Seyahat, restoran ve etkinlik için bilgi-organizasyon servisi</li>
       </ul>
-      <div class="lounge"><b>Lounge indirimi (İş Bankası'ndaki varlığa göre)</b>
-        <div><span>4–8 milyon TL</span><em>İGA & Sabiha Gökçen %50</em></div>
-        <div><span>8 milyon TL+</span><em>%100'e varan + 1 misafir</em></div>
-        <div><span>Tüm Maximiles</span><em>Esenboğa, İzmir, Bodrum TAV %50</em></div></div>
+      <div class="lounge"><b>Lounge indirimi</b>
+        <div><span>İGA · varlık 5–10 milyon TL</span><em>%50, 1 misafirle</em></div>
+        <div><span>İGA · varlık 10 milyon TL+</span><em>%100, 1 misafirle</em></div>
+        <div><span>Sabiha Gökçen</span><em>%50</em></div></div>
+      <p>İGA (İstanbul Havalimanı) indirimi ayda 1 kez kullanılır ve 31 Mart 2027'ye, Sabiha Gökçen indirimi 16 Nisan 2027'ye kadar geçerlidir. Diğer havalimanları ve koşullar bankanın sayfasında.</p>
       <p>Asgari kart limiti, yıllık kart ücreti ve güncel koşullar için bankanın sayfasına bak.</p>
       <a href="https://www.isbank.com.tr/maximiles-black" target="_blank" rel="noopener">Maximiles Black sayfası ↗</a>
     </div>
@@ -444,7 +443,7 @@ function renderBankaKamp() {
   const K = bkSec ? K0.filter((c) => c.ad === bkSec) : K0;
   const sabit = `<div class="bkhero"><b>🎁 Bankacılık kampanyaları</b><span>Kartla harcama dışındaki fırsatlar: maaş, emeklilik, kredi, sigorta, para transferi ve fatura.</span></div>
     <div class="bkgrid">
-      <div class="bkc"><i>💸</i><b>Havale · EFT · FAST</b><span>İşCep ve İnternet Şubesi'nden 7/24 FAST ile anında para gönder. İş Black müşterilerine İşCep ve İnternet Şubesi'nden havale, EFT ve FAST ücretsiz.</span></div>
+      <div class="bkc"><i>💸</i><b>Havale · EFT · FAST</b><span>İşCep ve İnternet Şubesi'nden 7/24 FAST ile anında para gönder.</span></div>
       <div class="bkc"><i>💰</i><b>Maksimum Vadeli Hesap</b><span>Birikimine vadeli faiz; İş Black'te +%1, Black Plus'ta +%3 ek faiz.</span></div>
     </div>`;
   $("list").innerHTML = (bkSec ? "" : sabit) + K.map((c) => `<div class="bkcat">
@@ -1941,7 +1940,7 @@ function ppkSatir(d) {
   return { d, ppk: 1, t: "TCMB faiz kararı (PPK)", a: "Saat 14:00'te açıklanır · kredi ve mevduat faizlerini etkiler", c: "#5aa9f0" };
 }
 // Kesin tarihler KAP/TCMB duyurularından; "tahmini" olanlar geçen yılın takvimine göre
-const PPK = ["2026-10-22", "2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10"];
+const PPK = ["2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16"]; // tcmb.gov.tr › PPK 2027
 const TK_FIX = [
   { d: "2027-02-05", t: "2026 yılı finansalları", a: "Tahmini: 2026'da 6 Şubat'ta açıklanmıştı", c: "#e0a24f", est: 1, ay: 1 },
   { d: "2027-03-31", t: "Olağan genel kurul", a: "2026'da 31 Mart'ta İstanbul'da yapıldı", c: "#b48cff", est: 1, ay: 1 },
@@ -2197,7 +2196,7 @@ function renderList() {
   if (cat === "Kampanya") return renderBankaKamp();
   if (cat === "Black") {
     const fd = (d) => new Date(d + "T12:00:00").toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
-    $("upd").innerHTML = `🔄 Ayrıcalıklar her gün kontrol edilir, değişiklik olursa burada güncellenir${blk ? ` · son kontrol <b>${fd(blk.kontrol)}</b>` : ""}<br>Ayrıcalıklar <b>31.12.2026</b>'ya kadar geçerli`;
+    $("upd").innerHTML = `🔄 Ayrıcalıklar her gün kontrol edilir, değişiklik olursa burada güncellenir${blk ? ` · son kontrol <b>${fd(blk.kontrol)}</b>` : ""}<br>İş Black ayrıcalıkları <b>31.12.2027</b>'ye kadar geçerli`;
     if (ayr === "plus") $("upd").innerHTML = `🔄 İş Plus koşulları haftada bir isbank.com.tr ile karşılaştırılır${ipl ? ` · son kontrol <b>${fd(ipl.kontrol)}</b>` : ""}`;
     $("list").innerHTML = ayrSecHtml() + (ayr === "plus" ? isplusHtml() : blackHtml());
     $("list").querySelectorAll("[data-ayr]").forEach((b) => (b.onclick = () => { ayr = b.dataset.ayr; try { localStorage.setItem("isbankAyr", ayr); } catch (e) {} renderList(); }));

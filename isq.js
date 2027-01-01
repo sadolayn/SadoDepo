@@ -94,10 +94,11 @@ const ISQ_KAYNAK = {
   ets: ["İş Bankası · ETS uçak bileti kampanyası", "https://www.isbank.com.tr/kampanyalar/maximum-ile-yurtici-ucak-biletlerinde-taksit-firsati-etsde"],
   diji: ["İş Bankası · DijiKolay", "https://www.isbank.com.tr/bankamizi-taniyin/is-bankasindan-ticari-hayati-kolaylastiran-cozum-dijikolay"],
   kazanc: ["İş Bankası · Ticari Kazanç Hesabı", "https://www.isbank.com.tr/kazanc-hesap-ticari"],
-  ilave: ["Maximum · İlave MaxiPuan kampanyası", "https://www.maximum.com.tr/kampanyalar/maximum-mobilden-katilanlara-ilave-maxipuan"],
-  po: ["Maximum · Petrol Ofisi kampanyası", "https://www.maximum.com.tr/kampanyalar/petrol-ofisinde-maxipuan-firsati"],
-  goodyear: ["İş Bankası · Goodyear kampanyası", "https://www.isbank.com.tr/kampanyalar/goodyearda-maxipuan-firsati"],
   zara: ["İş Bankası · Zara taksit kampanyası", "https://www.isbank.com.tr/kampanyalar/zara-magazalarinda-taksit-firsati"],
+  prime: ["Maximum · Amazon Prime kampanyası", "https://www.maximum.com.tr/kampanyalar/12-aya-varan-amazon-prime-uyeligi"],
+  euroleague: ["Maximum · EuroLeague bileti kampanyası", "https://www.maximum.com.tr/kampanyalar/euroleague-mac-biletlerine-passoda-indirim-firsati"],
+  uniq: ["Maximum · Maximum Uniq BKM kampanyası", "https://www.maximum.com.tr/kampanyalar/maximum-uniq-bkm-etkinliklerinde-maximum-karta-yuzde-10-geri-kazanin"],
+  emirates: ["Maximum · Emirates kampanyası", "https://www.maximum.com.tr/kampanyalar/is-bankasi-visa-logolu-bireysel-kredi-kartlari-ile-emirates-ten-300-usd-ye-varan-indirim-firsati"],
   kadin: ["İş Bankası · Çiftçi Kadın İmece Kart", "https://www.isbank.com.tr/is-ticari/ciftci-kadin-imece-kart"],
   bilim: ["DHA · Bilim Fabrikası haberi", "https://www.dha.com.tr/ekonomi/is-bankasindan-cocuklara-ucretsiz-dijital-ogrenme-platformu-bilim-fabrikasi-2967536"],
   zaman: ["Maximum · Kampanyalar", "https://www.maximum.com.tr/kampanyalar"],
@@ -205,7 +206,6 @@ const ISQ_ALL = [].concat(
     ["Maxi'ye WhatsApp'tan hangi numarayla yazılabilir?", ["0850 724 0 724", "444 0 202", "0850 222 0 600", "WhatsApp'ta yoktur"], 0, "", "Numara, Çözüm Merkezi'ninkiyle aynı: 0850 724 0 724.", "maxi"],
     ["Maxi'de, hazır kredi limitini sohbet ederek kullandıran özelliğin adı nedir?", ["Maxi Kredi Asistanım", "Kredi Sihirbazı", "Hızlı Kredi Robotu", "İşCep Kredi Kutusu"], 0, "", "Tutarı ve vadeyi yazarsın; Maxi taksiti hesaplar ve krediyi sohbet içinde tamamlar.", "maxi"],
     // 27 Kasım 2026: Maxi 8 yaşında (Kasım 2018); kaynak isbank.com.tr/maxi
-    ["Kasım 2026'da Maxi kaç yaşına girdi?", ["5", "6", "8", "10"], 2, "2026-12-31", "Maxi 2018'de devreye girdi; 2026'da 8 yaşına bastı.", "rapor"],
     ["İşCep'teki 'Ödeme İste' ile gönderilen istek onaylanınca para hangi sistemle anında geçer?", ["SWIFT", "EFT", "FAST", "Western Union"], 2, "", "Karşı taraf onayladığı anda para FAST ile hesabına geçer; 7/24 çalışır.", "iste"],
     ["İş Plus seviyeleri hangileridir?", ["Bronz, Gümüş, Altın", "Turkuaz, Mavi, Lacivert", "Klasik, Gold, Platinum", "Yeşil, Sarı, Kırmızı"], 1, "", "İş Plus'ta seviyeler sırasıyla Turkuaz, Mavi ve Lacivert.", "isplus"],
     ["İşCep ana sayfasındaki tutarları tek dokunuşla gizleyen özelliğin adı nedir?", ["Gizli Hesap", "Hassas Mod", "Karanlık Mod", "Kilitli Ekran"], 1, "", "Göz simgesine dokununca Hassas Mod açılır ve tutarlar gizlenir.", "iscep"],
@@ -220,22 +220,22 @@ const ISQ_ALL = [].concat(
     ["Katılım isteyen kampanyalarda İşCep'te KATIL'a basmadan yapılan harcama ne olur?", ["Yine puan kazandırır", "Puan kazandırmaz", "İki kat puan kazandırır", "İptal edilir"], 1, "", "Bu kampanyalarda katılım, harcamanın sayılması için şarttır; çoğunda alışverişten önce KATIL'a basılır.", "zaman"],
   ], "2026-10-21"),
 
-  // --- İş Black ve Maximiles Black (isbank.com.tr/is-black ve kampanyalar/is-black-ayricaliklari, 28 Aralık 2026'da yeniden kontrol edildi) ---
-  // Ayrıcalıkların bitişi bankada 31.12.2026; oran, tutar ve varlık sınırı soran sorular da o gün düşer. Yeni dönem açıklanınca sayfadan bakılıp tarih yenilenir.
+  // --- İş Black ve Maximiles Black (isbank.com.tr/is-black ve kampanyalar/is-black-ayricaliklari, 1 Ocak 2027'de yeniden kontrol edildi) ---
+  // Ayrıcalıkların bitişi bankada 31.12.2027; oran, tutar ve varlık sınırı soran sorular da o gün düşer. Yeni dönem açıklanınca sayfadan bakılıp tarih yenilenir.
   // Kiralık kasa depozitosu sorusu çıkarıldı: banka o ayrıcalığı geçmiş kampanyalara almış.
   K("black", [
-    ["İş Black programına dâhil olmak için İş Bankası'ndaki aylık ortalama varlık en az ne kadar olmalı?", ["250 bin TL", "500 bin TL", "1 milyon TL", "4 milyon TL"], 2, "2026-12-31", "Vadesiz, vadeli ve yatırım hesaplarının toplamı ya da aylık ortalaması en az 1 milyon TL olmalı.", "black"],
-    ["İş Black Plus kademesi için aylık ortalama varlık en az ne kadar olmalı?", ["1 milyon TL", "2 milyon TL", "4 milyon TL", "10 milyon TL"], 2, "2026-12-31", "Black için 1 milyon, Black Plus için 4 milyon TL varlık aranır.", "black"],
+    ["İş Black programına dâhil olmak için İş Bankası'ndaki aylık ortalama varlık en az ne kadar olmalı?", ["250 bin TL", "500 bin TL", "1 milyon TL", "4 milyon TL"], 2, "2027-12-31", "Vadesiz, vadeli ve yatırım hesaplarının toplamı ya da aylık ortalaması en az 1 milyon TL olmalı.", "black"],
+    ["İş Black Plus kademesi için aylık ortalama varlık en az ne kadar olmalı?", ["1 milyon TL", "2 milyon TL", "4 milyon TL", "10 milyon TL"], 2, "2027-12-31", "Black için 1 milyon, Black Plus için 4 milyon TL varlık aranır.", "black"],
     ["İş Black programına nasıl dâhil olunur?", ["Şubeye dilekçeyle başvurulur", "Yıllık üyelik ücreti ödenir", "Varlığa göre kendiliğinden tanımlanır", "Sadece davetle"], 2, "", "Başvuru yok; varlık ölçütünü sağlayınca sistem seni kendiliğinden programa alır.", "black"],
-    ["İş Black müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%0,5", "+%1", "+%2", "+%3"], 1, "2026-12-31", "Black'te ek faiz %1, Black Plus'ta %3.", "blackay"],
-    ["İş Black Plus müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%1", "+%2", "+%3", "+%5"], 2, "2026-12-31", "Black Plus'ta ek faiz %3; 20 milyon TL'nin üstündeki hesaplarda ek faiz verilmiyor.", "blackay"],
-    ["İş Black Plus müşterileri ayda kaç kez ücretsiz yurt dışı para transferi yapabilir?", ["1", "2", "5", "Sınırsız"], 1, "2026-12-31", "Ayda ilk 2 işlem ücretsiz; aracı (muhabir) bankaların masrafı buna dâhil değil.", "swift"],
-    ["İş Black Plus müşterileri İş Portföy uzmanıyla ne sıklıkla görüşebilir?", ["Haftada bir", "Ayda bir", "3 ayda bir", "Yılda bir"], 2, "2026-12-31", "Uygunluk testini yapmış Black Plus müşterileri 3 ayda bir görüşebilir.", "uzman"],
+    ["İş Black müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%0,5", "+%1", "+%2", "+%3"], 1, "2027-12-31", "Black'te ek faiz %1, Black Plus'ta %3.", "blackay"],
+    ["İş Black Plus müşterileri Maksimum Vadeli Hesap'ta ne kadar ek faiz alır?", ["+%1", "+%2", "+%3", "+%5"], 2, "2027-12-31", "Black Plus'ta ek faiz %3; 20 milyon TL'nin üstündeki hesaplarda ek faiz verilmiyor.", "blackay"],
+    ["İş Black Plus müşterileri ayda kaç kez ücretsiz yurt dışı para transferi yapabilir?", ["1", "2", "5", "Sınırsız"], 1, "2027-12-31", "Ayda ilk 2 işlem ücretsiz; aracı (muhabir) bankaların masrafı buna dâhil değil.", "swift"],
+    ["İş Black Plus müşterileri İş Portföy uzmanıyla ne sıklıkla görüşebilir?", ["Haftada bir", "Ayda bir", "3 ayda bir", "Yılda bir"], 2, "2027-12-31", "Uygunluk testini yapmış Black Plus müşterileri 3 ayda bir görüşebilir.", "uzman"],
     ["İş Black ayrıcalıkları İşCep'te hangi menüden görülür?", ["Kampanyalar › Black", "İş Black", "Ayarlar › Üyelik", "Kartlarım"], 1, "", "İşCep'teki İş Black menüsünde ayrıcalıkların ayrıntısı ve kodları bulunur.", "black"],
-    ["İş Black programının Black seviyesinde kültür-sanat harcamalarına yüzde kaç indirim var?", ["%10", "%20", "%30", "%50"], 1, "2026-12-31", "Black'te %20 (en fazla 300 TL), Black Plus'ta %50 (en fazla 500 TL).", "kultur"],
+    ["İş Black programının Black seviyesinde kültür-sanat harcamalarına yüzde kaç indirim var?", ["%10", "%20", "%30", "%50"], 1, "2027-12-31", "Black'te %20 (en fazla 300 TL), Black Plus'ta %50 (en fazla 500 TL).", "kultur"],
     ["Maximiles Black kartta 1 MaxiMil kaç TL değerindedir?", ["0,10 TL", "0,50 TL", "1 TL", "2 TL"], 2, "", "1 MaxiMil 1 TL yerine geçer; kazanılan MaxiMil'ler 2 yıl geçerli.", "mblack"],
-    ["Maximiles Black'te bilet ve konaklama kartla ödenirse yurt dışı seyahat sigortası limiti ne kadardır?", ["5.000 €", "10.000 €", "30.000 €", "100.000 €"], 2, "2026-12-31", "Poliçe 30.000 € teminatla düzenlenir; uçak bileti ve konaklama Maximiles Black'le ödenmiş olmalı.", "mblack2"],
-    ["Maximiles Black sahiplerine havalimanı otopark ödemelerinde yüzde kaça varan indirim var?", ["%10", "%25", "%50", "%100"], 2, "2026-12-31", "Havalimanı otopark ödemelerinde indirim %50'ye kadar çıkıyor.", "mblack"],
+    ["Maximiles Black'te bilet ve konaklama kartla ödenirse yurt dışı seyahat sigortası limiti ne kadardır?", ["5.000 €", "10.000 €", "30.000 €", "100.000 €"], 2, "2027-12-31", "Poliçe 30.000 € teminatla düzenlenir; uçak bileti ve konaklama Maximiles Black'le ödenmiş olmalı.", "mblack2"],
+    ["Maximiles Black sahiplerine havalimanı otopark ödemelerinde yüzde kaça varan indirim var?", ["%10", "%25", "%50", "%100"], 2, "2027-12-31", "Havalimanı otopark ödemelerinde indirim %50'ye kadar çıkıyor.", "mblack"],
   ]),
 
   // --- Bankamatik ve Gişematik ---
@@ -305,15 +305,20 @@ const ISQ_ALL = [].concat(
     ["Ticari Kazanç Hesabı'nda vadesiz hesaptaki para bir ödemeye yetmezse ne olur?", ["İşlem reddedilir", "Vade sonu beklenir", "Eksik tutar Kazanç Hesabı'ndan otomatik aktarılır", "İşlem ertesi iş günü yapılır"], 2, "", "Eksik kalan tutar Kazanç Hesabı'ndan vadesize anında geçer, ödeme aksamaz.", "kazanc"],
   ], "2026-11-18"),
 
+  // --- 2027 kampanyaları (maximum.com.tr kampanya sayfaları, 1 Ocak 2027'de kontrol edildi; bitişte düşer) ---
+  K("kart", [
+    ["12 aya varan Amazon Prime kampanyasında Maximiles kart sahibine kaç aylık üyelik veriliyor?", ["3 ay", "6 ay", "9 ay", "12 ay"], 3, "2027-04-30", "Maximiles, Maximiles Select ve Maximiles Black'te süre 12 ay.", "prime"],
+    ["12 aya varan Amazon Prime kampanyasında Maximum Kart sahibine kaç aylık üyelik veriliyor?", ["3 ay", "6 ay", "9 ay", "12 ay"], 1, "2027-04-30", "Maximum Kart ve Bankamatik Kartı'nda süre 6 ay.", "prime"],
+    ["31 Mayıs 2027'ye kadar Passo'dan alınan EuroLeague maç biletlerinde Maximum Kart'a yüzde kaç indirim var?", ["%5", "%10", "%20", "%50"], 2, "2027-05-31", "İndirim işlem başına %20.", "euroleague"],
+    ["Passo'daki EuroLeague bileti kampanyasında Maximum Kart'la işlem başına en fazla kaç TL indirim kazanılabilir?", ["250 TL", "500 TL", "750 TL", "1.000 TL"], 0, "2027-05-31", "İşlem başına kazanılabilecek indirim 250 TL ile sınırlı.", "euroleague"],
+    ["Maximum Uniq'teki BKM etkinliklerinin biletlerinde Maximum Kart'a yüzde kaç geri kazanım var?", ["%5", "%10", "%20", "%25"], 1, "2027-06-30", "Kampanya 30 Haziran 2027'ye kadar %10 geri kazandırıyor; biletten önce katılmak gerekiyor.", "uniq"],
+    ["BKM etkinliklerinin yapıldığı Maximum Uniq İstanbul'un hangi semtinde?", ["Kadıköy", "Beşiktaş", "Ataşehir", "Maslak"], 3, "2027-06-30", "Kampanya sayfasına göre Maximum Uniq Maslak'ta yer alıyor.", "uniq"],
+    ["31 Mayıs 2027'ye kadar İş Bankası Visa logolu bireysel kredi kartlarıyla Emirates biletlerinde kaç USD'ye varan indirim var?", ["100 USD", "200 USD", "300 USD", "500 USD"], 2, "2027-05-31", "İndirim 300 USD'ye kadar çıkıyor.", "emirates"],
+  ], "2027-01-01"),
+
   // --- Aralık 2026 kampanyaları (maximum.com.tr ve isbank.com.tr kampanya sayfaları, 1 Aralık 2026'da kontrol edildi; bitişte düşer) ---
   K("kart", [
-    ["Aralık 2026'da Maximum Mobil'den katılınan MaxiPuan kampanyalarına yüzde kaç ilave MaxiPuan veriliyor?", ["%5", "%10", "%15", "%25"], 1, "2026-12-31", "Kampanyalara Maximum Mobil'den katılırsan kazandığın puanın %10'u kadar, en fazla 250 TL ek puan gelir.", "ilave"],
-    ["Aralık 2026'daki Maximum Mobil ilave MaxiPuan kampanyasında en fazla kaç TL ilave MaxiPuan kazanılabiliyor?", ["100 TL", "150 TL", "250 TL", "500 TL"], 2, "2026-12-31", "İlave puan %10, üst sınırı 250 TL; 22 Ocak 2027'de yüklenecek.", "ilave"],
-    ["Petrol Ofisi kampanyasında (16 Kasım–31 Aralık 2026) MaxiPuan için tek seferde ya da farklı günlerde yapılan 4. yakıt alışverişi en az kaç TL olmalı?", ["1.000 TL", "1.250 TL", "1.600 TL", "2.000 TL"], 2, "2026-12-31", "Farklı günlerde 1.600 TL ve üzeri 4. yakıt alışverişi 450 TL MaxiPuan kazandırıyor.", "po"],
-    ["Petrol Ofisi kampanyasında (16 Kasım–31 Aralık 2026) toplamda en fazla kaç TL MaxiPuan kazanılabiliyor?", ["550 TL", "450 TL", "350 TL", "1.000 TL"], 0, "2026-12-31", "450 TL'nin üstüne, alışverişlerden birini Araçta Öde ile yaparsan 100 TL daha gelir.", "po"],
-    ["Goodyear kampanyasında (16 Kasım–31 Aralık 2026) tek seferde yapılan 30.000–150.000 TL arası ilk taksitli lastik harcamasına en fazla kaç TL MaxiPuan veriliyor?", ["250 TL", "500 TL", "750 TL", "1.000 TL"], 3, "2026-12-31", "Yetkili satıcıdan 30.000–150.000 TL arası ilk taksitli alışverişe 1.000 TL MaxiPuan; KATIL şart.", "goodyear"],
     ["Ocak 2027 sonuna kadar Zara mağazalarında Maximum Kart'la kaç vade farksız taksit yapılabiliyor?", ["3 taksit", "6 taksit", "9 taksit", "12 taksit"], 1, "2027-01-31", "Kampanya 31 Ocak 2027'ye kadar vade farksız 6 taksit veriyor.", "zara"],
-    ["2026 boyunca Etstur'dan alınan yurt içi uçak biletlerinde Maximum ile peşin fiyatına en fazla kaç taksit yapılabiliyor?", ["6 taksit", "3 taksit", "9 taksit", "12 taksit"], 0, "2026-12-31", "Yurt içi uçak biletinde vade farksız 3 ya da 6 taksit seçilebiliyor.", "ets"],
   ], "2026-12-01"),
 
   // --- Çiftçi Kadın İmece Kart (isbank.com.tr/is-ticari/ciftci-kadin-imece-kart, 22 Ekim 2026'da kontrol edildi) ---
