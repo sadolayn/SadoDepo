@@ -1,8 +1,8 @@
 {
  "tarih": "2026-12-31",
- "sayi": "33477",
- "guncelleme": "2026-12-31T07:03:39+03:00",
- "ozet": "Yılın son gününde yayımlanan 33477 sayılı Resmî Gazete'de vergi ve kredi kararları öne çıkıyor. Devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına uygulanan stopaj düzenlemesinin süresi 31 Aralık 2027'ye uzatıldı. Şirketlerin en az iki tam yıl elde tuttuğu iştirak hisselerinin satış kazancındaki kurumlar vergisi istisnası %50'den %0'a indi. Sigarada ÖTV oranı %40, maktu vergi 20'lik paket başına 28,05 TL olarak belirlendi; akaryakıtta üretici fiyatlarına bağlı otomatik ÖTV artışı Ocak-Haziran 2027'de uygulanmayacak. Hazine destekli tarım kredileri 2029 sonuna kadar uzatıldı, esnaf kredilerinde kesintilere %2 üst sınır getirildi. 100 ve üzeri çalışanı olan iş yerlerine kademeli olarak otomatik şok cihazı bulundurma zorunluluğu geliyor. Danıştay Üyesi Şükran Doğan, Anayasa Mahkemesi üyeliğine seçildi.",
+ "sayi": "33477 + 6 Mükerrer",
+ "guncelleme": "2027-01-01T07:06:23+03:00",
+ "ozet": "Yılın son gününde 33477 sayılı Resmî Gazete ile birlikte altı mükerrer sayı yayımlandı. Ana sayıda devlet tahvili, Hazine bonosu ve kamu kira sertifikalarına ilişkin stopaj düzenlemesi 31 Aralık 2027'ye uzatıldı; şirketlerin en az iki tam yıl elde tuttuğu iştirak hisselerinin satış kazancındaki kurumlar vergisi istisnası %50'den %0'a indi. Sigarada ÖTV yeniden belirlendi, akaryakıtta otomatik ÖTV artışının Ocak-Haziran 2027'de uygulanmaması kararlaştırıldı; 100 ve üzeri çalışanı olan iş yerlerine kademeli otomatik şok cihazı zorunluluğu getirildi. Mükerrer sayılarda 2027 bütçe kanunu, yeni yılın ithalat kuralları ve vergi tebliğleri yer aldı. Gelir vergisinde ilk dilim 190.000 TL'den 240.000 TL'ye, fatura düzenleme sınırı 12.000 TL'den 15.000 TL'ye çıktı; maktu harçlar %27,83 arttı. Filmaşin ile bazı kâğıt ve karton ithalatına üç yıllık korunma önlemi getirildi, BDDK bir faktoring şirketinin faaliyet iznini şirketin talebi üzerine iptal etti. Danıştay Üyesi Şükran Doğan, Anayasa Mahkemesi üyeliğine seçildi.",
  "onemli_atamalar": [
   {
    "kurum": "Anayasa Mahkemesi",
@@ -30,6 +30,16 @@
   {
    "baslik": "BM kararları kapsamındaki mal varlığı dondurma listesinde güncelleme (Karar Sayısı: 12194)",
    "aciklama": "2013/5428 sayılı Bakanlar Kurulu Kararı'na ekli (1) sayılı listede değişiklik yapıldı. Bu tür listeler genel olarak bankalar dâhil yükümlülerce uygulanır."
+  },
+  {
+   "baslik": "Kapital Faktoring'in faaliyet izni iptal edildi (BDDK Kararı: 11631)",
+   "aciklama": "BDDK'nin 30 Aralık 2026 tarihli kararıyla Kapital Faktoring A.Ş.'nin faaliyet izni, şirketin kendi talebi üzerine 6361 sayılı Kanun kapsamında iptal edildi.",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-28.pdf"
+  },
+  {
+   "baslik": "2027 gayrimenkul değerleme asgari ücretleri (SPK kararı)",
+   "aciklama": "Değerleme raporlarının 2027 asgari ücretleri belirlendi; 149 m²'ye kadar konut ve ofiste en düşük ücret 21.450 TL. Konut kredilerinde de değerleme raporu istendiği için bu tutar müşterinin değerleme masrafına yansıyabilir.",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-26.pdf"
   }
  ],
  "vergi": [
@@ -64,9 +74,90 @@
    "yururluk": "1 Ocak 2027",
    "kurumsal": true,
    "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-7.pdf"
+  },
+  {
+   "baslik": "2027 gelir vergisi dilimleri ve istisnalar (Gelir Vergisi Genel Tebliği 337)",
+   "aciklama": "İlk dilim 190.000 TL'den 240.000 TL'ye çıktı. Günlük yemek istisnası 300 TL'den 380 TL'ye, yol istisnası 158 TL'den 200 TL'ye, konut kira geliri istisnası 58.000 TL'den 74.000 TL'ye yükseldi. Binek otomobilde aylık kira gider sınırı 46.000 TL'den 58.000 TL'ye çıktı.",
+   "yururluk": "1 Ocak 2027",
+   "kurumsal": true,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf"
+  },
+  {
+   "baslik": "Fatura ve doğrudan gider sınırı 15.000 TL (Vergi Usul Kanunu Genel Tebliği 602)",
+   "aciklama": "Fatura düzenleme sınırı ile doğrudan gider yazılabilecek demirbaş sınırı 12.000 TL'den 15.000 TL'ye çıktı. Küçük tutarlı şüpheli alacak sınırı 31.000 TL oldu.",
+   "yururluk": "1 Ocak 2027",
+   "kurumsal": true,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-22.pdf"
+  },
+  {
+   "baslik": "e-Arşiv fatura zorunluluğu (Vergi Usul Kanunu Genel Tebliği 603)",
+   "aciklama": "Habere göre basit usul ve işletme hesabı mükellefleri 2027'de vergiler dâhil 5.000 TL'yi aşan faturalarını e-Arşiv olarak düzenleyecek; 1 Ocak 2028'den itibaren tutar sınırı kalkacak.",
+   "yururluk": "1 Ocak 2027; tutar sınırı olmadan 1 Ocak 2028",
+   "kurumsal": true,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-23.pdf"
+  },
+  {
+   "baslik": "Damga vergisinde üst sınır 37.218.933 TL (Damga Vergisi Genel Tebliği 72)",
+   "aciklama": "Her bir kâğıt için alınacak damga vergisinin üst sınırı 2027'de 37.218.933 TL. Maktu tutarlar %27,83 arttı.",
+   "yururluk": "1 Ocak 2027",
+   "kurumsal": true,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-16-1.pdf"
+  },
+  {
+   "baslik": "KDV uygulamasında değişiklikler (KDV Tebliği 59)",
+   "aciklama": "Habere göre KDV iade alt sınırı 209.600 TL oldu. Nükleer enerji santrali yatırımlarına ve ticari plaka satışlarına ilişkin istisnaların uygulama kuralları tebliğe eklendi.",
+   "kurumsal": true,
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-14.pdf"
+  },
+  {
+   "baslik": "2027 harçları: pasaport, ehliyet, telefon kaydı (Harçlar Kanunu Genel Tebliği 100)",
+   "aciklama": "Maktu harçlar %27,83 arttı. Üç yıldan uzun pasaport harcı 13.410,40 TL'den 17.142,50 TL'ye, B sınıfı ehliyet harcı 6.754,60 TL'den 8.634,40 TL'ye, yurt dışından getirilen telefonun kayıt harcı 54.258 TL'den 69.358 TL'ye çıktı.",
+   "yururluk": "1 Ocak 2027",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
+  },
+  {
+   "baslik": "Yurt dışına çıkış harcı 1.590 TL (Tebliğ Seri No: 2)",
+   "aciklama": "Yurt dışına çıkış harcı 2027 için 1.590 TL olarak uygulanacak. Habere göre 2026 tutarıyla önceden yapılan ödemeler 10 Ocak 2027 dâhil geçerli.",
+   "yururluk": "1 Ocak 2027",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-9.pdf"
+  },
+  {
+   "baslik": "Motorlu taşıtlar vergisi 2027 tarifesi (MTV Genel Tebliği 59)",
+   "aciklama": "Tutarlar yeniden değerleme oranında, %27,83 arttı. Haberde verilen örnekte 5.750 TL olan vergi 7.350 TL'ye çıktı.",
+   "yururluk": "1 Ocak 2027",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf"
+  },
+  {
+   "baslik": "Cep telefonunda ve engelli araç istisnasında ÖTV tutarları",
+   "aciklama": "Cep telefonunda asgari maktu ÖTV 456 TL'den 582 TL'ye, engelliler için ÖTV istisnasında araç bedeli üst sınırı 2.873.900 TL'den 3.673.700 TL'ye çıktı.",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-11.pdf"
+  },
+  {
+   "baslik": "Emlak, çevre temizlik, veraset ve özel iletişim vergileri",
+   "aciklama": "2027 emlak vergi değerleri, habere göre 2026 değerleri %27,83 artırılarak hesaplanacak; değerli konut vergisinin eşiği 20.175.000 TL. Mirasta eş ve çocukların her biri için istisna 3.716.191 TL, mobil hat ilk tesisinde özel iletişim vergisi 890 TL.",
+   "yururluk": "1 Ocak 2027"
   }
  ],
  "kurumsal": [
+  {
+   "baslik": "Filmaşin ve bazı kâğıt-karton ithalatında üç yıllık korunma önlemi (Karar Sayıları: 12212, 12213)",
+   "aciklama": "Ton başına ek mali yükümlülük filmaşinde yıllara göre 160, 155 ve 150 dolar; kâğıt ve kartonda 90, 85 ve 80 dolar olacak.",
+   "yururluk": "Filmaşin 7 Ocak 2027, kâğıt ve karton 30 Ocak 2027",
+   "kimi": "Filmaşin, kâğıt ve karton ithalatçıları ile bu ürünleri kullanan sanayiciler",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-3.pdf"
+  },
+  {
+   "baslik": "2027 ithalat rejimi ve ilave gümrük vergisi (Karar Sayıları: 12203, 12204)",
+   "aciklama": "Haberlere göre 157 üründe gümrük vergisi uygulanmaya başlandı ya da mevcut oran artırıldı. Bazı ham madde ve ara mallarında indirim sürüyor, bazı temel tarım ürünlerinde 31 Mart 2027'ye kadar geçici indirim uygulanıyor.",
+   "kimi": "İthalatçılar, sanayiciler ve gümrük müşavirleri",
+   "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-1.pdf"
+  },
+  {
+   "baslik": "İthalat denetimleri ve ürün güvenliği cezaları (4. Mükerrer)",
+   "aciklama": "Haberlere göre ürün güvenliği cezaları %27,83 artarak 77.758 TL ile 5.554.287 TL aralığına çıktı. Kara yolu taşıtlarının gümrük işlemlerinde “Uygunluk Yazısı” aranacak.",
+   "yururluk": "1 Ocak 2027",
+   "kimi": "Oyuncak, tekstil, makine, araç parçası ve benzeri ürünlerin ithalatçıları"
+  },
   {
    "baslik": "100 ve üzeri çalışanı olan iş yerlerine otomatik şok cihazı zorunluluğu",
    "aciklama": "Taşınabilir otomatik şok cihazı bulundurma zorunluluğu 500 ve üzeri çalışanı olan iş yerlerinde 1 Ocak 2027'de, 200-499 çalışanda 1 Ocak 2028'de, 100-199 çalışanda 1 Ocak 2029'da başlıyor. Mevcut acil durum planları bir yıl içinde yenilenecek.",
@@ -90,6 +181,34 @@
   }
  ],
  "bolumler": [
+  {
+   "baslik": "Kanunlar",
+   "maddeler": [
+    {
+     "baslik": "2027 Yılı Merkezi Yönetim Bütçe Kanunu (Kanun No: 7600, 1. Mükerrer)",
+     "aciklama": "Kamu idarelerinin 2027 ödenekleri ve gelir tahminleri kanunlaştı. Genel bütçede gider ile gelir arasındaki fark net borçlanmayla karşılanacak.",
+     "detaylar": [
+      "Genel bütçe ödeneği 27 trilyon 63 milyar 965 milyon 309 bin TL.",
+      "Genel bütçe gelir tahmini 23 trilyon 182 milyar 878 milyon 626 bin TL.",
+      "Özel bütçeli idarelerin ödeneği 2 trilyon 358 milyar 571 milyon 921 bin TL.",
+      "Düzenleyici ve denetleyici kurumların ödeneği 115 milyar 219 milyon 571 bin TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Kamu idareleri"
+    },
+    {
+     "baslik": "2025 Yılı Merkezi Yönetim Kesin Hesap Kanunu (Kanun No: 7601, mükerrer sayı)",
+     "aciklama": "2025 bütçesinin kesinleşen uygulama sonuçlarına ilişkin kanun yayımlandı.",
+     "kimi": "Kamu idareleri"
+    },
+    {
+     "baslik": "Türk Devletleri Teşkilatı Sivil Koruma Mekanizması Anlaşması'nın uygun bulunması (Kanun No: 7602, 5. Mükerrer)",
+     "aciklama": "Türk Devletleri Teşkilatı Sivil Koruma Mekanizmasını kuran anlaşmanın onaylanması uygun bulundu.",
+     "yururluk": "Yayımı tarihinde (31 Aralık 2026)",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-1.pdf"
+    }
+   ]
+  },
   {
    "baslik": "Milletlerarası Andlaşmalar",
    "maddeler": [
@@ -242,6 +361,62 @@
      "yururluk": "1 Ocak 2027",
      "kimi": "Yurt dışında ve KKTC'de görevlendirilen kamu personeli",
      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-14.pdf"
+    },
+    {
+     "baslik": "İthalat Rejimi Kararı ve ilave gümrük vergisi kararında değişiklik (Karar Sayıları: 12203, 12204; 3. Mükerrer)",
+     "aciklama": "Yeni gümrük tarife cetveliyle birlikte 2027'nin gümrük vergisi ve ilave gümrük vergisi listeleri güncellendi. Okunan haberlerde ürün listesi ve oranlar yer almadı.",
+     "detaylar": [
+      "Haberlere göre 157 üründe vergi getirildi ya da oran artırıldı.",
+      "Çanta üretiminde kullanılan kumaş için tarife kontenjanı açıldı.",
+      "Beyaz eşya, enerji depolama ve sağlık sektörünün bazı girdilerinde indirim veya muafiyet var.",
+      "Bazı temel tarım ürünlerindeki geçici indirim 31 Mart 2027'ye kadar geçerli."
+     ],
+     "kimi": "İthalatçılar, sanayiciler ve gümrük müşavirleri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-1.pdf"
+    },
+    {
+     "baslik": "Sanayi ve tarım ürünlerinde tarife kontenjanları (Karar Sayıları: 12205-12209; 3. Mükerrer)",
+     "aciklama": "Bazı sanayi ürünleri ile Ukrayna menşeli bazı sanayi ve tarım ürünlerinin ithalatında tarife kontenjanı açıldı. Kontenjan, belirli miktara kadar indirimli ya da sıfır vergiyle ithalat anlamına gelir.",
+     "detaylar": [
+      "12205, 12206 ve 12207 sayılı kararlar bazı sanayi ürünlerini kapsıyor.",
+      "12208 ve 12209 sayılı kararlar Ukrayna menşeli ürünlere ilişkin.",
+      "Habere göre Türkiye-Ukrayna Serbest Ticaret Anlaşması'ndaki indirimler 1 Ocak 2027'de uygulanmaya başlıyor."
+     ],
+     "kimi": "İthalatçılar ve sanayiciler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-3.pdf"
+    },
+    {
+     "baslik": "Bazı ürünlerin ithalatında ek mali yükümlülük (Karar Sayısı: 12210; 3. Mükerrer)",
+     "aciklama": "Bazı ürünlerin ithalatında ek mali yükümlülük uygulanmasına karar verildi. Okunan haberlerde ürün listesi ve tutarlar yer almadı.",
+     "kimi": "İthalatçılar",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-8.pdf"
+    },
+    {
+     "baslik": "Filmaşin ithalatında korunma önlemi (Karar Sayısı: 12212; 5. Mükerrer)",
+     "aciklama": "Cıvata, somun, tel ve çivi gibi ürünlerin ham maddesi olan filmaşinin ithalatında ek mali yükümlülük üç yıl uygulanacak. Haberlere göre bu, mevcut önlemin uzatılması niteliğinde.",
+     "detaylar": [
+      "Ton başına birinci yıl 160, ikinci yıl 155, üçüncü yıl 150 ABD doları."
+     ],
+     "yururluk": "7 Ocak 2027",
+     "kimi": "Filmaşin ithalatçıları ve metal sanayisi",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-3.pdf"
+    },
+    {
+     "baslik": "Muhtelif kâğıt ve karton ithalatında korunma önlemi (Karar Sayısı: 12213; 5. Mükerrer)",
+     "aciklama": "Kapsamdaki kâğıt ve karton ürünlerinin ithalatında üç yıl süreyle ek mali yükümlülük alınacak.",
+     "detaylar": [
+      "Ton başına birinci yıl 90, ikinci yıl 85, üçüncü yıl 80 ABD doları.",
+      "Habere göre belirli menşeler için tarife kontenjanı açıldı."
+     ],
+     "yururluk": "30 Ocak 2027",
+     "kimi": "Kâğıt ve karton ithalatçıları, ambalaj ve basım sektörü",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-4.pdf"
+    },
+    {
+     "baslik": "Resmî İstatistik Programı 2027-2031 (Karar Sayısı: 12211; 5. Mükerrer)",
+     "aciklama": "Kamu kurumlarının 2027-2031 döneminde üreteceği resmî istatistiklere ilişkin program kabul edildi.",
+     "kimi": "Resmî istatistik üreten kurumlar",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-2.pdf"
     }
    ]
   },
@@ -289,6 +464,46 @@
      "aciklama": "Elektrik dağıtım şirketlerinin mal, hizmet ve yapım işi alımları ile satışlarında uyguladığı kurallarda değişiklik yapıldı. Değişikliğin ayrıntıları okunan haberlerde yer almadı.",
      "yururluk": "Yayımı tarihinde (31 Aralık 2026)",
      "kimi": "Elektrik dağıtım şirketleri ile yüklenici ve tedarikçileri"
+    },
+    {
+     "baslik": "Elektrik Piyasası Dengeleme ve Uzlaştırma Yönetmeliği'nde değişiklik (5. Mükerrer)",
+     "aciklama": "Habere göre gün öncesi ve dengeleme güç piyasalarındaki fiyat sınırları ile dengesizlik hesaplarına ilişkin kurallar güncellendi. Yeni sınırların tutarı okunan haberde yer almadı.",
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Elektrik üretim ve tedarik şirketleri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-5.pdf"
+    },
+    {
+     "baslik": "Esnaf ve sanatkârların kayıt ücreti ve yıllık aidatı (5. Mükerrer)",
+     "aciklama": "Esnaf odalarına ödenecek kayıt ücreti ve yıllık aidatın asgari ücrete bağlı oranları yeniden düzenlendi.",
+     "detaylar": [
+      "Habere göre oran, aylık brüt asgari ücretin büyükşehirlerde %15'i, diğer illerde %12'si.",
+      "Engelli, gazi, dul, yetim ve vergiden muaf esnafta %10."
+     ],
+     "kimi": "Esnaf ve sanatkârlar ile meslek odaları",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-6.pdf"
+    },
+    {
+     "baslik": "Adalet Bakanlığı – Bölge idare, idare ve vergi mahkemelerinde kalem hizmetleri yönetmeliği (6. Mükerrer)",
+     "aciklama": "İdari yargıda müdürlük, duruşma ve evrak işlerinin nasıl yürütüleceğini belirleyen 86 maddelik yeni yönetmelik, 11 Temmuz 2015 tarihli yönetmeliğin yerini aldı.",
+     "detaylar": [
+      "Müdürler kendi görevlerini personele devredemeyecek.",
+      "İş bölümü başkanın onayıyla yapılacak.",
+      "Yürütmenin durdurulması talebi içeren dosyalarda ön büro ilgili daireyi hemen bilgilendirecek.",
+      "UYAP'ta henüz bulunmayan elektronik işlemler, yazılım hazır olunca uygulanacak."
+     ],
+     "yururluk": "Yayımı tarihinde (31 Aralık 2026)",
+     "kimi": "İdari yargı çalışanları, avukatlar ve davacılar",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M6-4.htm"
+    },
+    {
+     "baslik": "Adalet Bakanlığı – Savcılıklar ve ceza mahkemelerinde idari ve yazı işleri yönetmeliği (6. Mükerrer)",
+     "aciklama": "Cumhuriyet başsavcılıkları ile ceza mahkemeleri ve dairelerinin idari işleri ve yazı işlerinin esasları belirlendi.",
+     "detaylar": [
+      "Her mahkeme ve başsavcılıkta bir yazı işleri müdürlüğü bulunacak.",
+      "Bölge adliye ve ağır ceza başsavcılıklarında ayrıca idari işler ve bilgi işlem müdürlükleri yer alacak.",
+      "İşlemlerde UYAP kullanılacak."
+     ],
+     "kimi": "Ceza yargısı çalışanları, avukatlar ve taraflar"
     }
    ]
   },
@@ -340,6 +555,175 @@
      "aciklama": "Tebliğin sağlık kuruluşlarına başvuru işlemlerine ilişkin 1.5.1 numaralı maddesi yeniden düzenlendi. Önceki metne göre farklar okunan kaynakta ayrıntılı yer almadı.",
      "kimi": "Genel sağlık sigortalıları ve sağlık kuruluşları",
      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-23.pdf"
+    },
+    {
+     "baslik": "2027 ithalat tebliğleri (3. Mükerrer)",
+     "aciklama": "Ticaret Bakanlığının 2027'de uygulanacak 24 ithalat tebliği yayımlandı. Tebliğler izin, belge ve kontenjan kurallarını ürün gruplarına göre düzenliyor.",
+     "detaylar": [
+      "Kullanılmış veya yenileştirilmiş eşya, gübre, patlayıcı madde ve ateşli silah, radyoaktif madde ve sivil hava taşıtı ithalatı kapsamda.",
+      "Banknot ve benzeri kıymetli evraka mahsus kâğıtların ithalatı için ayrı tebliğ var (2027/10).",
+      "Askıya alma sistemi, elektronik başvuru yetkilendirmesi ve tarife kontenjanı idaresi de düzenlendi."
+     ],
+     "kimi": "İthalatçılar ve gümrük müşavirleri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M3-9.pdf"
+    },
+    {
+     "baslik": "2027 ithalat denetimi ve ürün güvenliği tebliğleri (4. Mükerrer)",
+     "aciklama": "İthal ürünlerin 2027 denetim koşulları yenilendi. Haberlere göre oyuncak, tıbbi cihaz, tekstil, yapı malzemesi, pil, makine ve araç parçası gibi gruplar denetime tabi.",
+     "detaylar": [
+      "Ürün güvenliği cezaları %27,83 artarak 77.758 TL ile 5.554.287 TL aralığına çıktı.",
+      "Kara yolu taşıtlarının gümrük beyannamesi için “Uygunluk Yazısı” aranacak.",
+      "Bazı elektrikli ve şarj edilebilir hibrit araçlar Sanayi ve Teknoloji Bakanlığının izin belgesine tabi.",
+      "Kimyasal, atık, katı yakıt ve metal hurda ithalatında çevre yönünden denetim yapılacak."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "İthalatçılar"
+    },
+    {
+     "baslik": "Gelir Vergisi Genel Tebliği (Seri No: 337; 5. Mükerrer)",
+     "aciklama": "2027 gelirlerine uygulanacak vergi tarifesi ile istisna ve gider sınırları belirlendi.",
+     "detaylar": [
+      "Oranlar: 240.000 TL'ye kadar %15, 500.000 TL'ye kadar %20, 1.270.000 TL'ye (ücrette 1.900.000 TL'ye) kadar %27, 6.700.000 TL'ye kadar %35, üzeri %40.",
+      "Habere göre önceki sınırlar 190.000, 400.000, 1.000.000 (ücrette 1.500.000) ve 5.300.000 TL idi.",
+      "Günlük yemek istisnası 380 TL, yol istisnası 200 TL, konut kira geliri istisnası 74.000 TL, değer artışı kazancı istisnası 190.000 TL.",
+      "Menkul ve gayrimenkul sermaye iratlarına ilişkin beyanname sınırı 28.000 TL.",
+      "Binek otomobilde aylık kira gider sınırı 58.000 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Çalışanlar, işverenler, ev sahipleri ve mükellefler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-20.pdf"
+    },
+    {
+     "baslik": "Vergi Usul Kanunu Genel Tebliğleri (Sıra No: 602 ve 603; 5. Mükerrer)",
+     "aciklama": "602 sayılı tebliğ 2027'nin fatura, demirbaş ve ceza tutarlarını, 603 sayılı tebliğ elektronik belge kurallarını güncelledi.",
+     "detaylar": [
+      "Fatura düzenleme ve doğrudan gider yazma sınırı 15.000 TL; 2026'da 12.000 TL idi.",
+      "Küçük tutarlı şüpheli alacak sınırı 31.000 TL.",
+      "Haberlere göre fatura ve fiş vermeme cezası ilk tespitte 21.000 TL.",
+      "Basit usul ve işletme hesabı mükelleflerinde e-Arşiv sınırı 2027'de vergiler dâhil 5.000 TL; 1 Ocak 2028'den itibaren tutar sınırı yok."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Şirketler, esnaf ve serbest meslek sahipleri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-22.pdf"
+    },
+    {
+     "baslik": "Damga Vergisi Kanunu Genel Tebliği (Seri No: 72; 5. Mükerrer)",
+     "aciklama": "Maktu damga vergisi tutarları ile asgari ve azami sınırlar %27,83 artırıldı.",
+     "detaylar": [
+      "Her bir kâğıt için üst sınır 37.218.933 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Sözleşme ve benzeri kâğıt düzenleyen kişi ve şirketler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-16-1.pdf"
+    },
+    {
+     "baslik": "KDV Genel Uygulama Tebliği'nde değişiklik (Seri No: 59; 5. Mükerrer)",
+     "aciklama": "Son kanun değişikliklerinin KDV uygulamasına yansıması düzenlendi; bazı istisnaların belge ve iade kuralları açıklandı.",
+     "detaylar": [
+      "Habere göre KDV iade alt sınırı 209.600 TL.",
+      "Savunma sanayisi projelerindeki istisnada, aynı faturadaki tutarın KDV hariç en az 10.000 TL olması aranacak.",
+      "Nükleer enerji santrali yatırımlarında KDV istisnası 1 Ağustos 2026'dan itibaren geçerli.",
+      "Taksi, dolmuş, minibüs ve servis ticari plaka satışları 1 Temmuz 2026'dan itibaren KDV'den istisna.",
+      "Habere göre taksilerde hasılat esaslı %1,5 KDV 1 Ocak 2027'de başlıyor."
+     ],
+     "kimi": "KDV mükellefleri, savunma ve enerji yatırımcıları, taşımacı esnafı",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-14.pdf"
+    },
+    {
+     "baslik": "Harçlar Kanunu Genel Tebliğleri (Seri No: 100 ve 101; 5. Mükerrer)",
+     "aciklama": "Maktu harçlar yeniden değerleme oranında, %27,83 artırıldı. 101 sayılı tebliğ konsolosluk harçlarının hesabını düzenliyor.",
+     "detaylar": [
+      "Üç yıldan uzun pasaport 17.142,50 TL, bir yıllık pasaport 5.244,80 TL.",
+      "B sınıfı ehliyet 8.634,40 TL, A sınıfı ehliyet 2.863,20 TL.",
+      "Yurt dışından getirilen telefonun kaydı 69.358 TL.",
+      "Asliye ve idare mahkemelerinde başvurma harcı 935,70 TL, Anayasa Mahkemesine başvuru 7.700,60 TL.",
+      "Konsolosluk harçlarında habere göre 1 ABD doları 51,68 TL üzerinden hesaplanacak."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Vatandaşlar ve harca tabi işlem yapan şirketler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-18.pdf"
+    },
+    {
+     "baslik": "Değerli kâğıt bedelleri ve yurt dışına çıkış harcı (5. Mükerrer)",
+     "aciklama": "2027'de uygulanacak değerli kâğıt bedelleri ile yurt dışına çıkış harcı belirlendi.",
+     "detaylar": [
+      "Yurt dışına çıkış harcı 1.590 TL.",
+      "Pasaport defter bedeli 1.727 TL.",
+      "Sürücü belgesi kâğıt bedeli 2.160 TL, kimlik kartı değiştirme bedeli 281 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Yurt dışına çıkanlar ve belge yenileyenler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-8.pdf"
+    },
+    {
+     "baslik": "MTV, ÖTV ve özel iletişim vergisi tebliğleri (5. Mükerrer)",
+     "aciklama": "Taşıt, telefon ve iletişim üzerindeki vergilerin 2027 tutarları güncellendi.",
+     "detaylar": [
+      "MTV tutarları %27,83 arttı.",
+      "Cep telefonunda asgari maktu ÖTV 456 TL'den 582 TL'ye çıktı.",
+      "Engelliler için ÖTV istisnasında araç bedeli üst sınırı 2.873.900 TL'den 3.673.700 TL'ye yükseldi.",
+      "Mobil hat ilk tesisinde özel iletişim vergisi 890 TL."
+     ],
+     "kimi": "Araç sahipleri, telefon ve otomotiv sektörü",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-15.pdf"
+    },
+    {
+     "baslik": "Emlak, çevre temizlik ve veraset vergisi tebliğleri (5. Mükerrer)",
+     "aciklama": "Taşınmaz, çevre temizlik ve miras vergilerinin 2027 tutar ve sınırları belirlendi.",
+     "detaylar": [
+      "2027 emlak vergi değerleri, habere göre 2026 değerleri %27,83 artırılarak bulunacak.",
+      "Değerli konut vergisi eşiği 20.175.000 TL.",
+      "Konutta çevre temizlik vergisi metreküp başına büyükşehirlerde 5 TL, diğer belediyelerde 3,80 TL.",
+      "Mirasta altsoy ve eşin her biri için istisna 3.716.191 TL; altsoy yoksa eş için 7.436.951 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Taşınmaz sahipleri, belediyeler ve mirasçılar",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-17.pdf"
+    },
+    {
+     "baslik": "Mali müşavirlik tebliğinde değişiklik (Sıra No: 50; 5. Mükerrer)",
+     "aciklama": "Habere göre asgari tamamlayıcı kurumlar vergisine ilişkin bölümler, yeminli mali müşavirlerin tasdik kapsamından ve rapor düzeninden çıkarıldı.",
+     "yururluk": "Yayımı tarihinde (31 Aralık 2026)",
+     "kimi": "Mali müşavirler ve tam tasdik yaptıran şirketler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-21.pdf"
+    },
+    {
+     "baslik": "Filmaşin ile kâğıt-karton korunma önlemi tebliğleri (No: 2027/1 ve 2027/3; 5. Mükerrer)",
+     "aciklama": "Ticaret Bakanlığı, korunma önlemi kararlarına dayanak soruşturmaların sonuçlarını yayımladı.",
+     "kimi": "Filmaşin, kâğıt ve karton ithalatçıları",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-24.pdf"
+    },
+    {
+     "baslik": "Kamu Sosyal Tesislerine İlişkin Tebliğ (No: 2027-1; 5. Mükerrer)",
+     "aciklama": "Kamu misafirhanesi, kreş ve benzeri tesislerin 2027 asgari ücretleri belirlendi.",
+     "detaylar": [
+      "Habere göre misafirhane asgari ücreti kişi başı gecelik 153 TL.",
+      "Kamu kreşi ve çocuk bakımevi aylık 2.272 TL."
+     ],
+     "kimi": "Kamu çalışanları ve kamu idareleri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-7.pdf"
+    },
+    {
+     "baslik": "TÜRKPATENT 2027 ücret tarifesi (6. Mükerrer)",
+     "aciklama": "Patent, marka, tasarım ve coğrafi işaret işlemlerinin 2027 ücretleri belirlendi. Tutarlara KDV ve varsa harçlar ayrıca eklenecek.",
+     "detaylar": [
+      "e-Devlet'ten patent ve faydalı model başvurusu 102 TL.",
+      "Marka tescil ücreti 2.590,67 TL.",
+      "Tasarım tescil başvurusu 412,33 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Marka, patent ve tasarım sahibi kişi ve şirketler"
+    },
+    {
+     "baslik": "CMK kapsamında görevlendirilen avukatların 2027 ücret tarifesi (6. Mükerrer)",
+     "aciklama": "Ceza yargılamasında zorunlu müdafi ve vekil olarak görevlendirilen avukatlara ödenecek ücretler belirlendi.",
+     "detaylar": [
+      "Soruşturma evresi 5.148 TL.",
+      "Asliye ceza mahkemesi 8.825 TL.",
+      "Ağır ceza mahkemesi 15.834 TL."
+     ],
+     "yururluk": "1 Ocak 2027",
+     "kimi": "Görevlendirilen avukatlar"
     }
    ]
   },
@@ -356,6 +740,39 @@
      "aciklama": "Habere göre elektrik ve doğal gaz piyasaları, sayaç ücretleri ve lisanssız üretime ilişkin kurul kararları yayımlandı. Okunan haberlerde tutarlar yer almadı.",
      "kimi": "Elektrik ve doğal gaz şirketleri ile aboneler",
      "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231-25.pdf"
+    },
+    {
+     "baslik": "BDDK'nin 30 Aralık 2026 tarihli ve 11631 sayılı kararı (5. Mükerrer)",
+     "aciklama": "Kapital Faktoring A.Ş.'nin faaliyet izni, şirketin kendi talebi üzerine iptal edildi.",
+     "detaylar": [
+      "Dayanak: 6361 sayılı Kanun'un 50'nci maddesinin birinci fıkrasının (e) bendi."
+     ],
+     "kimi": "Kapital Faktoring ve ilgililer",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-28.pdf"
+    },
+    {
+     "baslik": "SPK – 2027 Gayrimenkul Değerleme Asgari Ücret Tarifesi (5. Mükerrer)",
+     "aciklama": "Türkiye Değerleme Uzmanları Birliği üyelerinin değerleme hizmetlerinde uygulanacak en düşük ücretler belirlendi.",
+     "detaylar": [
+      "Konut, ofis ve büro: 1-149 m² 21.450 TL, 150-250 m² 22.909 TL, 251-500 m² 26.282 TL.",
+      "Arsa: büyüklüğe göre 29.223-54.756 TL.",
+      "Dükkân ve mağaza gibi yerler: 100 m²'ye kadar 23.334 TL.",
+      "Haberlerde 2026 tutarları yer almadı."
+     ],
+     "kimi": "Değerleme kuruluşları, taşınmaz sahipleri ve değerleme raporu isteyenler",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-26.pdf"
+    },
+    {
+     "baslik": "EPDK'nin 17 Aralık 2026 tarihli ve 15145 sayılı kararı (5. Mükerrer)",
+     "aciklama": "Habere göre karar, akıllı sayaç ve modem alımlarında 31 Aralık 2028'e kadar uygulanacak ihale ve tedarikçi payı kurallarını belirliyor.",
+     "kimi": "Elektrik dağıtım şirketleri ve sayaç üreticileri",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-27.pdf"
+    },
+    {
+     "baslik": "Kamu Gözetimi Kurumunun 28 Aralık 2026 tarihli kararı (5. Mükerrer)",
+     "aciklama": "Habere göre sürdürülebilirlik denetçiliği için geçiş hükmünden yararlanan adaylara tanınan uygulamalı mesleki eğitim muafiyeti 31 Aralık 2027'ye uzatıldı.",
+     "kimi": "Sürdürülebilirlik denetçisi adayları",
+     "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-29.pdf"
     }
    ]
   },
@@ -478,6 +895,86 @@
   {
    "ad": "Enerji Ekonomisi – EPDK kurul kararları",
    "url": "https://www.enerjiekonomisi.com/epdk-15-ayri-kurul-karari-yayinladi-son-resmi-gazete/45885"
+  },
+  {
+   "ad": "Memurlar.net – 3. mükerrer",
+   "url": "https://www.memurlar.net/haber/1189044/resmi-gazete-3-mukerrer-8-karar-ve-24-ithalat-tebligi-yayimlandi.html"
+  },
+  {
+   "ad": "Memurlar.net – 5. mükerrer",
+   "url": "https://www.memurlar.net/haber/1189075/resmi-gazetenin-5-inci-mukerrerinde-cok-sayida-teblig-yer-aldi.html"
+  },
+  {
+   "ad": "Muhasebe News – 5. mükerrer özeti",
+   "url": "https://www.muhasebenews.com/31-aralik-2026-resmi-gazete-ozeti-5-mukerrer/"
+  },
+  {
+   "ad": "AA – 2027 bütçe kanunu",
+   "url": "https://www.aa.com.tr/tr/ekonomi/2027-yili-merkezi-yonetim-butce-kanunu-resmi-gazetede/4176535"
+  },
+  {
+   "ad": "Hukuki Haber – 2027 bütçe kanunu",
+   "url": "https://www.hukukihaber.net/2027-yili-merkezi-yonetim-butce-kanunu"
+  },
+  {
+   "ad": "Haber Global – 2027 vergi ve harç tarifeleri",
+   "url": "https://haberglobal.com/ekonomi/resmi-gazetede-yayimlandi-2027-vergi-ve-harc-tarifeleri-belli-oldu-560726"
+  },
+  {
+   "ad": "Memurlar.net – 2027 harçları",
+   "url": "https://www.memurlar.net/haber/1189078/2027-pasaport-ehliyet-imei-ve-dava-harclari-belli-oldu.html"
+  },
+  {
+   "ad": "MuhasebeTR – Gelir Vergisi Genel Tebliği 337",
+   "url": "https://www.muhasebetr.com/guncelmevzuat/mevzuat_oku.php?mevzuat_id=7308"
+  },
+  {
+   "ad": "MuhasebeTR – Damga Vergisi Genel Tebliği 72",
+   "url": "https://www.muhasebetr.com/guncelmevzuat/mevzuat_oku.php?mevzuat_id=7304"
+  },
+  {
+   "ad": "MuhasebeTR – KDV Tebliği 59",
+   "url": "https://www.muhasebetr.com/guncelmevzuat/mevzuat_oku.php?mevzuat_id=7302"
+  },
+  {
+   "ad": "Evren Özmen – Fatura ve amortisman sınırları (2026 tutarı)",
+   "url": "https://evrenozmen.com.tr/2027-fatura-amortisman-vergi-cezalari-sinirlari"
+  },
+  {
+   "ad": "Haberler.com – İthalat ve ilave gümrük vergisi kararları",
+   "url": "https://www.haberler.com/ekonomi/yeni-ithalat-ve-ilave-gumruk-vergisi-kararlari-20580766-haberi/"
+  },
+  {
+   "ad": "Haberler.com – Filmaşin ve kâğıt-karton korunma önlemi",
+   "url": "https://www.haberler.com/ekonomi/filmasin-ve-kagit-karton-ithalatina-3-yil-sureyle-20580649-haberi/"
+  },
+  {
+   "ad": "Son Dakika – 2027 ithalat denetim tebliğleri",
+   "url": "https://www.sondakika.com/ekonomi/haber-2027-de-ithal-edilecek-urunlerin-denetim-20580328/"
+  },
+  {
+   "ad": "Bloomberg HT – Kapital Faktoring kararı",
+   "url": "https://www.bloomberght.com/bddk-kapital-faktoring-in-faaliyet-iznini-iptal-etti-3799409"
+  },
+  {
+   "ad": "Bloomberg HT – Gayrimenkul değerleme tarifesi",
+   "url": "https://www.bloomberght.com/spk-dan-gayrimenkul-degerleme-ucretlerine-yeni-tarife-3799410"
+  },
+  {
+   "ad": "Bloomberg HT – 2027 patent ücretleri",
+   "url": "https://www.bloomberght.com/patent-basvurularinda-2027-ucretleri-belli-oldu-3799411"
+  },
+  {
+   "ad": "Gazete Memur – Kalem hizmetleri yönetmeliği",
+   "url": "https://gazetememur.com/memurlar/idare-ve-vergi-mahkemelerinde-kalem-yonetmeligi-degisti,FSUXNJx5wEO65wjaB2NBEA"
+  },
+  {
+   "ad": "Hukuki Haber – Ceza yargısı yazı işleri yönetmeliği",
+   "url": "https://www.hukukihaber.net/adli-yargi-ilk-derece-cumhuriyet-bassavciliklari-ve-ceza-mahkemeleri-ile-bolge-adliye-mahkemesi-cumhuriyet-bassavciliklari-ve-ceza-daireleri-idari-ve-yazi-isleri-hizmetlerinin-yurutulmesine-dair-yonetmelik"
+  },
+  {
+   "ad": "İlke TV – CMK ücret tarifesi",
+   "url": "https://ilketv.com.tr/cmk-kapsaminda-gorevlendirilen-avukatlara-yapilacak-2027-yili-odemeleri-belirlendi/"
   }
  ]
 }
