@@ -23,14 +23,13 @@ gez(Y.mtv.y26, Y.mtv.y27, "mtv"); Y.harc.forEach((h) => gez(h.y26, h.y27, h.id))
 Y.ceza.satir.forEach((r) => oran(r[1], r[2], r[0]));
 ["ici", "disi"].forEach((y) => Y.ceza[y].forEach((r, i, L) => { oran(r[2], r[3], y + r[0]); if (i) assert.strictEqual(r[0], L[i - 1][1] + 1, y + ": aralıkta boşluk"); }));
 
-// 4) Fişteki tutarlar kartlarla aynı
-const F = Object.fromEntries(Y.fis.map((f) => [f[0], f]));
-const es = (ad, a, b) => { assert.strictEqual(F[ad][2], a, ad + " 2026"); assert.strictEqual(F[ad][3], b, ad + " 2027"); };
-const satir = (k, i) => [say(kalem(k).tablo[i][1]), say(kalem(k).tablo[i][2])];
-es("Market poşeti", ...satir("poset", 0)); es("Reçete payı", ...satir("muayene", 3)); es("Kimlik kartı", ...satir("kagit", 0));
-es("Mobil EFT", say(kalem("eft").y26.split(" · ")[0]), say(kalem("eft").y27.split(" · ")[0]));
-es("Çıkış harcı", Y.harc[2].y26[0], Y.harc[2].y27[0]); es("B ehliyeti", Y.harc[1].y26[1], Y.harc[1].y27[1]);
-es("Kırmızı ışık", Y.ceza.satir[0][1], Y.ceza.satir[0][2]); es("Telefon kaydı", say(kalem("telefon").y26), say(kalem("telefon").y27));
-assert(kalem("kagit").ac.includes("1.351’den 1.727") && F["Pasaport defteri"][3] === 1727 && Y.harc[0].not.includes("1.727"), "pasaport defteri");
+// 4) Ceza aralıkları ehliyet günleriyle birlikte büyür; hız sınırları küçükten büyüğe
+["ici", "disi"].forEach((y) => { const L = Y.ceza[y]; L.forEach((r, i) => { if (i) assert(r[3] > L[i - 1][3] && r[4] >= L[i - 1][4], y + ": sıra"); }); const S = Y.ceza.sinir[y].map((x) => x[0]); assert.deepStrictEqual(S, [...S].sort((a, b) => a - b), y + ": sınır sırası"); });
+kaynak(Y.ceza.kSinir, "hız sınırları");
 
-console.log("TAMAM: " + id.length + " kart, " + Y.fis.length + " fiş satırı");
+// 5) Menüde her kartın kısa adı var, fazlası yok
+const hepsi = ["asgari", "gelir", "mtv", "harc", "ceza", "stopaj", ...id];
+assert.deepStrictEqual(Object.keys(Y.kisa).sort(), [...hepsi].sort(), "kısa adlar kartlarla aynı değil");
+assert.strictEqual(new Set(Object.values(Y.kisa)).size, hepsi.length, "aynı kısa ad iki kez");
+
+console.log("TAMAM: " + id.length + " kart, " + hepsi.length + " kısa ad");

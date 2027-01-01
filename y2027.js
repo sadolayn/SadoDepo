@@ -133,44 +133,55 @@
   })();
 
   // ---------- Trafik cezaları: hız göstergesi ----------
+  // Kadran gerçek hızı gösterir: önce yoldaki sınır seçilir, sonra gidilen hız. Aşım ve ceza ikisinden çıkar.
   (function () {
-    var c = Y.ceza, kutu = $("ceza"), yer = "ici", asim = 32, EN = 90;
-    function satir() { var L = c[yer]; asim = Math.max(asim, L[0][0]); return L.filter(function (r) { return asim >= r[0] && (r[1] == null || asim <= r[1]); })[0]; }
-    function aci(k) { return -90 + 180 * Math.min(k, EN) / EN; }
-    function nokta(k, r) { var a = Math.PI * (1 - Math.min(k, EN) / EN); return (100 + r * Math.cos(a)).toFixed(1) + " " + (100 - r * Math.sin(a)).toFixed(1); }
-    function yay(a, b, s) { return '<path class="' + s + '" d="M' + nokta(a, 84) + " A84 84 0 0 1 " + nokta(b, 84) + '"/>'; }
+    var c = Y.ceza, kutu = $("ceza"), yer = "ici", sin = 50, hiz = 70, EN = 220, AC = 120;
+    function satir(a) { return c[yer].filter(function (r) { return a >= r[0] && (r[1] == null || a <= r[1]); })[0]; }
+    function aci(k) { return -AC + 2 * AC * Math.min(k, EN) / EN; }
+    function nokta(k, r) { var a = aci(k) * Math.PI / 180; return (110 + r * Math.sin(a)).toFixed(1) + " " + (110 - r * Math.cos(a)).toFixed(1); }
+    function yay(a, b, s) { a = Math.max(0, a); b = Math.min(EN, b); return b <= a ? "" : '<path class="' + s + '" d="M' + nokta(a, 96) + " A96 96 0 " + (aci(b) - aci(a) > 180 ? 1 : 0) + " 1 " + nokta(b, 96) + '"/>'; }
+    function esik(gun) { var r = c[yer].filter(function (x) { return !gun || x[4]; })[0]; return sin + r[0]; }
     function gosterge() {
-      var L = c[yer], g = '<svg viewBox="0 0 200 112" aria-hidden="true">';
-      L.forEach(function (r) { g += yay(r[0] - .2, (r[1] == null ? EN : r[1]) - .6, "d" + (r[4] ? 3 : r[3] > 8000 ? 2 : 1)); });
-      for (var k = 0; k <= EN; k += 10) g += '<path class="c" d="M' + nokta(k, 72) + " L" + nokta(k, k % 30 ? 68 : 64) + '"/>';
-      return g + '<g class="ibre"><path d="M97 100 L100 30 L103 100 Z"/></g><circle cx="100" cy="100" r="7"/></svg>';
+      var g = '<svg viewBox="0 0 220 172" aria-hidden="true">' + yay(0, sin, "d0") + yay(sin, esik(), "dt");
+      c[yer].forEach(function (r) { g += yay(sin + r[0], r[1] == null ? EN : sin + r[1] + .4, "d" + (r[4] ? 3 : r[3] > 8000 ? 2 : 1)); });
+      for (var k = 0; k <= EN; k += 10) g += '<path class="c" d="M' + nokta(k, 86) + " L" + nokta(k, k % 20 ? 82 : 79) + '"/>' + (k % 20 ? "" : '<text class="r" x="' + nokta(k, 67).split(" ")[0] + '" y="' + (+nokta(k, 67).split(" ")[1] + 3).toFixed(1) + '">' + k + "</text>");
+      return g + '<path class="sn" d="M' + nokta(sin, 88) + " L" + nokta(sin, 107) + '"/><g class="ibre"><path d="M106.5 110 L110 46 L113.5 110 Z"/></g><circle cx="110" cy="110" r="7"/><text class="hz" x="110" y="150"></text><text class="kb2" x="110" y="164">km/s</text></svg>';
     }
     function yaz() {
-      var r = satir(), ad = r[1] == null ? r[0] + " km/s ve üzeri" : r[0] + "-" + r[1] + " km/s";
-      kutu.querySelector(".ibre").style.transform = "rotate(" + aci(asim) + "deg)";
-      kutu.querySelector(".asim").innerHTML = "<b>+" + asim + '</b> km/s <small>sınırın üstünde</small>';
-      kutu.querySelector(".hizS").innerHTML = '<div class="es"><small>2026, ' + ad + "</small><b>" + tl(r[2]) + '</b></div><div class="ok" aria-hidden="true"></div><div class="yn"><small>2027, ' + ad + "</small><b>" + tl(r[3]) + "</b><span>" + (r[4] ? "ve ehliyet " + r[4] + " gün geri alınır" : "ehliyet geri alınmıyor") + "</span></div>";
-      var s = kutu.querySelector("input"); s.setAttribute("aria-valuetext", asim + " km/s, 2027 cezası " + tl(r[3]));
+      var a = hiz - sin, r = satir(a), s = kutu.querySelector("input"), sonuc, ustu = "Sınırı <b>" + a + " km/s</b> aştın";
+      kutu.querySelector(".ibre").style.transform = "rotate(" + aci(hiz) + "deg)";
+      kutu.querySelector(".hz").textContent = hiz;
+      kutu.querySelector(".hizO").innerHTML = "<b>" + sin + "</b> sınırında <b>" + hiz + "</b> ile gidersen";
+      if (!r) sonuc = '<div class="yokC"><b>Ceza yok</b><span>' + (a <= 0 ? "Sınırın içindesin." : ustu + " ama ceza " + esik() + " km/s hızda başlıyor.") + "</span></div>";
+      else sonuc = '<p class="asim">' + ustu + "</p>" + '<div class="gec"><div class="es"><small>2026</small><b>' + tl(r[2]) + '</b></div><div class="ok" aria-hidden="true"></div><div class="yn"><small>2027</small><b>' + tl(r[3]) + "</b></div></div>" + '<p class="ehl' + (r[4] ? " var" : "") + '">' + (r[4] ? "Ehliyet " + r[4] + " gün geri alınır" : "Ehliyet geri alınmaz") + "</p>";
+      kutu.querySelector(".hizS").innerHTML = sonuc;
+      s.setAttribute("aria-valuetext", hiz + " km/s, " + (r ? "sınırı " + a + " aşıyor, 2027 cezası " + tl(r[3]) : "ceza yok"));
     }
-    function ciz() {
-      satir();
-      kutu.innerHTML = bas("🚦", "Trafik cezaları", true) +
-        '<div class="ikiK"><div class="hiz"><div class="sec" role="group" aria-label="Yol"><button type="button" data-yer="ici" aria-pressed="' + (yer === "ici") + '">Şehir içi</button><button type="button" data-yer="disi" aria-pressed="' + (yer === "disi") + '">Şehir dışı</button></div>' +
-        '<div class="gos">' + gosterge() + '<p class="asim"></p></div>' +
-        '<label class="kay2"><span>Hız sınırını ne kadar aştın?</span><input type="range" min="' + c[yer][0][0] + '" max="' + EN + '" value="' + asim + '"></label><div class="gec hizS" aria-live="polite"></div></div>' +
-        '<div class="dig"><table><thead><tr><th scope="col">Öteki cezalar</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead><tbody>' + c.satir.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + tl(r[1]) + '</td><td class="n">' + tl(r[2]) + "</td></tr>"; }).join("") + "</tbody></table>" +
-        '<div class="alt2"><p class="not">Bir ay içinde ödersen yüzde 25 indirimli. Kırmızı ışık, telefon, kask ve alkolde ceza tekrarlandıkça büyür. ' + bag(c.k26, "2026 kaynağı") + "</p>" + muhur(c.k27) + "</div></div></div>";
+    function kur() {
+      kutu.querySelectorAll("[data-yer]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.yer === yer); });
+      kutu.querySelector(".lev").innerHTML = c.sinir[yer].map(function (x) { return '<button type="button" data-sin="' + x[0] + '" aria-pressed="' + (x[0] === sin) + '" aria-label="' + x[0] + " km/s, " + esc(x[1]) + '"><b>' + x[0] + "</b><span>" + esc(x[1]) + "</span></button>"; }).join("");
+      kutu.querySelector(".gos").innerHTML = gosterge();
+      var s = kutu.querySelector("input"), o = function (k) { return ((Math.min(k, EN) - 20) / (EN - 20) * 100).toFixed(1) + "%"; };
+      s.style.setProperty("--a", o(esik())); s.style.setProperty("--b", o(esik(1)));
+      kutu.querySelector(".esik").innerHTML = "Bu yolda ceza <b>" + esik() + "</b> km/s hızda başlar, <b>" + esik(1) + "</b> km/s hızda ehliyet de gider.";
       yaz();
     }
-    kutu.addEventListener("input", function (e) { if (e.target.type === "range") { asim = +e.target.value; yaz(); } });
-    kutu.addEventListener("click", function (e) { var b = e.target.closest("[data-yer]"); if (!b) return; yer = b.dataset.yer; ciz(); kutu.querySelector('[data-yer="' + yer + '"]').focus({ preventScroll: true }); });
-    ciz();
+    kutu.innerHTML = bas("🚦", "Trafik cezaları", true) +
+      '<div class="ikiK"><div class="hiz kad"><div class="sec" role="group" aria-label="Yol"><button type="button" data-yer="ici">Şehir içi</button><button type="button" data-yer="disi">Şehir dışı</button></div>' +
+      '<div class="adim"><span id="levB">Yoldaki hız sınırı</span><div class="lev" role="group" aria-labelledby="levB"></div></div>' +
+      '<div class="gos"></div>' +
+      '<label class="kay2"><span>Senin hızın</span><input type="range" min="20" max="' + EN + '" value="' + hiz + '"></label></div>' +
+      '<div class="hiz son"><div class="sonuc"><p class="hizO"></p><div class="hizS" aria-live="polite"></div></div><p class="not esik"></p></div>' +
+      '<div class="dig"><table><thead><tr><th scope="col">Öteki cezalar</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead><tbody>' + c.satir.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + tl(r[1]) + '</td><td class="n">' + tl(r[2]) + "</td></tr>"; }).join("") + "</tbody></table>" +
+      '<div class="alt2"><p class="not">Hız sınırları otomobil için; kamyonet, minibüs ve motosiklette şehir dışında daha düşük. Levha varsa levhadaki sınır geçerli. Otoyolda genel sınır 120, bazı otoyollarda 130 ya da 140. ' + bag(c.kSinir, "Hız sınırları") + " Bir ay içinde ödenen ceza yüzde 25 indirimli. Kırmızı ışık, telefon, kask ve alkolde ceza tekrarlandıkça büyür. " + bag(c.k26, "2026 kaynağı") + "</p>" + muhur(c.k27) + "</div></div></div>";
+    kutu.addEventListener("input", function (e) { if (e.target.type === "range") { hiz = +e.target.value; yaz(); } });
+    kutu.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-yer]"), l = e.target.closest("[data-sin]");
+      if (b && b.dataset.yer !== yer) { yer = b.dataset.yer; sin = yer === "ici" ? 50 : 90; kur(); }
+      if (l) { sin = +l.dataset.sin; kur(); kutu.querySelector('[data-sin="' + sin + '"]').focus({ preventScroll: true }); }
+    });
+    kur();
   })();
-
-  // ---------- Fiyat fişi ----------
-  $("fis").innerHTML = '<div class="fisB"><b>SADOLAYN</b><span>2027 FİYAT FİŞİ</span><small>01.01.2027, TL</small></div><ul>' + Y.fis.map(function (f) {
-    return '<li><a href="#' + f[1] + '"><span class="fa">' + esc(f[0]) + '</span><i aria-hidden="true"></i><s><span class="gz">2026: </span>' + sayi(f[2], f[2] % 1 ? 2 : 0) + '</s><b><span class="gz">2027: </span>' + sayi(f[3], f[3] % 1 ? 2 : 0) + "</b><em>%" + sayi(Math.round((f[3] / f[2] - 1) * 100)) + "</em></a></li>";
-  }).join("") + '</ul><div class="fisA"><p>Satıra dokun, ayrıntısını gör.</p><i class="bar" aria-hidden="true"></i><span>Bilgi paylaştıkça büyür</span></div>';
 
   // ---------- Diğer değişiklikler ----------
   // [konu, simge, başlık, önce görünecek kartlar]
@@ -263,12 +274,27 @@
   var HARF = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "’": "", "'": "" };
   function sade(s) { return s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû’']/g, function (h) { return HARF[h]; }); }
   function uyar(k, s) { return !s || (s === "bek" ? k.dataset.d === "bek" : (" " + k.dataset.g + " ").indexOf(" " + s + " ") >= 0); }
-  var SUZ = [["", "Hepsi"]].concat(GRUP.map(function (g) { return [g[0], g[2]]; }), O.length > kes ? [["bek", "Bekleyenler"]] : []), secili = "", zaman;
-  $("suz").innerHTML = SUZ.map(function (s, i) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (!i) + '">' + s[1] + " <small>" + KART.filter(function (k) { return k.id !== "stopaj" && uyar(k, s[0]); }).length + "</small></button>"; }).join("");
+  var secili = "", zaman, menu = $("suz"), serit = $("serit");
+  // Konu menüsü: her konu bir takvim yaprağı, üstündeki sayı değişiklik sayısı. Dokununca sayfa o konuya iner, içindekiler altta açılır.
+  var KISA = { maas: "Maaş", banka: "Banka", arac: "Araç", vergi: "Vergi", saglik: "Sağlık", gunluk: "Günlük" };
+  function kac(s) { return KART.filter(function (k) { return k.id !== "stopaj" && uyar(k, s); }).length; }
+  menu.innerHTML = '<h2>Konular</h2><div class="yapr">' + GRUP.map(function (g) {
+    return '<button type="button" data-s="' + g[0] + '" aria-pressed="false" aria-label="' + g[2] + ", " + kac(g[0]) + ' değişiklik"><i aria-hidden="true">' + g[1] + "</i><b>" + kac(g[0]) + "</b><span>" + g[2] + "</span></button>";
+  }).join("") + '</div><div class="icin" id="ic" hidden></div><div class="tum"><button type="button" data-s="" aria-pressed="true">Hepsi <b>' + kac("") + "</b></button>" + (O.length > kes ? '<button type="button" data-s="bek" aria-pressed="false">Bekleyen <b>' + kac("bek") + "</b></button>" : "") + "</div>";
+  serit.innerHTML = GRUP.map(function (g) { return '<button type="button" data-s="' + g[0] + '" aria-pressed="false" aria-label="' + g[2] + '"><i aria-hidden="true">' + g[1] + '</i><span class="ks">' + KISA[g[0]] + '</span><span class="uz">' + g[2] + "</span></button>"; }).join("");
+  function icindekiler(s) {
+    var ic = $("ic"), g = GRUP.map(function (x) { return x[0]; }).indexOf(s); ic.hidden = g < 0; if (g < 0) return;
+    // Açılan kutu, dokunulan yaprağın sırasının hemen altına gelir; ucu o yaprağı gösterir
+    var y = menu.querySelector(".yapr"), sut = getComputedStyle(y).gridTemplateColumns.split(" ").length, son = Math.min(GRUP.length, (Math.floor(g / sut) + 1) * sut);
+    y.insertBefore(ic, y.querySelectorAll("button")[son] || null);
+    ic.style.setProperty("--u", ((g % sut) + .5) / sut * 100 + "%");
+    ic.innerHTML = KART.filter(function (k) { return uyar(k, s); }).map(function (k) { return '<a href="#' + k.id + '">' + esc(Y.kisa[k.id] || "") + (k.id === "stopaj" && $("stopaj").querySelector(".ayni") ? ": aynı" : "") + "</a>"; }).join("");
+  }
   function suz(s) {
     secili = s;
     var n = 0, q = sade($("ara").value.trim()).split(/\s+/).filter(Boolean);
-    document.querySelectorAll("#suz button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.s === s ? "true" : "false"); });
+    icindekiler(q.length ? "" : s);
+    document.querySelectorAll("#suz button, #serit button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.s === s ? "true" : "false"); });
     KART.forEach(function (k) {
       var m = q.length ? k._m || (k._m = sade(k.textContent + " " + (k.dataset.ara || ""))) : "";
       var ac = uyar(k, s) && q.every(function (x) { return m.indexOf(x) >= 0; });
@@ -276,16 +302,21 @@
     });
     document.querySelectorAll(".grup").forEach(function (g) { g.hidden = !g.querySelector(".kart:not([hidden])"); });
     document.documentElement.classList.toggle("suzulu", !!(s || q.length));
-    $("fisK").hidden = !!(s || q.length);
     $("bosS").hidden = !!n; $("bosS").textContent = q.length ? "Bu aramaya uyan bir değişiklik bulamadım." : "Bu konuda bekleyen bir şey kalmadı 🎉";
     $("araN").textContent = q.length ? (n ? n + " sonuç" : "Sonuç yok") : "";
   }
-  $("suz").addEventListener("click", function (e) {
+  function sec(e) {
     var b = e.target.closest("button"); if (!b) return;
-    suz(b.dataset.s); b.scrollIntoView({ block: "nearest", inline: "center" });
-    var ust = document.querySelector("main").getBoundingClientRect().top; if (ust < 0) window.scrollBy(0, ust - $("suz").offsetHeight - 8);
-    if (window.Rapor && Rapor.bolum) Rapor.bolum("2027-" + (b.dataset.s || "hepsi"));
-  });
+    var s = b.dataset.s === secili ? "" : b.dataset.s; // seçili konuya yeniden dokununca hepsi gelir
+    $("ara").value = ""; suz(s);
+    if (b.parentNode === serit || menu.getBoundingClientRect().top < 0) menu.scrollIntoView();
+    if (window.Rapor && Rapor.bolum) Rapor.bolum("2027-" + (s || "hepsi"));
+  }
+  menu.addEventListener("click", sec); serit.addEventListener("click", sec);
+  window.addEventListener("resize", function () { clearTimeout(zaman); zaman = setTimeout(function () { icindekiler($("ara").value.trim() ? "" : secili); }, 150); });
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (L) {
+    var x = L[L.length - 1], ac = !x.isIntersecting && x.boundingClientRect.bottom < 1; serit.classList.toggle("ac", ac); serit.inert = !ac;
+  }).observe(menu);
   $("ara").addEventListener("input", function () { clearTimeout(zaman); zaman = setTimeout(function () { suz(secili); }, 120); });
   $("araF").addEventListener("submit", function (e) { e.preventDefault(); suz(secili); $("ara").blur(); });
   // Süzgeç açıkken bir bağlantı gizli karta gidiyorsa önce hepsini aç
@@ -307,7 +338,7 @@
   if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     var G = new IntersectionObserver(function (L) { L.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("geldi"); G.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     document.documentElement.classList.add("canli");
-    document.querySelectorAll("main .kart, #fisK").forEach(function (k) { G.observe(k); });
+    document.querySelectorAll("main .kart").forEach(function (k) { G.observe(k); });
   }
   if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) { ac(h); h.scrollIntoView(); } }
 })();

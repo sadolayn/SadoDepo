@@ -115,6 +115,9 @@
       ici: [[6, 10, 2000, 2556, 0], [11, 15, 4000, 5113, 0], [16, 20, 6000, 7669, 0], [21, 25, 8000, 10226, 0], [26, 35, 12000, 15339, 0], [36, 45, 15000, 19174, 0], [46, 55, 20000, 25566, 30], [56, 65, 25000, 31957, 60], [66, null, 30000, 38349, 90]],
       disi: [[11, 15, 2000, 2556, 0], [16, 20, 4000, 5113, 0], [21, 25, 6000, 7669, 0], [26, 30, 8000, 10226, 0], [31, 40, 12000, 15339, 0], [41, 50, 15000, 19174, 0], [51, 60, 20000, 25566, 30], [61, 70, 25000, 31957, 60], [71, null, 30000, 38349, 90]],
       satir: [["Kırmızı ışıkta geçmek", 5000, 6391], ["Elde telefon", 5000, 6391], ["Emniyet kemeri takmamak", 2500, 3195], ["Motosiklette kask takmamak", 2500, 3195], ["Çocuğu koltuksuz ya da kemersiz taşımak", 5000, 6391], ["Alkollü araç kullanmak, ilk kez", 25000, 31957]],
+      // Otomobilin hız sınırları: [km/s, yazı]. Genel sınırlar 50, 90, 110, 120; 130 ve 140 Bakanlığın belirlediği otoyollarda. Şehir içinde levhayla 82’ye kadar çıkabiliyor.
+      sinir: { ici: [[30, "levhayla"], [50, "levha yoksa"], [70, "levhayla"], [82, "levhayla"]], disi: [[90, "iki yönlü"], [110, "bölünmüş"], [120, "otoyol"], [130, "otoyol"], [140, "otoyol"]] },
+      kSinir: { ad: "Emniyet Genel Müdürlüğü, yasal hız sınırları", u: "https://trafik.gov.tr/asiri-hiz" },
       k26: rg("2026-02-27", 33181, "2026/02/20260227-0.htm", "7574 sayılı Kanun"),
       k27: { ad: "Emniyet Genel Müdürlüğü, 2027 Yılı Trafik İdari Para Ceza Rehberi", kurum: "Emniyet", not: "2027 ceza rehberi", u: "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2027/2027-Yili-Trafik-Idari-Para-Ceza-Rehberi.pdf" }
     },
@@ -311,12 +314,18 @@
       { t: "2027-07-01", ad: "Araç kiralama yetki belgesi", ac: "Mevcut kiralama işletmelerinin belge alması için tanınan süre dolar." }
     ],
 
-    // ---------- 9) Fiyat fişi ----------
-    // [yazı, gittiği kart, 2026, 2027]; tutarlar yukarıdaki kartlarla aynı olmalı (test/y2027_test.js karşılaştırır)
-    fis: [
-      ["Market poşeti", "poset", 1, 1.3], ["Reçete payı", "muayene", 3.76, 4.81], ["Mobil EFT", "eft", 7.97, 9.64], ["Kimlik kartı", "kagit", 220, 281],
-      ["Çıkış harcı", "harc", 1250, 1590], ["Pasaport defteri", "kagit", 1351, 1727], ["Kırmızı ışık", "ceza", 5000, 6391], ["B ehliyeti", "harc", 6754.6, 8634.4], ["Telefon kaydı", "telefon", 54258, 69358]
-    ],
+    // ---------- 9) Konu menüsündeki kısa adlar ----------
+    // Menüde konuya dokununca altında çıkan yazılar. Her kartın bir kısa adı olmalı (test/y2027_test.js bakar).
+    kisa: {
+      asgari: "Asgari ücret", gelir: "Gelir vergisi", mtv: "MTV", harc: "Harçlar", ceza: "Trafik cezaları", stopaj: "Mevduat stopajı",
+      bagli: "İşsizlik maaşı, BES", degerleme: "Yeniden değerleme", telefon: "Telefon kaydı", istisna: "Yemek, yol, kira", fatura: "Fatura sınırı", engelli: "ÖTV’siz araç", emlak: "Emlak vergisi",
+      miras: "Miras ve hediye", kagit: "Kimlik, ruhsat, çek", cop: "Çevre temizlik", akaryakit: "Akaryakıt", sigara: "Sigara", dijital: "Dijital hizmet", dogum: "Doğum yardımı",
+      kart: "Kart faizi", mevduat: "Mevduat sigortası", eft: "EFT ve FAST", ekspertiz: "Ekspertiz", buyukkredi: "Büyük krediler", esnaf: "Esnaf kredisi", ciftci: "Çiftçi kredisi",
+      trafik: "Trafik sigortası", moped: "Motorlu bisiklet", kiralama: "Araç kiralama", plaka: "Plakalar", ikinciel: "İkinci el araç", muayene: "Muayene ve reçete", oed: "Şok cihazı",
+      tapu: "Tapuda ödeme", gida: "Gıda etiketi", hakem: "Hakem heyeti", elektrik: "Evde elektrik", serbest: "Elektrik şirketi", kasa: "Yazar kasa", poset: "Poşet", zam: "Memur ve emekli zammı",
+      kimlik: "Kimlik tespiti", tuketici: "Kredi vadesi", yapilandirma: "Borç yapılandırma", avans: "Nakit avans", limit: "Kart limiti", raporveri: "Ekspertiz bildirimi",
+      vergiborcu: "Vergi borcu", istirak: "Ortaklık payı", sermaye: "Şirket sermayesi", evdesaglik: "Evde sağlık"
+    },
 
     // Geçen yılın ve bu yılın örneği: neden tahmin yazmıyoruz?
     ornek: { oran: "%25,49", uygulanan: "%18,95", k: rg("2025-12-31", 33124, "2025/12/20251231-30.pdf", "Cumhurbaşkanı Kararı (10783)") }

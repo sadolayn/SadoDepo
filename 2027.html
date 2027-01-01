@@ -60,17 +60,18 @@
     <label><span aria-hidden="true">🔎</span><input type="search" id="ara" placeholder="Ne değişti? Örnek: pasaport, kemer, kredi" aria-label="Değişikliklerde ara" autocomplete="off" enterkeyhint="search" maxlength="40"></label>
     <span class="araN" id="araN" role="status"></span>
   </form>
-  <nav class="suz" id="suz" aria-label="Konu seç"></nav>
+  <!-- Konu menüsü: takvim yaprakları. Dokununca konunun içindekiler altında açılır -->
+  <nav class="fih" id="suz" aria-label="Konular"></nav>
+  <!-- Menü ekrandan çıkınca yukarıda kalan ince sıra -->
+  <nav class="serit" id="serit" aria-label="Konular, kısa sıra" inert></nav>
 
   <main>
-    <!-- Yazar kasa fişi: cebe en çok dokunan tutarlar, 2026 ve 2027 -->
-    <section class="fisK" id="fisK" aria-label="2027 fiyat fişi"><div class="fis" id="fis"></div></section>
     <div class="buyuk">
       <section class="kart" id="asgari" data-g="maas"></section>
       <section class="kart" id="gelir" data-g="vergi maas"></section>
       <section class="kart" id="mtv" data-g="arac vergi"></section>
       <section class="kart" id="harc" data-g="vergi"></section>
-      <section class="kart genis" id="ceza" data-g="arac" data-ara="hız radar emniyet kemeri alkol polis"></section>
+      <section class="kart genis" id="ceza" data-g="arac" data-ara="hız sınırı radar emniyet kemeri alkol polis"></section>
     </div>
     <div id="kalem"></div>
     <section class="grup" id="erkenG" aria-labelledby="erkenB">
