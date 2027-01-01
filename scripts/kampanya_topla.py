@@ -220,19 +220,20 @@ def max_kartlar(body, kok=KOK_M):
                 link = h if h.startswith("http") else kok + h
                 break
         anahtar = link or metinler[0]
+        # Yenilenen kampanyanın süresi dün biten kartı ("Son Gün") ile yeni kartı ("Son 31 Gün") aynı adresle yan yana durabiliyor: biten kart
+        # adresi tutmasın, yoksa yenisi tekrar sanılıp atlanıyordu (1 Ocak 2027: Trendyol, Amazon 6 taksit, IKEA 3.000 TL, Vignetim)
+        if not m.group(1): continue
         if anahtar in gor:
             # Aynı adres iki ayrı kartta: adres hangi başlığa uyuyorsa onundur (İş Kültür kartı Amazon'un adresini taşıyordu).
             # Önceki kart uymuyor, bu kart uyuyorsa adres buraya geçer; önceki kart adressiz kalır, öteki siteden tamamlanır.
             onceki = next((k for k in out if k["url"] == link), None) if link else None
-            if not (onceki and m.group(1) and not adres_uyar(onceki["baslik"], link) and adres_uyar(metinler[0], link)):
+            if not (onceki and not adres_uyar(onceki["baslik"], link) and adres_uyar(metinler[0], link)):
                 continue
             onceki["url"], onceki["ozet"], onceki["_adressiz"] = "", "", 1
         gor.add(anahtar)
         # Sayısız "Son Gün" şeridi: Maximum, süresi dün biten kampanyayı bir gün daha bu şeritle gösteriyor (31 Ekim'de "Son 1 Gün"
         # yazan ekim kampanyaları 1 Kasım'da "Son Gün" oldu, 2 Kasım'da listeden kalktı). Bitmiş sayılır, alınmaz; şerit yine de
         # kartları birbirinden ayırmak için aranır (yoksa önceki kartın metni sonrakine karışır).
-        if not m.group(1):
-            continue
         kalan = int(m.group(1))
         # "Son N Gün" şeridi kampanyaların çoğunda bugünü de sayar (25 Ekim'de "Son 7 Gün" → 31 Ekim). Bazılarında bir gün eksik
         # sayıyor; aynı kampanya isbank.com.tr'de de varsa bitiş günü oradaki açık tarihten alınır (dosyanın sonundaki eşleme)
@@ -749,7 +750,7 @@ _isb = {}
 for v in (veri.get("isbank") or {}).values():
     if not v: continue
     for k in v.get("kampanyalar", []) + [x for c in v.get("kategoriler", []) for x in c["kampanyalar"]]:
-        if k.get("bitis"): _isb[_ayni(k["baslik"])] = k["bitis"]
+        if (k.get("bitis") or "") >= bugun.isoformat(): _isb[_ayni(k["baslik"])] = k["bitis"]  # geçmiş gün, Maximum'un "Son 31 Gün"ünü ezmesin
 for v in (veri.get("maximum") or {}).values():
     if not v: continue
     for k in v.get("kampanyalar", []) + [x for c in v.get("kategoriler", []) for x in c["kampanyalar"]]:
