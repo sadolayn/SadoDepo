@@ -676,8 +676,11 @@ for kaynak, fn in [("isbank", isbank), ("maximum", maximum), ("maximiles", maxim
     for seg in ["bireysel", "ticari"]:
         yeni = fn(seg)
         onceki = (eski.get(kaynak) or {}).get(seg)
-        if not yeni or (onceki and adet(yeni) < 0.5 * adet(onceki)):
-            print(f"::warning::{kaynak}/{seg}: okunan {adet(yeni)} (önceki {adet(onceki)}, HTTP {DURUM.get(KOK[kaynak].split('/')[2], '-')}) — eski liste korundu")
+        # Yarım okunan sayfa eldeki listeyi bozmasın. Kıyas yalnızca süresi devam edenlerle yapılır: ay başında ve yılbaşında kampanyaların çoğu
+        # aynı gün bitiyor; eski sayıyla kıyaslanınca doğru okunan yeni liste "eksik" sanılıp atılıyordu (1 Ocak 2027: okunan 62, önceki 155'in 125'i bitmiş).
+        gecerli = sum(1 for k in _kampanyalar({kaynak: {seg: onceki}}, []) if not k.get("bitis") or k["bitis"] >= bugun.isoformat()) if onceki else 0
+        if not yeni or adet(yeni) < 0.5 * gecerli or (onceki and not adet(yeni)):
+            print(f"::warning::{kaynak}/{seg}: okunan {adet(yeni)} (önceki {adet(onceki)}, süresi devam eden {gecerli}, HTTP {DURUM.get(KOK[kaynak].split('/')[2], '-')}) — eski liste korundu")
             yeni = onceki
         # Maximiles listesi tarayıcıda her seferinde aynı eksiksizlikte yüklenmeyebilir:
         # bu turda görünmeyen ama bitiş günü gelmemiş kampanya korunur (sayı oynamasın, geri gelen "yeni" sanılmasın)
