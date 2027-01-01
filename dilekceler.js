@@ -219,7 +219,7 @@
       k: "{il} TÜKETİCİ HAKEM HEYETİ BAŞKANLIĞINA", yapi: true, yer: false, e: ["Fatura fotokopisi", "Firmayla yazışmalar", "Kimlik fotokopisi"],
       m: [["BAŞVURU SAHİBİ", "{ad}, T.C. Kimlik No: {tc}\n{adres}"], ["KARŞI TARAF", "{firma}\n{firmaAdres}"], ["UYUŞMAZLIK TUTARI", "{tutar}"], ["KONU", "{urun} ile ilgili uyuşmazlık"], ["AÇIKLAMALAR", "{olay}"],
         ["HUKUKİ NEDENLER", "6502 sayılı Tüketicinin Korunması Hakkında Kanun ve ilgili mevzuat"], ["SONUÇ VE İSTEM", "Yukarıda açıklanan nedenlerle {istek} karar verilmesini saygılarımla talep ederim."]],
-      nt: "e-Devlet'te Tüketici Bilgi Sistemi (TÜBİS) üzerinden çevrim içi de başvurabilirsin. 2026'da 186.000 TL'nin altındaki uyuşmazlıklar heyete gider; sınır her yıl güncellenir." },
+      nt: "e-Devlet'te Tüketici Bilgi Sistemi (TÜBİS) üzerinden çevrim içi de başvurabilirsin. 2027'de 237.000 TL'nin altındaki uyuşmazlıklar heyete gider; sınır her yıl güncellenir." },
     { id: "abone-iptal", kat: "tuketici", ik: "🔌", ad: "Abonelik iptali ve güvence iadesi", ac: "Taşınırken elektrik, su ya da doğal gaz aboneliğini kapat.", ara: "abonelik iptal güvence bedeli depozito elektrik su doğalgaz taşınma",
       f: [["kurum", "Kurum (başlık)", "ör. ASKİ GENEL MÜDÜRLÜĞÜNE"], HIZMET, ["aboneNo", "Abone / tesisat no", "", "n"], ["aAdres", "Abonelik adresi", ""], ["iTarih", "Kapatma tarihi", "", "d"], ["iban", "Güvence bedeli için IBAN", "TR…", "?"]],
       k: "{kurum}", kn: "Abonelik iptali ve güvence bedeli iadesi", tc: true, kp: RICA,

@@ -15,6 +15,8 @@ const { chromium } = require("playwright");
     const L = await net(2026, br); bak(br + " ocak", L[0], o); bak(br + " aralık", L[11], a); bak(br + " ortalama", L.reduce((x, y) => x + y, 0) / 12, ort);
   }
   const y = await p.evaluate(() => Maas.bordro(2027, 42966, 0)); bak("2027 net", y.net, 36521.10); bak("2027 maliyet", y.maliyet, 53170.43);
+  // 2027 dilimleri (GVK Tebliği 337): brüt 100.000 için yıllık vergi elle: 36.000 + 52.000 + 520.000×%27 = 228.400; asgari ücret istisnası 75.650,64
+  { const L = await p.evaluate(() => Array.from({ length: 12 }, (_, i) => Maas.bordro(2027, 100000, i))); const t = L.reduce((x, y) => x + y.gv, 0); n++; if (Math.abs(t - (228400 - 75650.64)) > 0.1) hata.push("2027 yıllık vergi: " + t); }
   for (const [yil, br] of [[2026, 33030], [2027, 42966], [2026, 87654.32], [2026, 100000], [2026, 350000], [2027, 90000]]) bak("gidiş dönüş " + br, await p.evaluate(([y, b]) => Maas.brutBul(y, Maas.bordro(y, b, 0).net), [yil, br]), br);
   console.log(hata.length ? "HATA\n" + hata.join("\n") : `Tamam: ${n} kontrol`); await b.close(); process.exit(hata.length ? 1 : 0);
 })();

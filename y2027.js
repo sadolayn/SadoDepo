@@ -183,9 +183,9 @@
     }).join("");
     else $("kapS").hidden = true;
     $("neden").innerHTML = '<div class="kb"><h2><span aria-hidden="true">🤔</span>Neden tahmin yazmıyoruz?</h2></div>' +
-      '<p class="oku">Vergi ve harçlar kural olarak <b>yeniden değerleme oranı</b> kadar artar. Ama Cumhurbaşkanı bu oranı değiştirebilir ve geçen yıl değiştirdi:</p>' +
+      '<p class="oku">Vergi ve harçlar kural olarak <b>yeniden değerleme oranı</b> kadar artar. Ama Cumhurbaşkanı bu oranı değiştirebilir. 2026 tutarlarında değiştirdi:</p>' +
       '<div class="ikioran"><div><small>İlan edilen oran</small><b class="cz">' + esc(Y.ornek.oran) + '</b></div><div class="ok" aria-hidden="true"></div><div><small>MTV ve harçlara uygulanan</small><b>' + esc(Y.ornek.uygulanan) + "</b></div></div>" +
-      '<p class="oku">Bu yılın oranı yüzde 27,83. Bununla bugünden hesaplanan listeler doğru da çıkabilir, yanlış da. Resmî metni bekliyoruz.</p>' + '<div class="ma">' + muhur(Y.ornek.k) + "</div>";
+      '<p class="oku">2027’de ise MTV ve harçlara ilan edilen yüzde 27,83 aynen uygulandı. Hangisinin olacağı resmî metin çıkmadan bilinmediği için tahmin yazmıyoruz.</p>' + '<div class="ma">' + muhur(Y.ornek.k) + "</div>";
   })();
 
   // ---------- Özet, noktalar, süzgeç ----------

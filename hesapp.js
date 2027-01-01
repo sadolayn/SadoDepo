@@ -57,12 +57,12 @@ document.querySelectorAll('input[inputmode="decimal"]').forEach((i) => i.addEven
 
 // ===== Maaş hesabının yasal oranları (23 Aralık 2026; hesap maas.js'te) =====
 // 2026: brüt asgari ücret 33.030 TL; ücret tarifesi GVK Genel Tebliği Seri No: 332; prim tavanı asgari ücretin 9 katı.
-// 2027: brüt asgari ücret 42.966 TL (Bakanlık açıklaması, 22 Aralık 2026). 2027 vergi dilimleri henüz açıklanmadı → dilim: null.
-// Dilimler Resmî Gazete'de yayımlanınca 2027'ye aynı biçimde yazılır: [[üst sınır, oran], …, [Infinity, oran]]; ay ay tablo kendiliğinden açılır.
+// 2027: brüt asgari ücret 42.966 TL (Resmî Gazete 25 Aralık 2026); ücret tarifesi GVK Genel Tebliği Seri No: 337 (31 Aralık 2026, 33477, 5. mükerrer).
+// Yeni yılın dilimleri açıklanana kadar dilim: null yazılır, yayımlanınca aynı biçimde doldurulur: [[üst sınır, oran], …, [Infinity, oran]]; ay ay tablo kendiliğinden açılır.
 const MAAS = { sgk: 0.14, issizlik: 0.01, isverenSgk: 0.2175, isverenIssizlik: 0.02, damga: 0.00759 };
 const MAAS_YIL = {
   2026: { asgari: 33030, tavanKat: 9, dilim: [[190000, 0.15], [400000, 0.20], [1500000, 0.27], [5300000, 0.35], [Infinity, 0.40]] },
-  2027: { asgari: 42966, tavanKat: 9, dilim: null }
+  2027: { asgari: 42966, tavanKat: 9, dilim: [[240000, 0.15], [500000, 0.20], [1900000, 0.27], [6700000, 0.35], [Infinity, 0.40]] }
 };
 
 // ===== Hesap makinesi: kesirli (rasyonel) aritmetik, yuvarlama hatası yok =====

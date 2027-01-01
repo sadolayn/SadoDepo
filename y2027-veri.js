@@ -13,7 +13,7 @@
   function bddk(t, s, no) { return { ad: "BDDK Kurul Kararı (" + s + ")", kurum: "BDDK", t: t, s: s, u: "https://www.bddk.org.tr/Mevzuat/DokumanGetir/" + no }; }
 
   window.Y2027 = {
-    kontrol: "2026-12-31", // Resmî Gazete’nin en son bakılan sayısı
+    kontrol: "2026-12-31", // 1 Ocak 2027'de mükerrer sayılarla birlikte bakıldı; Resmî Gazete’nin en son bakılan sayısı
 
     // ---------- 1) Asgari ücret ----------
     asgari: {
@@ -29,9 +29,12 @@
         ucret: [[190000, 15], [400000, 20], [1500000, 27], [5300000, 35], [null, 40]],
         diger: [[190000, 15], [400000, 20], [1000000, 27], [5300000, 35], [null, 40]]
       },
-      y27: null,
+      y27: {
+        ucret: [[240000, 15], [500000, 20], [1900000, 27], [6700000, 35], [null, 40]],
+        diger: [[240000, 15], [500000, 20], [1270000, 27], [6700000, 35], [null, 40]]
+      },
       k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-30.pdf", "Gelir Vergisi Genel Tebliği (Seri No: 332)"),
-      k27: null
+      k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-20.pdf", "Gelir Vergisi Genel Tebliği (Seri No: 337)")
     },
 
     // ---------- 3) Motorlu taşıtlar vergisi (yıllık, TL) ----------
@@ -58,27 +61,52 @@
         ],
         moto: [[1069, 799, 589, 362, 136], [2214, 1676, 1069, 589, 362], [5719, 3398, 1676, 1069, 589], [13876, 9167, 5719, 4540, 2214]]
       },
-      y27: null,
+      y27: {
+        // %27,83 artış; yayımlanan tabloyla satır satır karşılaştırıldı (1 Ocak 2027)
+        yeni: [
+          [[395100, [7350, 5125, 2860, 2159, 758]], [692100, [8077, 5636, 3143, 2378, 837]], [null, [8822, 6144, 3442, 2597, 902]]],
+          [[395100, [12803, 9600, 5565, 3933, 1509]], [692100, [14090, 10563, 6128, 4314, 1649]], [null, [15375, 11520, 6672, 4710, 1799]]],
+          [[990800, [24891, 19463, 11438, 6976, 2701]], [null, [27165, 21219, 12495, 7623, 2949]]],
+          [[990800, [39216, 30199, 17750, 10563, 4151]], [null, [42789, 32959, 19362, 11520, 4534]]],
+          [[1237500, [58836, 42711, 26683, 15934, 6302]], [null, [64192, 46591, 29104, 17392, 6874]]],
+          [[2476700, [82034, 71376, 44584, 23978, 8788]], [null, [89504, 77854, 48643, 26161, 9591]]],
+          [[2476700, [124946, 112431, 67719, 33802, 12379]], [null, [136319, 122640, 73874, 36864, 13521]]],
+          [[3965000, [196454, 169645, 99901, 44584, 17750]], [null, [214333, 185059, 109001, 48643, 19362]]],
+          [[4708200, [321561, 241121, 142804, 64178, 24891]], [null, [350784, 263049, 155790, 70011, 27165]]]
+        ],
+        eski: [
+          [7350, 5125, 2860, 2159, 758],
+          [12803, 9600, 5565, 3933, 1509],
+          [22632, 17677, 10411, 6336, 2450],
+          [35662, 27455, 16137, 9600, 3781],
+          [53484, 38824, 24258, 14486, 5725],
+          [74584, 64878, 40527, 21787, 7995],
+          [113588, 102206, 61560, 30718, 11265],
+          [178605, 154223, 90820, 40527, 16137],
+          [292322, 219209, 129817, 58331, 22632]
+        ],
+        moto: [[1366, 1021, 752, 462, 173], [2830, 2142, 1366, 752, 462], [7310, 4343, 2142, 1366, 752], [17737, 11718, 7310, 5803, 2830]]
+      },
       k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58)"),
-      k27: null,
+      k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-15.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)"),
       // Yalnızca elektrik motoru olan otomobil: aynı satırın %25’i, motor gücüne göre
       kElektrik: { ad: "GİB, MTV rehberi (2025)", u: "https://gib.gov.tr/sites/default/files/fileadmin/beyannamerehberi/2025/2025_MTV_TPC.pdf" }
     },
 
     // ---------- 4) Harçlar (TL) ----------
     harc: [
-      { id: "pasaport", ad: "Pasaport", not: "Yalnızca harç tutarı; pasaport defterinin bedeli ayrıca ödenir.",
+      { id: "pasaport", ad: "Pasaport", not: "Yalnızca harç tutarı; pasaport defterinin 2027 bedeli 1.727 TL, ayrıca ödenir.",
         satir: ["6 aya kadar", "1 yıl", "2 yıl", "3 yıl", "3 yıldan uzun"],
-        y26: [2806.5, 4103, 6698.5, 9516, 13410.4], y27: null,
-        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: null },
-      { id: "ehliyet", ad: "Ehliyet", not: "Yalnızca harç tutarı; belge bedeli ayrıca ödenir.",
+        y26: [2806.5, 4103, 6698.5, 9516, 13410.4], y27: [3587.5, 5244.8, 8562.6, 12164.3, 17142.5],
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-18.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 100)") },
+      { id: "ehliyet", ad: "Ehliyet", not: "Yalnızca harç tutarı; sürücü belgesinin 2027 kâğıt bedeli 2.160 TL, ayrıca ödenir.",
         satir: ["A sınıfı (A1 ve A2 dâhil)", "B sınıfı", "F ve H sınıfı", "Uluslararası sürücü belgesi", "Diğer sınıflar"],
-        y26: [2239.9, 6754.6, 2239.9, 4500.1, 11271.2], y27: null,
-        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: null },
-      { id: "cikis", ad: "Yurt dışı çıkış", not: "Yurt dışına her çıkışta kişi başı alınır.",
+        y26: [2239.9, 6754.6, 2239.9, 4500.1, 11271.2], y27: [2863.2, 8634.4, 2863.2, 5752.4, 14407.9],
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-28.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 98)"), k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-18.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 100)") },
+      { id: "cikis", ad: "Yurt dışı çıkış", not: "Yurt dışına her çıkışta kişi başı alınır. 2026 tutarıyla önceden yapılan ödemeler 10 Ocak 2027 dâhil geçerli.",
         satir: ["Yurt dışı çıkış harcı"],
-        y26: [1250], y27: null,
-        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-17.pdf", "Yurt dışı çıkış harcı düzenlemesi"), k27: null }
+        y26: [1250], y27: [1590],
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-17.pdf", "Yurt dışı çıkış harcı düzenlemesi"), k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-9.pdf", "Yurt Dışına Çıkış Harcı Tebliği (Seri No: 2)") }
     ],
 
     // ---------- 5) Diğer değişiklikler ----------
@@ -95,6 +123,18 @@
         ac: "Vergi, harç ve cezaların çoğunda yeni yıl artışının başlangıç noktası. Bazı kalemlerde Cumhurbaşkanı kararıyla farklı oran uygulanabilir.",
         k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "MTV Genel Tebliği (Seri No: 58), madde 3"),
         k27: rg("2026-11-24", 33440, "2026/11/20261124-3.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)") },
+      { id: "telefon", g: "gunluk", ik: "📲", ad: "Yurt dışından getirilen telefonun kaydı", y26: "54.258 TL", y27: "69.358 TL",
+        ac: "Yolcunun yanında getirdiği telefonu kullanıma açtırırken ödediği kayıt harcı.",
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-18.pdf", "Harçlar Kanunu Genel Tebliği (Seri No: 100)") },
+      { id: "istisna", g: "maas vergi", ik: "🍽️", ad: "Yemek, yol ve kira istisnası", y27: true, baslik: "Vergiye girmeyen tutar", tablo: [["Yemek parası, günlük", "300 TL", "380 TL"], ["Yol parası, günlük", "158 TL", "200 TL"], ["Konut kira geliri, yıllık", "58.000 TL", "74.000 TL"]],
+        ac: "Çalışana ödenen yemek ve yol parası ile konut kira gelirinin gelir vergisinden istisna tutulan kısmı yükseldi.",
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-20.pdf", "Gelir Vergisi Genel Tebliği (Seri No: 337)") },
+      { id: "fatura", g: "vergi", ik: "🧮", ad: "Fatura düzenleme sınırı", y26: "12.000 TL", y27: "15.000 TL",
+        ac: "Firmaların doğrudan gider yazabileceği demirbaş sınırı da aynı tutara çıktı.",
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-22.pdf", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 602)") },
+      { id: "engelli", g: "arac vergi", ik: "♿", ad: "Engelliler için ÖTV’siz araçta bedel sınırı", y26: "2.873.900 TL", y27: "3.673.700 TL",
+        ac: "ÖTV istisnasıyla alınabilecek aracın bedeli bu sınırı aşamaz.",
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-11.pdf", "ÖTV (II) Sayılı Liste Tebliği (Seri No: 18)") },
       { id: "emlak", g: "vergi", ik: "🏠", ad: "Evin ve arsanın vergi değeri", y26: null, y27: "%27,83 artıyor", y27not: "emlak vergisi de aynı oranda",
         ac: "Vergi değeri artık yeniden değerleme oranının tamamı kadar artıyor; 7566 sayılı Kanun’dan önce yarısı kadar artardı. Vergi belediyeye iki taksitte ödenir.",
         ek: [[rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-27.pdf", "Emlak Vergisi Kanunu Genel Tebliği (Seri No: 89)"), "Kuralın tebliği"]],
@@ -213,7 +253,7 @@
 
     // ---------- 8) Sırada ne var? ----------
     sirada: [
-      { t: "2026-12-31", ad: "Vergi dilimleri, MTV ve harçlar", ac: "Geçen yıl hepsi 31 Aralık’ta, Resmî Gazete’nin mükerrer sayısında çıktı. Bu yılın günü duyurulmadı.", olasi: 1 },
+      { t: "2026-12-31", ad: "Vergi dilimleri, MTV ve harçlar", ac: "Hepsi Resmî Gazete’nin 5. mükerrer sayısında yayımlandı; yukarıdaki kutular buna göre dolduruldu." },
       { t: "2027-01-04", ad: "Aralık enflasyonu", ac: "Memur ve emekli zammı ile kira artışındaki ortalama belli olur." },
       { t: "2027-01-21", ad: "TCMB faiz kararı", ac: "Yılın ilk Para Politikası Kurulu toplantısı." },
       { t: "2027-02-01", ad: "MTV birinci taksit için son gün", ac: "31 Ocak pazara geldiği için süre pazartesiye uzar." },
@@ -223,7 +263,7 @@
       { t: "2027-07-01", ad: "Kart limitinde yeni dönem", ac: "Gelir bilgisini doğrulayacak veri paylaşım sistemi için son gün. Banka başına 400.000 TL’ye kadar tanınan kolaylık da biter." }
     ],
 
-    // Geçen yılın örneği: neden tahmin yazmıyoruz?
+    // Geçen yılın ve bu yılın örneği: neden tahmin yazmıyoruz?
     ornek: { oran: "%25,49", uygulanan: "%18,95", k: rg("2025-12-31", 33124, "2025/12/20251231-30.pdf", "Cumhurbaşkanı Kararı (10783)") }
   };
 })();
