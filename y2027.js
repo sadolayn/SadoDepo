@@ -11,6 +11,16 @@
   function gun(t) { var p = t.split("-"); return (+p[2]) + " " + AY[+p[1] - 1] + " " + p[0]; }
   function artis(a, b) { return "%" + sayi(Math.round((b / a - 1) * 10000) / 100, 2); }
 
+  // "186.000 TL" ile "237.000 TL" gibi aynı birimli iki tutardan artışı bulur; biçim farklıysa boş döner
+  function coz(s) { var m = /^%?([\d.]+(?:,\d+)?)( .+)?$/.exec(s || ""); return m && s.charAt(0) !== "%" ? [parseFloat(m[1].replace(/\./g, "").replace(",", ".")), (m[2] || "").trim()] : null; }
+  function fark(a, b) {
+    var x = coz(a), y = coz(b); if (!x || !y || x[1] !== y[1] || !x[0]) return "";
+    var o = Math.round((y[0] / x[0] - 1) * 1000) / 10; if (!o) return "";
+    return '<em class="fark' + (o < 0 ? " in" : "") + '">%' + sayi(Math.abs(o), 0) + (o < 0 ? " indi" : " arttı") + "</em>";
+  }
+  var BUGUN = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // İstanbul günü
+  function yeniMi(k) { return k.yeni && (new Date(BUGUN) - new Date(k.yeni)) / 864e5 < 7 ? ' <span class="yn2">Yeni</span>' : ""; }
+
   // Mühür: resmî kaynağa giden bağlantı. Kaynak yoksa boş mühür yeri.
   function muhur(k, yil) {
     if (!k) return '<span class="muhur bos"><b>Mühür yeri boş</b><span>' + YOK.toLocaleLowerCase("tr") + "</span></span>";
@@ -122,29 +132,80 @@
     ciz();
   })();
 
+  // ---------- Trafik cezaları: hız göstergesi ----------
+  (function () {
+    var c = Y.ceza, kutu = $("ceza"), yer = "ici", asim = 32, EN = 90;
+    function satir() { var L = c[yer]; asim = Math.max(asim, L[0][0]); return L.filter(function (r) { return asim >= r[0] && (r[1] == null || asim <= r[1]); })[0]; }
+    function aci(k) { return -90 + 180 * Math.min(k, EN) / EN; }
+    function nokta(k, r) { var a = Math.PI * (1 - Math.min(k, EN) / EN); return (100 + r * Math.cos(a)).toFixed(1) + " " + (100 - r * Math.sin(a)).toFixed(1); }
+    function yay(a, b, s) { return '<path class="' + s + '" d="M' + nokta(a, 84) + " A84 84 0 0 1 " + nokta(b, 84) + '"/>'; }
+    function gosterge() {
+      var L = c[yer], g = '<svg viewBox="0 0 200 112" aria-hidden="true">';
+      L.forEach(function (r) { g += yay(r[0] - .2, (r[1] == null ? EN : r[1]) - .6, "d" + (r[4] ? 3 : r[3] > 8000 ? 2 : 1)); });
+      for (var k = 0; k <= EN; k += 10) g += '<path class="c" d="M' + nokta(k, 72) + " L" + nokta(k, k % 30 ? 68 : 64) + '"/>';
+      return g + '<g class="ibre"><path d="M97 100 L100 30 L103 100 Z"/></g><circle cx="100" cy="100" r="7"/></svg>';
+    }
+    function yaz() {
+      var r = satir(), ad = r[1] == null ? r[0] + " km/s ve üzeri" : r[0] + "-" + r[1] + " km/s";
+      kutu.querySelector(".ibre").style.transform = "rotate(" + aci(asim) + "deg)";
+      kutu.querySelector(".asim").innerHTML = "<b>+" + asim + '</b> km/s <small>sınırın üstünde</small>';
+      kutu.querySelector(".hizS").innerHTML = '<div class="es"><small>2026, ' + ad + "</small><b>" + tl(r[2]) + '</b></div><div class="ok" aria-hidden="true"></div><div class="yn"><small>2027, ' + ad + "</small><b>" + tl(r[3]) + "</b><span>" + (r[4] ? "ve ehliyet " + r[4] + " gün geri alınır" : "ehliyet geri alınmıyor") + "</span></div>";
+      var s = kutu.querySelector("input"); s.setAttribute("aria-valuetext", asim + " km/s, 2027 cezası " + tl(r[3]));
+    }
+    function ciz() {
+      satir();
+      kutu.innerHTML = bas("🚦", "Trafik cezaları", true) +
+        '<div class="ikiK"><div class="hiz"><div class="sec" role="group" aria-label="Yol"><button type="button" data-yer="ici" aria-pressed="' + (yer === "ici") + '">Şehir içi</button><button type="button" data-yer="disi" aria-pressed="' + (yer === "disi") + '">Şehir dışı</button></div>' +
+        '<div class="gos">' + gosterge() + '<p class="asim"></p></div>' +
+        '<label class="kay2"><span>Hız sınırını ne kadar aştın?</span><input type="range" min="' + c[yer][0][0] + '" max="' + EN + '" value="' + asim + '"></label><div class="gec hizS" aria-live="polite"></div></div>' +
+        '<div class="dig"><table><thead><tr><th scope="col">Öteki cezalar</th><th scope="col">2026</th><th scope="col">2027</th></tr></thead><tbody>' + c.satir.map(function (r) { return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + tl(r[1]) + '</td><td class="n">' + tl(r[2]) + "</td></tr>"; }).join("") + "</tbody></table>" +
+        '<div class="alt2"><p class="not">Bir ay içinde ödersen yüzde 25 indirimli. Kırmızı ışık, telefon, kask ve alkolde ceza tekrarlandıkça büyür. ' + bag(c.k26, "2026 kaynağı") + "</p>" + muhur(c.k27) + "</div></div></div>";
+      yaz();
+    }
+    kutu.addEventListener("input", function (e) { if (e.target.type === "range") { asim = +e.target.value; yaz(); } });
+    kutu.addEventListener("click", function (e) { var b = e.target.closest("[data-yer]"); if (!b) return; yer = b.dataset.yer; ciz(); kutu.querySelector('[data-yer="' + yer + '"]').focus({ preventScroll: true }); });
+    ciz();
+  })();
+
+  // ---------- Fiyat fişi ----------
+  $("fis").innerHTML = '<div class="fisB"><b>SADOLAYN</b><span>2027 FİYAT FİŞİ</span><small>01.01.2027, TL</small></div><ul>' + Y.fis.map(function (f) {
+    return '<li><a href="#' + f[1] + '"><span class="fa">' + esc(f[0]) + '</span><i aria-hidden="true"></i><s><span class="gz">2026: </span>' + sayi(f[2], f[2] % 1 ? 2 : 0) + '</s><b><span class="gz">2027: </span>' + sayi(f[3], f[3] % 1 ? 2 : 0) + "</b><em>%" + sayi(Math.round((f[3] / f[2] - 1) * 100)) + "</em></a></li>";
+  }).join("") + '</ul><div class="fisA"><p>Satıra dokun, ayrıntısını gör.</p><i class="bar" aria-hidden="true"></i><span>Bilgi paylaştıkça büyür</span></div>';
+
   // ---------- Diğer değişiklikler ----------
+  // [konu, simge, başlık, önce görünecek kartlar]
+  var GRUP = [["maas", "💼", "Maaş ve aile", ""], ["banka", "🏦", "Banka ve kredi", "eft kart mevduat"], ["arac", "🚗", "Araç ve yol", "trafik plaka moped"], ["vergi", "🧾", "Vergi ve harç", "emlak kagit miras"], ["saglik", "🩺", "Sağlık", ""], ["gunluk", "🛒", "Günlük hayat", "poset tapu telefon"]];
+  // Telefonda uzun başlıklar üç kartla açılır, gerisi düğmeyle gelir (y2027.css). Süzgeçte ve aramada hepsi görünür.
+  function dahaD(n) { return n > 4 ? '<button type="button" class="daha">' + (n - 3) + ' değişiklik daha <span aria-hidden="true">⌄</span></button>' : ""; }
   function tablo(k, e, y) {
-    return '<table class="vade"><thead><tr><th scope="col">' + esc(k.baslik) + '</th><th scope="col">' + e + '</th><th scope="col">' + y + "</th></tr></thead><tbody>" + k.tablo.map(function (r) {
+    return '<table class="vade"><thead><tr><th scope="col">' + esc(k.baslik) + '</th><th scope="col">' + esc(k.sut ? k.sut[0] : e) + '</th><th scope="col">' + esc(k.sut ? k.sut[1] : y) + "</th></tr></thead><tbody>" + k.tablo.map(function (r) {
       return '<tr><th scope="row">' + esc(r[0]) + "</th><td>" + esc(r[1]) + '</td><td class="' + (r[1] === r[2] ? "" : "n") + '">' + esc(r[2]) + "</td></tr>";
     }).join("") + "</tbody></table>";
   }
-  $("kalem").innerHTML = Y.kalem.slice().sort(function (a, b) { return (a.y27 ? 0 : 1) - (b.y27 ? 0 : 1); }).map(function (k) {
+  function kalem(k) {
     var b = k.birim ? " <u>" + esc(k.birim) + "</u>" : "";
-    return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="' + (k.y27 ? "ok" : "bek") + '"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span>" + esc(k.ad) + "</h3></div>" +
+    return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="' + (k.y27 ? "ok" : "bek") + '" data-ara="' + esc(k.ara || "") + '"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span><span>" + esc(k.ad) + yeniMi(k) + "</span></h3></div>" +
       (k.tablo ? tablo(k, "2026", "2027") : '<div class="gec' + (k.y26 ? "" : " tek") + '">' + (k.y26 ? '<div class="es"><small>2026</small><b>' + esc(k.y26) + b + "</b>" + (k.y26not ? "<span>" + esc(k.y26not) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
-      (k.y27 ? '<div class="yn"><small>2027</small><b>' + esc(k.y27) + b + "</b>" + (k.y27not ? "<span>" + esc(k.y27not) + "</span>" : "") + "</div>" : '<div class="yn yok"><small>2027</small><b>' + YOK + "</b></div>") + "</div>") +
+      (k.y27 ? '<div class="yn"><small>2027</small><b>' + esc(k.y27) + b + "</b>" + fark(k.y26, k.y27) + (k.y27not ? "<span>" + esc(k.y27not) + "</span>" : "") + "</div>" : '<div class="yn yok"><small>2027</small><b>' + YOK + "</b></div>") + "</div>") +
       '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kural ? " " + bag(k.kural, "Yeni yöntemin tebliği") : "") + (k.k26 ? " " + bag(k.k26, "2026 kaynağı") : "") + (k.ek || []).map(function (e) { return " " + bag(e[0], e[1]); }).join("") + "</p>" + muhur(k.k27) + "</div></article>";
+  }
+  $("kalem").innerHTML = GRUP.map(function (g) {
+    var L = Y.kalem.filter(function (k) { return k.g.split(" ")[0] === g[0]; }), S = g[3].split(" ");
+    function sira(k) { var i = S.indexOf(k.id); return k.y27 ? (i < 0 ? S.length : i) : 99; }
+    L.sort(function (a, b) { return sira(a) - sira(b); });
+    return L.length ? '<section class="grup' + (L.length > 4 ? " kisa" : "") + '" aria-labelledby="g-' + g[0] + '"><h2 class="ara2" id="g-' + g[0] + '"><span aria-hidden="true">' + g[1] + "</span>" + g[2] + '</h2><div class="kucuk' + (L.length < 3 ? " iki" : "") + '">' + L.map(kalem).join("") + "</div>" + dahaD(L.length) + "</section>" : "";
   }).join("");
 
   // ---------- Yıl bitmeden değişenler ----------
   function git(g) { return g ? '<a class="git" href="' + esc(g[0]) + '">' + esc(g[1]) + ' <span aria-hidden="true">›</span></a>' : ""; }
   $("erken").innerHTML = Y.erken.map(function (k) {
-    return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="ok"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span>" + esc(k.ad) + "</h3></div>" +
+    return '<article class="kart kc" id="' + k.id + '" data-g="' + k.g + '" data-d="ok" data-ara="' + esc(k.ara || "") + '"><div class="kb"><h3><span aria-hidden="true">' + k.ik + "</span><span>" + esc(k.ad) + yeniMi(k) + "</span></h3></div>" +
       (k.tablo ? tablo(k, "Önce", "Şimdi") :
       '<div class="gec' + (k.once ? "" : " tek") + '">' + (k.once ? '<div class="es"><small>Önce</small><b>' + esc(k.once) + "</b>" + (k.onceNot ? "<span>" + esc(k.onceNot) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
-      '<div class="yn"><small>Şimdi</small><b>' + esc(k.simdi) + "</b>" + (k.simdiNot ? "<span>" + esc(k.simdiNot) + "</span>" : "") + "</div></div>") +
+      '<div class="yn"><small>Şimdi</small><b>' + esc(k.simdi) + "</b>" + fark(k.once, k.simdi) + (k.simdiNot ? "<span>" + esc(k.simdiNot) + "</span>" : "") + "</div></div>") +
       '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kOnce ? " " + bag(k.kOnce, "Önceki karar") : "") + "</p>" + muhur(k.k) + "</div>" + git(k.git) + "</article>";
   }).join("");
+  $("erkenG").insertAdjacentHTML("beforeend", dahaD(Y.erken.length)); $("erkenG").classList.toggle("kisa", Y.erken.length > 4);
 
   // ---------- Mevduat stopajı ----------
   (function () {
@@ -171,7 +232,7 @@
 
   // ---------- Sırada ne var? ----------
   (function () {
-    var b = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // İstanbul günü
+    var b = BUGUN;
     $("sirada").innerHTML = '<div class="kb"><h2><span aria-hidden="true">🗓️</span>Sırada ne var?</h2></div><ol class="yol">' + Y.sirada.map(function (x) {
       var p = x.t.split("-"), d = new Date(+p[0], +p[1] - 1, +p[2]), gec = x.t < b;
       return "<li" + (gec ? ' class="gec2"' : x.t === b ? ' class="bugun"' : "") + "><time datetime=\"" + x.t + '"><b>' + (+p[2]) + "</b>" + AY[+p[1] - 1] + "</time><div><h3>" + esc(x.ad) + "</h3><small>" + (x.t === b ? "bugün" : GUN[d.getDay()]) + (x.olasi ? ", geçen yılın gününe göre" : "") + "</small><p>" + esc(x.ac) + "</p></div></li>";
@@ -182,36 +243,63 @@
       return '<a href="#sirada"><b>' + (x.t === b ? "Bugün" : (+x.t.slice(8)) + " " + AY[+x.t.slice(5, 7) - 1]) + "</b><span>" + esc(x.ad) + "</span></a>";
     }).join("");
     else $("kapS").hidden = true;
+    // Telefonda o listenin yerine tek satır: sıradaki tarih
+    if (yakin.length) $("kapN").innerHTML = '<a href="#sirada"><span aria-hidden="true">🗓️</span><b>' + (yakin[0].t === b ? "Bugün" : (+yakin[0].t.slice(8)) + " " + AY[+yakin[0].t.slice(5, 7) - 1]) + "</b><span>" + esc(yakin[0].ad) + '</span><i aria-hidden="true">›</i></a>';
     $("neden").innerHTML = '<div class="kb"><h2><span aria-hidden="true">🤔</span>Neden tahmin yazmıyoruz?</h2></div>' +
       '<p class="oku">Vergi ve harçlar kural olarak <b>yeniden değerleme oranı</b> kadar artar. Ama Cumhurbaşkanı bu oranı değiştirebilir. 2026 tutarlarında değiştirdi:</p>' +
       '<div class="ikioran"><div><small>İlan edilen oran</small><b class="cz">' + esc(Y.ornek.oran) + '</b></div><div class="ok" aria-hidden="true"></div><div><small>MTV ve harçlara uygulanan</small><b>' + esc(Y.ornek.uygulanan) + "</b></div></div>" +
       '<p class="oku">2027’de ise MTV ve harçlara ilan edilen yüzde 27,83 aynen uygulandı. Hangisinin olacağı resmî metin çıkmadan bilinmediği için tahmin yazmıyoruz.</p>' + '<div class="ma">' + muhur(Y.ornek.k) + "</div>";
   })();
 
-  // ---------- Özet, noktalar, süzgeç ----------
-  var O = [["asgari", "Asgari ücret", 1], ["gelir", "Gelir vergisi dilimleri", !!Y.gelir.y27], ["mtv", "Motorlu taşıtlar vergisi", !!Y.mtv.y27], ["harc", "Harçlar", Y.harc.every(function (h) { return h.y27; })]]
-    .concat(Y.kalem.map(function (k) { return [k.id, k.ad, !!k.y27]; }), Y.erken.map(function (k) { return [k.id, k.ad, true]; })).sort(function (a, b) { return (a[2] ? 0 : 1) - (b[2] ? 0 : 1); });
-  var kes = O.filter(function (x) { return x[2]; }).length;
+  // ---------- Özet, süzgeç, arama ----------
+  var O = [["asgari", true], ["gelir", !!Y.gelir.y27], ["mtv", !!Y.mtv.y27], ["harc", Y.harc.every(function (h) { return h.y27; })], ["ceza", true]]
+    .concat(Y.kalem.map(function (k) { return [k.id, !!k.y27]; }), Y.erken.map(function (k) { return [k.id, true]; }));
+  var kes = O.filter(function (x) { return x[1]; }).length, KART = [].slice.call(document.querySelectorAll("main .kart[data-g]"));
   $("nKesin").textContent = kes; $("nBek").textContent = O.length - kes;
   if (O.length === kes) document.querySelector(".kapB").innerHTML = "<b>" + kes + "</b> değişikliğin hepsi kesin.";
-  $("nokta").innerHTML = O.map(function (x) { return '<a href="#' + x[0] + '" class="' + (x[2] ? "ok" : "bek") + '" title="' + esc(x[1]) + '" aria-label="' + esc(x[1] + (x[2] ? ", kesin" : ", bekliyor")) + '"></a>'; }).join("");
-  ["gelir", "mtv", "harc", "asgari"].forEach(function (id) { $(id).dataset.d = O.filter(function (x) { return x[0] === id; })[0][2] ? "ok" : "bek"; });
+  O.slice(0, 5).forEach(function (x) { $(x[0]).dataset.d = x[1] ? "ok" : "bek"; });
 
-  var SUZ = [["", "Hepsi"], ["maas", "Maaş ve aile"], ["vergi", "Vergi ve harç"], ["arac", "Araç"], ["banka", "Banka"], ["gunluk", "Günlük hayat"], ["bek", "Bekleyenler"]];
-  $("suz").innerHTML = SUZ.map(function (s, i) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (!i) + '">' + s[1] + "</button>"; }).join("");
+  // Türkçe harf farkı gözetmeden arar: "odeme" yazınca "ödeme" de bulunur
+  var HARF = { "ç": "c", "ğ": "g", "ı": "i", "ö": "o", "ş": "s", "ü": "u", "â": "a", "î": "i", "û": "u", "’": "", "'": "" };
+  function sade(s) { return s.toLocaleLowerCase("tr").replace(/[çğıöşüâîû’']/g, function (h) { return HARF[h]; }); }
+  function uyar(k, s) { return !s || (s === "bek" ? k.dataset.d === "bek" : (" " + k.dataset.g + " ").indexOf(" " + s + " ") >= 0); }
+  var SUZ = [["", "Hepsi"]].concat(GRUP.map(function (g) { return [g[0], g[2]]; }), O.length > kes ? [["bek", "Bekleyenler"]] : []), secili = "", zaman;
+  $("suz").innerHTML = SUZ.map(function (s, i) { return '<button type="button" data-s="' + s[0] + '" aria-pressed="' + (!i) + '">' + s[1] + " <small>" + KART.filter(function (k) { return k.id !== "stopaj" && uyar(k, s[0]); }).length + "</small></button>"; }).join("");
   function suz(s) {
-    var n = 0;
+    secili = s;
+    var n = 0, q = sade($("ara").value.trim()).split(/\s+/).filter(Boolean);
     document.querySelectorAll("#suz button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.s === s ? "true" : "false"); });
-    document.querySelectorAll("main .kart[data-g]").forEach(function (k) {
-      var ac = !s || (s === "bek" ? k.dataset.d === "bek" : (" " + k.dataset.g + " ").indexOf(" " + s + " ") >= 0);
+    KART.forEach(function (k) {
+      var m = q.length ? k._m || (k._m = sade(k.textContent + " " + (k.dataset.ara || ""))) : "";
+      var ac = uyar(k, s) && q.every(function (x) { return m.indexOf(x) >= 0; });
       k.hidden = !ac; if (ac) n++;
     });
-    [["digB", "kalem"], ["erkenB", "erken"], ["ayniB", "ayni"]].forEach(function (b) { $(b[0]).hidden = $(b[1]).hidden = !$(b[1]).querySelector(".kart:not([hidden])"); });
-    $("digB").textContent = s === "bek" ? "Öteki bekleyenler" : "Öteki değişiklikler"; $("bosS").hidden = !!n;
+    document.querySelectorAll(".grup").forEach(function (g) { g.hidden = !g.querySelector(".kart:not([hidden])"); });
+    document.documentElement.classList.toggle("suzulu", !!(s || q.length));
+    $("fisK").hidden = !!(s || q.length);
+    $("bosS").hidden = !!n; $("bosS").textContent = q.length ? "Bu aramaya uyan bir değişiklik bulamadım." : "Bu konuda bekleyen bir şey kalmadı 🎉";
+    $("araN").textContent = q.length ? (n ? n + " sonuç" : "Sonuç yok") : "";
   }
-  $("suz").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) { suz(b.dataset.s); if (window.Rapor && Rapor.bolum) Rapor.bolum("2027-" + (b.dataset.s || "hepsi")); } });
-  // Süzgeç açıkken bir noktaya dokunulursa gizli karta gidebilsin
-  $("nokta").addEventListener("click", function (e) { if (e.target.closest("a")) suz(""); });
+  $("suz").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    suz(b.dataset.s); b.scrollIntoView({ block: "nearest", inline: "center" });
+    var ust = document.querySelector("main").getBoundingClientRect().top; if (ust < 0) window.scrollBy(0, ust - $("suz").offsetHeight - 8);
+    if (window.Rapor && Rapor.bolum) Rapor.bolum("2027-" + (b.dataset.s || "hepsi"));
+  });
+  $("ara").addEventListener("input", function () { clearTimeout(zaman); zaman = setTimeout(function () { suz(secili); }, 120); });
+  $("araF").addEventListener("submit", function (e) { e.preventDefault(); suz(secili); $("ara").blur(); });
+  // Süzgeç açıkken bir bağlantı gizli karta gidiyorsa önce hepsini aç
+  document.querySelector(".wrap").addEventListener("click", function (e) {
+    var b = e.target.closest('a[href^="#"]'), h = b && document.getElementById(b.getAttribute("href").slice(1));
+    if (!h) return;
+    if (h.hidden) { $("ara").value = ""; suz(""); }
+    ac(h);
+  });
+  function ac(h) { var g = h.closest(".kisa"); if (g) g.classList.remove("kisa"); }
+  document.querySelector("main").addEventListener("click", function (e) {
+    var b = e.target.closest(".daha"); if (!b) return;
+    var g = b.parentNode, ilk = g.querySelectorAll(".kart")[3]; ac(ilk); ilk.tabIndex = -1; ilk.focus({ preventScroll: true });
+  });
 
   $("dip").innerHTML = "Resmî Gazete’nin " + esc(gun(Y.kontrol)) + " sayısına kadar bakıldı. Kişisel derlemedir, işlem yapmadan önce mühürdeki metne bak.";
 
@@ -219,7 +307,7 @@
   if ("IntersectionObserver" in window && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     var G = new IntersectionObserver(function (L) { L.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("geldi"); G.unobserve(x.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
     document.documentElement.classList.add("canli");
-    document.querySelectorAll("main .kart").forEach(function (k) { G.observe(k); });
+    document.querySelectorAll("main .kart, #fisK").forEach(function (k) { G.observe(k); });
   }
-  if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) h.scrollIntoView(); }
+  if (location.hash.length > 1) { var h = document.getElementById(location.hash.slice(1)); if (h) { ac(h); h.scrollIntoView(); } }
 })();

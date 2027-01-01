@@ -50,27 +50,37 @@
     </div>
     <div class="kapYazi">
       <p class="kapB"><b id="nKesin">–</b> değişiklik kesin, <b id="nBek">–</b> konu bekliyor.</p>
-      <p class="kapA">Mührü olan rakam Resmî Gazete, TCMB ya da BDDK metninden okundu, mühre dokununca açılır. Açıklanmayanı tahminle doldurmuyoruz.</p>
-      <div class="nokta" id="nokta"></div>
+      <p class="kapA">Her rakam Resmî Gazete’den ya da kurumun kendi metninden okundu. Mühre dokununca o metin açılır.</p>
+      <p class="kapN" id="kapN"></p>
     </div>
     <div class="kapS" id="kapS"></div>
   </section>
 
+  <form class="ara" id="araF" role="search">
+    <label><span aria-hidden="true">🔎</span><input type="search" id="ara" placeholder="Ne değişti? Örnek: pasaport, kemer, kredi" aria-label="Değişikliklerde ara" autocomplete="off" enterkeyhint="search" maxlength="40"></label>
+    <span class="araN" id="araN" role="status"></span>
+  </form>
   <nav class="suz" id="suz" aria-label="Konu seç"></nav>
 
   <main>
+    <!-- Yazar kasa fişi: cebe en çok dokunan tutarlar, 2026 ve 2027 -->
+    <section class="fisK" id="fisK" aria-label="2027 fiyat fişi"><div class="fis" id="fis"></div></section>
     <div class="buyuk">
       <section class="kart" id="asgari" data-g="maas"></section>
       <section class="kart" id="gelir" data-g="vergi maas"></section>
       <section class="kart" id="mtv" data-g="arac vergi"></section>
       <section class="kart" id="harc" data-g="vergi"></section>
+      <section class="kart genis" id="ceza" data-g="arac" data-ara="hız radar emniyet kemeri alkol polis"></section>
     </div>
-    <h2 class="ara2" id="digB">Öteki değişiklikler</h2>
-    <div class="kucuk" id="kalem"></div>
-    <h2 class="ara2" id="erkenB">Yıl bitmeden değişenler</h2>
-    <div class="kucuk" id="erken"></div>
-    <h2 class="ara2" id="ayniB">Şimdilik değişmeyen</h2>
-    <div id="ayni"><section class="kart" id="stopaj" data-g="banka vergi" data-d="ok"></section></div>
+    <div id="kalem"></div>
+    <section class="grup" id="erkenG" aria-labelledby="erkenB">
+      <h2 class="ara2" id="erkenB"><span aria-hidden="true">⏳</span>Yıl bitmeden değişenler</h2>
+      <div class="kucuk" id="erken"></div>
+    </section>
+    <section class="grup" aria-labelledby="ayniB">
+      <h2 class="ara2" id="ayniB"><span aria-hidden="true">⚖️</span>Şimdilik değişmeyen</h2>
+      <div><section class="kart" id="stopaj" data-g="banka vergi" data-d="ok"></section></div>
+    </section>
     <p class="bosS" id="bosS" hidden>Bu konuda bekleyen bir şey kalmadı 🎉</p>
     <div class="ikili">
       <section class="kart" id="sirada" data-rapor="Sırada ne var"></section>

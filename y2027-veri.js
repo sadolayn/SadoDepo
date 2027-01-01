@@ -1,5 +1,5 @@
 /* y2027-veri.js — "2027’de ne değişti?" sayfasının (2027.html) bütün rakamları burada durur.
-   KURAL: Buraya yalnızca resmî metinde (Resmî Gazete, TCMB, BDDK, GİB) okunan rakam yazılır. Basın tahmini yazılmaz.
+   KURAL: Buraya yalnızca resmî metinde (Resmî Gazete, TCMB, BDDK, GİB, Emniyet, bakanlıklar) okunan rakam yazılır. Basın tahmini yazılmaz.
    Açıklanmayan her şeyin 2027 değeri null’dır; sayfa onu kendiliğinden "Henüz açıklanmadı" diye gösterir.
 
    AÇIKLANINCA NE YAPILIR?
@@ -109,11 +109,22 @@
         k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-17.pdf", "Yurt dışı çıkış harcı düzenlemesi"), k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-9.pdf", "Yurt Dışına Çıkış Harcı Tebliği (Seri No: 2)") }
     ],
 
+    // ---------- 4b) Trafik cezaları (TL) ----------
+    // hiz: [aşılan hız alt, üst (null = üstü), 2026, 2027, ehliyetin geri alındığı gün (0 = yok)]
+    ceza: {
+      ici: [[6, 10, 2000, 2556, 0], [11, 15, 4000, 5113, 0], [16, 20, 6000, 7669, 0], [21, 25, 8000, 10226, 0], [26, 35, 12000, 15339, 0], [36, 45, 15000, 19174, 0], [46, 55, 20000, 25566, 30], [56, 65, 25000, 31957, 60], [66, null, 30000, 38349, 90]],
+      disi: [[11, 15, 2000, 2556, 0], [16, 20, 4000, 5113, 0], [21, 25, 6000, 7669, 0], [26, 30, 8000, 10226, 0], [31, 40, 12000, 15339, 0], [41, 50, 15000, 19174, 0], [51, 60, 20000, 25566, 30], [61, 70, 25000, 31957, 60], [71, null, 30000, 38349, 90]],
+      satir: [["Kırmızı ışıkta geçmek", 5000, 6391], ["Elde telefon", 5000, 6391], ["Emniyet kemeri takmamak", 2500, 3195], ["Motosiklette kask takmamak", 2500, 3195], ["Çocuğu koltuksuz ya da kemersiz taşımak", 5000, 6391], ["Alkollü araç kullanmak, ilk kez", 25000, 31957]],
+      k26: rg("2026-02-27", 33181, "2026/02/20260227-0.htm", "7574 sayılı Kanun"),
+      k27: { ad: "Emniyet Genel Müdürlüğü, 2027 Yılı Trafik İdari Para Ceza Rehberi", kurum: "Emniyet", not: "2027 ceza rehberi", u: "https://www.trafik.gov.tr/kurumlar/trafik.gov.tr/trafik-para-cezasi/2027/2027-Yili-Trafik-Idari-Para-Ceza-Rehberi.pdf" }
+    },
+
     // ---------- 5) Diğer değişiklikler ----------
     // ek: başka dayanaklar, [[kaynak, bağlantı yazısı], …].
     // k26: 2026 rakamının ayrı kaynağı (değişiklik metni eski rakamı da yazıyorsa gerekmez).
-    // g: maas | vergi | arac | banka | gunluk.  y27 null ise kart "Henüz açıklanmadı" olur.
-    // Birden çok sınırı olan kalemde y26/y27 yerine tablo: [satır, 2026, 2027]; y27: true yazılır.
+    // g: maas | vergi | arac | banka | saglik | gunluk. İlki kartın duracağı başlık, ötekiler süzgeçte de çıkacağı yerler.  y27 null ise kart "Henüz açıklanmadı" olur.
+    // Birden çok sınırı olan kalemde y26/y27 yerine tablo: [satır, 2026, 2027]; y27: true yazılır. Sütun adı farklıysa sut: ["…", "…"].
+    // yeni: "YYYY-AA-GG" kartta bir hafta "Yeni" yazar.  ara: aramada bulunması için eş anlamlı sözcükler.
     kalem: [
       { id: "bagli", g: "maas", ik: "🔗", ad: "Asgari ücretle birlikte değişenler", y27: true, baslik: "Tutar (TL)", tablo: [["İşsizlik maaşı, asgari ücretlide", "13.111,72", "17.055,96"], ["İşsizlik maaşı, en çok", "26.223,44", "34.111,91"], ["Genel sağlık sigortası primi, aylık", "1.981,80", "2.577,96"], ["SGK priminin kesildiği en yüksek maaş", "297.270", "386.694"], ["BES’te devlet katkısı, yılda en çok", "79.272", "103.118,40"]],
         ac: "Hepsi brüt asgari ücrete bağlı; 2027 tutarlarını kurallarına göre biz hesapladık. İşsizlik maaşında damga vergisi düşüldü. Sağlık primi, sigortası olmayıp primini kendi ödeyenler için.",
@@ -139,6 +150,18 @@
         ac: "Vergi değeri artık yeniden değerleme oranının tamamı kadar artıyor; 7566 sayılı Kanun’dan önce yarısı kadar artardı. Vergi belediyeye iki taksitte ödenir.",
         ek: [[rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-27.pdf", "Emlak Vergisi Kanunu Genel Tebliği (Seri No: 89)"), "Kuralın tebliği"]],
         k27: rg("2026-11-24", 33440, "2026/11/20261124-3.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 599)") },
+      { id: "miras", yeni: "2027-01-01", g: "vergi", ik: "🎁", ad: "Miras ve hediyede vergisiz tutar", y27: true, baslik: "Kişi başına (TL)", tablo: [["Miras: eş ve çocukların her biri", "2.907.136", "3.716.191"], ["Miras: çocuk yoksa eş", "5.817.845", "7.436.951"], ["Para ya da mal bağışı", "66.935", "85.563"], ["Yarışma ve çekiliş ikramiyesi", "66.935", "85.563"]],
+        ac: "Bu tutara kadar veraset ve intikal vergisi alınmaz, aşan kısım vergilenir.", ara: "veraset intikal bağış piyango",
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-22.pdf", "Veraset ve İntikal Vergisi Kanunu Genel Tebliği (Seri No: 57)"),
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-13.pdf", "Veraset ve İntikal Vergisi Kanunu Genel Tebliği (Seri No: 58)") },
+      { id: "kagit", yeni: "2027-01-01", g: "vergi gunluk", ik: "🪪", ad: "Kimlik, ruhsat ve çek bedelleri", y27: true, baslik: "Belge (TL)", tablo: [["Kimlik kartı, değiştirme", "220", "281"], ["Kimlik kartı, kayıp", "440", "562"], ["Aile cüzdanı", "1.202", "1.537"], ["Araç ruhsatı", "1.511", "1.932"], ["Vekâletname kâğıdı", "298", "380"], ["Çek yaprağı", "95", "121"]],
+        ac: "Devletin belge başına aldığı değerli kâğıt bedeli. Pasaport defteri 1.351’den 1.727, sürücü belgesi 1.690’dan 2.160 TL’ye çıktı; harçları ayrıca ödenir.", ara: "nüfus cüzdanı tescil belgesi değerli kâğıt noter",
+        k26: rg("2025-12-24", 33117, "2025/12/20251224-6.htm", "Değerli Kâğıtlar Kanunu Genel Tebliği (Sıra No: 97)"),
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-8.pdf", "Değerli Kâğıtlar Kanunu Genel Tebliği (Sıra No: 103)") },
+      { id: "cop", yeni: "2027-01-01", g: "vergi gunluk", ik: "🚰", ad: "Su faturasındaki çevre temizlik vergisi", y27: true, baslik: "Evde, metreküp başına", tablo: [["Büyükşehir belediyeleri", "4 TL", "5 TL"], ["Öteki belediyeler", "3 TL", "3,80 TL"]],
+        ac: "Evlerde kullanılan suya göre hesaplanır, su faturasıyla ödenir.", ara: "çöp vergisi belediye",
+        k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-24.pdf", "Belediye Gelirleri Kanunu Genel Tebliği (Seri No: 59)"),
+        k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-16.pdf", "Belediye Gelirleri Kanunu Genel Tebliği (Seri No: 60)") },
       { id: "akaryakit", g: "vergi", ik: "⛽", ad: "Akaryakıtta kendiliğinden ÖTV artışı", y26: null, y27: "Yok", y27not: "Ocak-Haziran 2027",
         ac: "Kanuna göre benzin, motorin ve LPG’nin ÖTV’si ocakta üretici enflasyonu kadar artacaktı; ilk altı ayda bu artış uygulanmayacak. Pompa fiyatı petrol ve kur nedeniyle yine değişebilir.",
         k27: rg("2026-12-31", 33477, "2026/12/20261231-4.pdf", "Cumhurbaşkanı Kararı (12186)") },
@@ -172,6 +195,10 @@
       { id: "esnaf", g: "banka", ik: "🧰", ad: "Halkbank’ın destekli esnaf kredisi", y26: null, y27: "En az %33’ü", y27not: "faturayla satıcıya ya da nakde kapalı ticari karta",
         ac: "Hazine faiz destekli işletme kredisinde 2027 boyunca geçerli. Krediden alınan ücret ve komisyonların toplamı da kredinin yüzde 2’sini aşamaz.",
         k27: rg("2026-12-31", 33477, "2026/12/20261231-10.pdf", "Cumhurbaşkanı Kararı (12192)") },
+      { id: "ciftci", yeni: "2027-01-01", g: "banka", ik: "🚜", ad: "Çiftçiye faizsiz mikro kredi", y26: null, y27: "500.000 TL’ye kadar", y27not: "küçük ölçekli bitkisel ve hayvansal üretimde",
+        ac: "Ziraat Bankası ve Tarım Kredi Kooperatifleri veriyor, faizin tamamını Hazine karşılıyor. Traktör kredisinde üst sınır 3 milyon TL. 2029 sonuna kadar geçerli.", ara: "tarım ziraat hayvancılık traktör",
+        ek: [[rg("2026-12-31", 33477, "2026/12/20261231-9.pdf", "Cumhurbaşkanı Kararı (12191)"), "Ziraat Katılım kararı"]],
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-8.pdf", "Cumhurbaşkanı Kararı (12190)") },
       { id: "trafik", g: "arac", ik: "🛡️", ad: "Trafik sigortası, araç başına maddi teminat", y26: "400.000 TL", y27: "550.000 TL",
         ac: "Kişi başına sağlık ve sakatlanma-ölüm teminatları da ayrı ayrı 3,6 milyondan 5 milyon TL’ye çıktı.",
         k26: rg("2025-12-27", 33120, "2025/12/20251227-10.htm", "SEDDK Yönetmeliği"),
@@ -180,7 +207,7 @@
         ac: "Motoru 50 cm³’ü, elektriklisi 4 kW’ı geçmeyen araçları işleten sorumluluğunun dışında tutan istisna kalktı; motosiklet gibi zorunlu sigortaya giriyorlar. İstisna artık elektrikli skuter için.",
         k27: rg("2026-02-27", 33181, "2026/02/20260227-0.htm", "7574 sayılı Kanun, madde 28 ve 35") },
       { id: "kiralama", g: "arac", ik: "🔑", ad: "Araç kiralarken depozito", y26: null, y27: "En çok 3 günlük kira", y27not: "1-6 günlük kiralamada; 7-29 günde en çok 7 günlük",
-        ac: "Depozito 7 gün içinde geri verilir. Teslimden 24 saat öncesine kadar iptal ücretsiz, 1 saate kadar gecikmeden bedel alınmaz, çek ve senet istenemez.",
+        ac: "Depozito 7 gün içinde geri verilir. Teslimden 24 saat öncesine kadar iptal ücretsiz, 1 saate kadar gecikmeden bedel alınmaz, çek ve senet istenemez. Yeni işletmeler 6 yaşından büyük araç kiralayamaz; eskiler için bu kural 1 Ocak 2028’de başlıyor.",
         k27: rg("2026-08-15", 33341, "2026/08/20260815-1.htm", "Ticaret Bakanlığı Yönetmeliği") },
       { id: "plaka", g: "arac", ik: "🔢", ad: "Araç plakaları", y26: "Karekodsuz", y27: "Karekodlu",
         ac: "1 Ocak’tan sonra basılan plakalarda karekod ve seri numarası olacak. Eski plakan geçerli; yeniden basım gerektiren bir işlem olmadıkça değiştirmen gerekmiyor.",
@@ -188,6 +215,21 @@
       { id: "ikinciel", g: "arac", ik: "🚙", ad: "Sıfıra yakın aracın ikinci el satışı", y26: "6 ay ve 6.000 km", y27: "4 ay",
         ac: "Araç ticareti yapanların yeni tescilli aracı satabilmesi için beklenen süre kısaldı, kilometre şartı kalktı. Kural 1 Temmuz 2027’ye kadar sürecek.",
         k27: rg("2026-12-25", 33471, "2026/12/20261225-4.htm", "Motorlu Kara Taşıtlarının Ticareti Yönetmeliği değişikliği") },
+      { id: "muayene", yeni: "2027-01-01", g: "saglik", ik: "🩺", ad: "Muayene ve reçete katılım payı", y27: true, sut: ["Ocak 2026", "2027"], baslik: "Hastanın ödediği", tablo: [["Devlet hastanesi", "26 TL", "50 TL"], ["Eğitim ve araştırma, devlet üniversitesi", "26 TL", "90 TL"], ["Özel hastane", "60 TL", "100 TL"], ["Reçete, 3 kutuya kadar", "3,76 TL", "4,81 TL"], ["Sonraki her kutu", "1,25 TL", "1,60 TL"]],
+        ac: "Muayene tutarları temmuzda yükselmişti, ocakta aynı kaldı; 1 Ocak’ta artan reçete payı. Aile hekimi ücretsiz, onun sevkiyle gidilen hastanede tutar yarıya iner.", ara: "sgk hastane ilaç eczane doktor",
+        ek: [[rg("2026-07-01", 33297, "2026/07/20260701-13.htm", "SGK Sağlık Uygulama Tebliği değişikliği"), "Temmuz tebliği"]],
+        k26: rg("2025-12-31", 33124, "2025/12/20251231-11.htm", "SGK Sağlık Uygulama Tebliği değişikliği"),
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-23.pdf", "SGK Sağlık Uygulama Tebliği değişikliği") },
+      { id: "oed", yeni: "2027-01-01", g: "saglik", ik: "💓", ad: "İşyerinde otomatik şok cihazı", y26: null, y27: "500 ve üzeri çalışan", y27not: "200-499 çalışanda 1 Ocak 2028, 100-199 çalışanda 1 Ocak 2029",
+        ac: "Kalbi duran kişiye ilk müdahalede kullanılan cihaz zorunlu oluyor. Her yıl yangın tatbikatı da zorunlu; mevcut acil durum planları bir yıl içinde yenilenecek.", ara: "defibrilatör oed iş güvenliği işveren tatbikat",
+        k27: rg("2026-12-31", 33477, "2026/12/20261231-16.htm", "İşyerlerinde acil durumlar yönetmeliği değişikliği") },
+      { id: "tapu", yeni: "2027-01-01", g: "gunluk banka", ik: "🔐", ad: "Tapuda Güvenli Ödeme Sistemi", y26: null, y27: "Ödeme sistemden", y27not: "nakit, havale ve EFT ile ödenen kısım için",
+        ac: "Ev ya da arsa alırken banka kredisi dışında kalan para bu sistemden geçer; kullanım bedeli satıcıya aktarılan tutardan düşülür. Yönetmelikteki başlangıç 1 Aralık 2026’ydı; Bakanlığın bunu 1 Ocak diye duyurduğunu haberlerden okuduk.", ara: "ev konut arsa satış emlak gayrimenkul",
+        ek: [[rg("2026-10-01", 33387, "2026/10/20261001-1-1.htm", "Taşınmaz Ticareti Yönetmeliği değişikliği"), "Tarihi değiştiren metin"]],
+        k27: rg("2026-04-29", 33238, "2026/04/20260429-4.htm", "Taşınmaz Ticareti Yönetmeliği değişikliği") },
+      { id: "gida", yeni: "2027-01-01", g: "gunluk", ik: "🍓", ad: "Gıda etiketinde aldatıcı görsel", y26: null, y27: "Yasak", y27not: "yalnızca aroma kullanılan üründe gerçek meyve resmi olamaz",
+        ac: "Karıştırılabilecek üründe “tadında”, “lezzetinde” gibi sözler de kullanılamaz. Uyum süresi 31 Aralık’ta doldu; uymayan ürün, ithal olanlar da dâhil, satılamaz.", ara: "ambalaj market aroma",
+        k27: rg("2024-04-06", 32512, "2024/04/20240406-17.htm", "Türk Gıda Kodeksi etiketleme yönetmeliği değişikliği") },
       { id: "hakem", g: "gunluk", ik: "⚖️", ad: "Tüketici hakem heyetine başvuru sınırı", y26: "186.000 TL", y27: "237.000 TL",
         ac: "Bu tutarın altındaki tüketici uyuşmazlıklarında mahkemeye değil, hakem heyetine başvurulur.",
         k26: rg("2025-12-23", 33116, "2025/12/20251223-5.htm", "Ticaret Bakanlığı Tebliği"),
@@ -203,8 +245,9 @@
       { id: "kasa", g: "gunluk", ik: "🧾", ad: "Yazar kasadan fatura", y26: "Bilgi fişi", y27: "e-Arşiv Fatura",
         ac: "Faturalı alışverişte kasadan çıkan bilgi fişi artık kâğıt fatura yerine geçmiyor; izinli yazar kasalar doğrudan e-Arşiv Fatura kesebilecek. Faturasız alışverişteki olağan kasa fişi sürüyor.",
         k27: rg("2026-11-24", 33440, "2026/11/20261124-2.htm", "Vergi Usul Kanunu Genel Tebliği (Sıra No: 598)") },
-      { id: "poset", g: "gunluk", ik: "🛍️", ad: "Plastik poşet geri kazanım payı", y26: "107 kuruş", y27: "130 kuruş",
-        ac: "Satış noktalarının poşet başına ödediği pay.",
+      { id: "poset", g: "gunluk", ik: "🛍️", ad: "Plastik poşet", y27: true, baslik: "Poşet başına", tablo: [["Kasada ödenen", "1 TL", "1,30 TL"], ["Mağazanın ödediği pay", "1,07 TL", "1,30 TL"]],
+        ac: "Mağaza poşeti bundan ucuza da pahalıya da satamaz. Zincir mağazalar kasada bez çanta ya da kâğıt torba gibi bir seçenek de bulunduracak.", ara: "market torba naylon",
+        ek: [[{ u: "https://www.alomaliye.com/wp-content/uploads/2026/12/plastik-poset-usul-ve-esaslar.pdf" }, "Bakanlık yazısı (alomaliye)"]],
         k26: rg("2025-12-30", 33123, "2025/12/20251230-6.htm", "Çevre Bakanlığı Tebliği (2026/1)"),
         k27: rg("2026-12-18", 33464, "2026/12/20261218-6.htm", "Çevre Bakanlığı Tebliği (2027/1)") },
       { id: "zam", g: "maas", ik: "🧓", ad: "Memur ve emekli maaş artışı", y26: null, y27: null,
@@ -241,7 +284,10 @@
         kOnce: rg("2024-11-27", 32735, "2024/11/20241127-24.pdf", "Cumhurbaşkanı Kararı (9160)"), k: rg("2026-12-31", 33477, "2026/12/20261231-6.pdf", "Cumhurbaşkanı Kararı (12188)") },
       { id: "sermaye", g: "vergi", ik: "🏛️", ad: "Şirket sermayesini yükseltme süresi", once: "31 Aralık 2026", simdi: "31 Aralık 2027",
         ac: "Sermayesi anonim şirkette 250.000, limitet şirkette 50.000 TL’nin altında kalanlara bir yıl daha verildi. Süresinde yükseltmeyen şirket dağılmış sayılıyor.",
-        k: rg("2026-10-17", 33403, "2026/10/20261017-12.htm", "Ticaret Bakanlığı Tebliği") }
+        k: rg("2026-10-17", 33403, "2026/10/20261017-12.htm", "Ticaret Bakanlığı Tebliği") },
+      { id: "evdesaglik", yeni: "2027-01-01", g: "saglik", ik: "🏡", ad: "Evde sağlık hizmeti", simdi: "En geç 3 günde", simdiNot: "başvuru sonucu ve ilk ev ziyareti",
+        ac: "Yatağa ya da cihaza bağımlı hastalar ile yaşlılığı yüzünden hastaneye gitmekte zorlananlar için. e-Nabız’dan, aile hekiminden ya da 08.00-22.00 arasında Bakanlığın çağrı merkezinden başvurulur.", ara: "yaşlı hasta bakım palyatif",
+        k: rg("2026-06-23", 33289, "2026/06/20260623-1.htm", "Evde Sağlık ve Palyatif Bakım Yönetmeliği") }
     ],
 
     // ---------- 7) Mevduat stopajı: değişmedi, bu yüzden sayaca girmez ----------
@@ -255,12 +301,21 @@
     sirada: [
       { t: "2026-12-31", ad: "Vergi dilimleri, MTV ve harçlar", ac: "Hepsi Resmî Gazete’nin 5. mükerrer sayısında yayımlandı; yukarıdaki kutular buna göre dolduruldu." },
       { t: "2027-01-04", ad: "Aralık enflasyonu", ac: "Memur ve emekli zammı ile kira artışındaki ortalama belli olur." },
+      { t: "2027-01-10", ad: "Eski çıkış harcı için son gün", ac: "2026 tutarıyla (1.250 TL) ödenmiş yurt dışı çıkış harcı bugüne kadar geçerli." },
       { t: "2027-01-21", ad: "TCMB faiz kararı", ac: "Yılın ilk Para Politikası Kurulu toplantısı." },
       { t: "2027-02-01", ad: "MTV birinci taksit için son gün", ac: "31 Ocak pazara geldiği için süre pazartesiye uzar." },
       { t: "2027-02-05", ad: "Vergi borcunu taksitlendirmede son başvuru", ac: "72 aya kadar taksit için. İlk taksit de şubatta ödenir." },
       { t: "2027-03-17", ad: "Borç yapılandırmada son başvuru", ac: "Kart ve ihtiyaç kredisi borcunu 48 aya kadar yapılandırmak için tanınan 3 aylık süre dolar." },
       { t: "2027-05-31", ad: "Emlak vergisinde birinci taksit için son gün", ac: "Birinci taksit mart, nisan ve mayısta; ikincisi kasımda ödenir." },
-      { t: "2027-07-01", ad: "Kart limitinde yeni dönem", ac: "Gelir bilgisini doğrulayacak veri paylaşım sistemi için son gün. Banka başına 400.000 TL’ye kadar tanınan kolaylık da biter." }
+      { t: "2027-07-01", ad: "Kart limitinde yeni dönem", ac: "Gelir bilgisini doğrulayacak veri paylaşım sistemi için son gün. Banka başına 400.000 TL’ye kadar tanınan kolaylık da biter." },
+      { t: "2027-07-01", ad: "Araç kiralama yetki belgesi", ac: "Mevcut kiralama işletmelerinin belge alması için tanınan süre dolar." }
+    ],
+
+    // ---------- 9) Fiyat fişi ----------
+    // [yazı, gittiği kart, 2026, 2027]; tutarlar yukarıdaki kartlarla aynı olmalı (test/y2027_test.js karşılaştırır)
+    fis: [
+      ["Market poşeti", "poset", 1, 1.3], ["Reçete payı", "muayene", 3.76, 4.81], ["Mobil EFT", "eft", 7.97, 9.64], ["Kimlik kartı", "kagit", 220, 281],
+      ["Çıkış harcı", "harc", 1250, 1590], ["Pasaport defteri", "kagit", 1351, 1727], ["Kırmızı ışık", "ceza", 5000, 6391], ["B ehliyeti", "harc", 6754.6, 8634.4], ["Telefon kaydı", "telefon", 54258, 69358]
     ],
 
     // Geçen yılın ve bu yılın örneği: neden tahmin yazmıyoruz?
