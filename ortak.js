@@ -404,8 +404,8 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", karekod); else karekod();
 
-  // ---- 4) Site menüsü (15 Kasım 2026): PC'de solda yan menü (1200 px ve üstü), telefonda altta sağa kayan çubuk (1000 px altı) ----
-  // Sıra ikisinde de aynı. Bulunulan sayfa altınla yanar; telefonda çubuk açılışta ona kayar. Menüye yeni sayfa eklemek için yalnızca MENU dizisine satır ekle.
+  // ---- 4) Site menüsü (15 Kasım 2026): PC'de solda yan menü (1200 px ve üstü), telefonda altta çubuk ve raflar (1000 px altı) ----
+  // Sıra ikisinde de aynı. Bulunulan sayfa altınla yanar. Menüye yeni sayfa eklemek için yalnızca MENU dizisine satır ekle.
   // Oyunlarda, alt bilgisi olmayan (data-footer="yok") ve kendi alt çubuğu olan (data-gezinti="yok") sayfalarda yok; istemeyen sayfa: <body data-menu="yok">.
   // "📱 Telefonda aç" yan menünün içine, en alta taşınır (menünün üstüne binmesin diye).
   var MENU = [
@@ -467,12 +467,13 @@
   var UST = { 2027: "takvim", cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
   IKON.taksit = '<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M3.5 9.8h17"/><path d="M7.500 14.500h.01M11 14.500h.01M14.500 14.500h.01" stroke-width="2.4"/>';
   // Taksit yalnızca alt çubukta (30 Aralık 2026, ziyaretçi önerisi). Sırayı ziyaretçi değiştirebilir (altduzen.js); burada kayıtlı sıra uygulanır.
+  var KISA = ["index", "isbank", "banka", "hesap", "haberler", "gazete", "takvim", "piyasa"]; // çubukta hazır gelen kısayollar: ilk dördü telefonda, sekizi geniş ekranda
   function altSira(L) {
     var k = null; try { k = JSON.parse(localStorage.getItem("altSira") || "null"); } catch (e) {}
     if (!Array.isArray(k)) return L;
     var S = k.map(function (x) { return L.filter(function (m) { return m[0] === x; })[0]; }).filter(function (m, i, A) { return m && A.indexOf(m) === i; });
     L.forEach(function (m, i) { if (S.indexOf(m) < 0) S.splice(i ? S.indexOf(L[i - 1]) + 1 : 0, 0, m); }); // sonradan eklenen sayfa, asıl komşusunun yanına girer
-    S.ozel = true; return S;
+    return S;
   }
   function siteMenu() {
     var bd = document.body;
@@ -503,15 +504,35 @@
       "#sMenu .lg{margin:0 0 6px}#sMenu .lg img{height:20px;display:block}#sMenu h6{font-size:0;margin:6px 0;width:28px;height:1px;background:rgba(128,128,128,.4)}" +
       "#sMenu a.m{display:flex;justify-content:center;align-items:center;width:44px;height:38px;border-radius:11px;font-size:19px;text-decoration:none;opacity:.9}#sMenu a.m .l{display:none}" +
       "#sMenu a.m:hover{background:rgba(224,162,79,.12);opacity:1}#sMenu a.m.on{background:rgba(224,162,79,.2);box-shadow:inset 2px 0 0 #e0a24f;opacity:1}#sMenu .alt{display:none}}" +
-      // Telefon: altta kayan çubuk
+      // Telefon: altta sabit çubuk (dört kısayol + Menü) ve Menü'ye dokununca açılan raflar. Hiçbir şey sağa kaymaz.
       "@media (max-width:999px){html.tbVar body{padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}" +
       "#sTab{display:block;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;max-width:560px;margin:0 auto;border-radius:20px;background:rgba(14,14,14,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid #2a2a2a;box-shadow:0 10px 30px rgba(0,0,0,.4);overflow:hidden}" +
-      "#sTab .ic{display:flex;gap:2px;padding:7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}#sTab .ic::-webkit-scrollbar{display:none}" +
-      "#sTab.sg .ic{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}" +
-      "#sTab.sl .ic{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px);mask-image:linear-gradient(90deg,transparent,#000 34px)}" +
-      "#sTab.sg.sl .ic{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,transparent,#000 34px,#000 calc(100% - 34px),transparent)}" +
-      "#sTab a{flex:0 0 auto;min-width:62px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 6px;border-radius:13px;font:600 11px system-ui,sans-serif;color:#b8b8b8;text-decoration:none;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}" +
+      "#sTab .ic{display:flex;gap:2px;padding:7px}#sTab:not(.dz) .ic a:nth-of-type(n+5){display:none}" +
+      "#sTab a{flex:1 1 0;min-width:0;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 6px;border-radius:13px;font:600 11px system-ui,sans-serif;color:#b8b8b8;text-decoration:none;transition:background .2s,transform .15s;-webkit-tap-highlight-color:transparent}" +
       "#sTab a span{font-size:19px;line-height:1.2}html.ikonlu #sTab a span{display:flex;align-items:center;justify-content:center;height:24px}#sTab a span svg{display:block}#sTab a.on{color:#f3d38a;background:rgba(224,162,79,.14)}#sTab a:active{transform:scale(.94)}" +
+      "#sTab .mnB{flex:1.15 1 0;min-width:0;margin:0 3px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 4px;border:0;border-radius:14px;background:linear-gradient(160deg,#f3d38a,#e0a24f);color:#1a1205;font:700 11px system-ui,sans-serif;cursor:pointer;transition:transform .15s;-webkit-tap-highlight-color:transparent}" +
+      "#sTab .mnB:active{transform:scale(.94)}#sTab.dz .mnB{display:none}#sTab .mnB .mnI{position:relative;display:block;width:24px;height:24px}#sTab .mnB svg{position:absolute;inset:0;transition:transform .25s cubic-bezier(.2,.7,.2,1),opacity .2s}" +
+      "#sTab .mnB .mnX{opacity:0;transform:rotate(-90deg)}#sTab .mnB[aria-expanded=true] .mnX{opacity:1;transform:none}#sTab .mnB[aria-expanded=true] .mnR{opacity:0;transform:rotate(90deg)}" +
+      "#sTab a:focus-visible,#sTab .mnB:focus-visible,#sRaf a:focus-visible,#sRaf button:focus-visible{outline:2px solid #f3d38a;outline-offset:2px}" +
+      // Raflar: her konu bir raf, her bölüm rafta bir kutu, adı rafın önündeki etikette
+      "#sPerde{position:fixed;inset:0;z-index:89;background:rgba(0,0,0,.6);opacity:0;visibility:hidden;touch-action:none;transition:opacity .2s,visibility .2s}" +
+      "#sRaf{display:block;position:fixed;left:10px;right:10px;bottom:110px;z-index:90;max-width:560px;margin:0 auto;box-sizing:border-box;padding:12px 12px 10px;border-radius:20px;border:1px solid #5a4320;background:#0b0b0b;box-shadow:0 18px 44px rgba(0,0,0,.6);overflow-y:auto;overscroll-behavior:contain;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity .2s,transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s}" +
+      "html.rafVar #sTab{z-index:91}html.rafAcik #sPerde,html.rafAcik #sRaf{opacity:1;visibility:visible}html.rafAcik #sRaf{transform:none}" +
+      "#sRaf .rB{display:flex;align-items:center;gap:8px;margin:0 2px 4px 4px}#sRaf .rB b{flex:1;min-width:0;white-space:nowrap;font:italic 700 18px Georgia,'Times New Roman',serif;color:#f3d38a}" +
+      "#sRaf .rB a,#sRaf .rB button{display:flex;align-items:center;gap:6px;min-height:36px;box-sizing:border-box;padding:0 12px;border:1px solid #333;border-radius:999px;background:none;color:#cfcfcf;font:600 12.5px system-ui,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+      "#sRaf .rB a.on{border-color:#e0a24f;color:#f3d38a}#sRaf .rB svg{display:block}#sRaf .rB a:active,#sRaf .rB button:active{transform:scale(.96)}" +
+      "#sRaf .rR{position:relative;display:flex;padding-top:6px}#sRaf .rR::before{content:'';position:absolute;left:0;right:0;bottom:25px;height:5px;border-radius:2px;background:linear-gradient(#b98a45,#6b4d20 45%,#3a2910);box-shadow:0 7px 10px rgba(0,0,0,.55)}" +
+      "#sRaf .rG{display:flex;flex-direction:column;flex:5 1 0;min-width:0}#sRaf .rG.rT{flex:0 0 auto;margin:0 5px 0 8px}#sRaf h6{margin:0 0 5px 4px;font:700 11px system-ui,sans-serif;letter-spacing:.14em;color:#8f8f8f}#sRaf .rT h6{text-align:center;margin-left:0;letter-spacing:.1em}" +
+      "#sRaf .rK{display:flex}#sRaf .rK a{flex:1 1 auto;min-width:40px;display:flex;flex-direction:column;align-items:center;color:#d6d6d6;font:600 11px/25px system-ui,sans-serif;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}" +
+      "#sRaf .rK span{position:relative;display:flex;align-items:center;justify-content:center;width:40px;height:38px;margin-bottom:5px;box-sizing:border-box;border:1px solid #3a3a3a;border-bottom:0;border-radius:9px 9px 2px 2px;background:linear-gradient(#232323,#151515);color:#e6cf9c;font-size:19px;transition:transform .15s}" +
+      "#sRaf .rK span::before{content:'';position:absolute;top:-1px;left:50%;width:12px;height:3px;margin-left:-6px;border-radius:0 0 3px 3px;background:#8a6a35}#sRaf .rK svg{display:block}#sRaf .rK a:active span{transform:translateY(-4px)}" +
+      "#sRaf .rK a.on{color:#f3d38a}#sRaf .rK a.on span{background:linear-gradient(160deg,#f3d38a,#e0a24f);border-color:#e0a24f;color:#1a1205}" +
+      "html.rafAcik #sRaf .rK a{animation:rafKon .32s cubic-bezier(.2,.7,.2,1) both}html.rafAcik #sRaf .rR:nth-of-type(3) .rK a{animation-delay:.06s}html.rafAcik #sRaf .rR:nth-of-type(4) .rK a{animation-delay:.12s}@keyframes rafKon{from{opacity:0;transform:translateY(-10px)}}" +
+      "@media (max-width:399px){#sRaf .rB b{font-size:16px}#sRaf .rB a,#sRaf .rB button{padding:0 10px}}" +
+      "@media (max-width:339px){#sRaf .rB b{font-size:15px}#sRaf .rB svg{display:none}#sRaf{padding-left:8px;padding-right:8px}#sRaf .rK a{min-width:36px}#sRaf .rK span{width:36px}}" +
+      // Katlanır telefonun iç ekranı, tablet ve yan tutulan telefon: çubukta sekiz kısayol
+      "@media (min-width:600px){#sTab,#sRaf{max-width:640px}#sTab:not(.dz) .ic a:nth-of-type(-n+8){display:flex}#sRaf .rG.rT{margin:0 14px 0 22px}#sRaf .rK span{width:46px;height:42px}#sRaf .rK a,#sRaf h6{font-size:12px}}" +
+      "@media (min-width:600px) and (max-height:520px){#sRaf{max-width:820px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px;padding:8px 12px 4px}#sRaf .rB,#sRaf .rR:last-child{grid-column:1/-1}#sRaf .rB{margin-bottom:0}#sRaf .rR{padding-top:2px}#sRaf .rK span{width:40px;height:34px}#sRaf h6{margin-bottom:3px}}" +
       // alttaki öteki sabit düğmeler çubuğun üstüne çıkar
       "html.tbVar #ortakGez,html.tbVar #ortakYukari{bottom:calc(84px + env(safe-area-inset-bottom))!important}" +
       "html.tbVar .fab{bottom:calc(88px + env(safe-area-inset-bottom))!important}" +
@@ -521,7 +542,12 @@
       "html[data-tema=\"acik\"] #sMenu a.m{color:#10151c;opacity:1}html[data-tema=\"acik\"].ikonlu #sMenu a.m:not(.on) .e{color:#7a6a48}html[data-tema=\"acik\"] #sMenu a.m.on{color:#8a5a12;box-shadow:inset 2px 0 0 #8a5a12}" +
       "html[data-tema=\"acik\"] #sTab{background:rgba(255,255,255,.92);border-color:#d3dce8;box-shadow:0 10px 30px rgba(90,60,20,.15)}" +
       "html[data-tema=\"acik\"] #sTab a{color:#3d4653}html[data-tema=\"acik\"] #sTab a.on{color:#8a5a12;background:#f6ecd9}" +
-      "@media (prefers-reduced-motion:reduce){#sTab a,#sMenu a.m{transition:none}}@media print{#sMenu,#sTab{display:none!important}}";
+      "html[data-tema=\"acik\"] #sPerde{background:rgba(30,40,55,.4)}html[data-tema=\"acik\"] #sRaf{background:#fff;border-color:#e6cf9f;box-shadow:0 18px 44px rgba(60,45,20,.25)}html[data-tema=\"acik\"] #sRaf .rB b,html[data-tema=\"acik\"] #sRaf .rK a.on{color:#8a5a12}" +
+      "html[data-tema=\"acik\"] #sRaf .rB a,html[data-tema=\"acik\"] #sRaf .rB button{color:#3d4653;border-color:#c9d3e0}html[data-tema=\"acik\"] #sRaf .rB a.on{color:#8a5a12;border-color:#8a5a12}html[data-tema=\"acik\"] #sRaf h6{color:#525c6a}html[data-tema=\"acik\"] #sRaf .rK a{color:#2b333e}" +
+      "html[data-tema=\"acik\"] #sRaf .rK a:not(.on) span{background:linear-gradient(#fff,#f1f4f8);border-color:#c9d3e0;color:#7a5a20}html[data-tema=\"acik\"] #sRaf .rR::before{background:linear-gradient(#e3c48c,#c39a55 45%,#9a7436);box-shadow:0 6px 9px rgba(60,45,20,.22)}html[data-tema=\"acik\"] #sRaf .rK span::before{background:#c9a566}" +
+      "html[data-tema=\"acik\"] #sTab :focus-visible,html[data-tema=\"acik\"] #sRaf :focus-visible{outline-color:#8a5a12}" +
+      "@media (min-width:1000px){#sRaf,#sPerde{display:none!important}}" +
+      "@media (prefers-reduced-motion:reduce){#sTab a,#sTab .mnB,#sTab .mnB svg,#sMenu a.m,#sRaf,#sPerde,#sRaf .rK span{transition:none}html.rafAcik #sRaf .rK a{animation:none}}@media print{#sMenu,#sTab,#sRaf,#sPerde{display:none!important}}";
     document.head.appendChild(st);
     var yan = '<a class="lg" href="index.html" aria-label="Ana sayfa"><img src="img/logo.webp" alt="Sadolayn"></a>', alt = "";
     MENU.forEach(function (m) {
@@ -529,15 +555,18 @@
       var on = m[0] === ben, a = ' href="' + m[0] + '.html"' + (on ? ' class="m on" aria-current="page"' : ' class="m"');
       yan += "<a" + a + ' title="' + esc(m[2]) + '"><span class="e" aria-hidden="true">' + (IKON_ON && ikonSvg(m[0], 18) || m[1]) + '</span><span class="l">' + esc(m[2]) + "</span></a>";
     });
-    var AL = MENU.filter(function (m) { return m.length > 1; });
-    AL.splice(AL.findIndex(function (m) { return m[0] === "banka"; }) + 1, 0, ["taksit", "💳", "Taksit hesapla", "Taksit", "banka.html#tk"]);
+    // g: menüdeki başlığın sırası; raflar buna göre dizilir
+    var AL = [], g = -1;
+    MENU.forEach(function (m) { if (m.length === 1) { g++; return; } var y = m.slice(); y.g = g; AL.push(y); if (m[0] === "banka") { y = ["taksit", "💳", "Taksit hesapla", "Taksit", "banka.html#tk"]; y.g = g; AL.push(y); } });
+    var RAF = AL.slice(); // raflarda menünün kendi sırası
+    KISA.slice().reverse().forEach(function (k) { AL.unshift(AL.splice(AL.findIndex(function (m) { return m[0] === k; }), 1)[0]); });
     AL.forEach(function (m, i) { m.n = i; });
-    var SR = altSira(AL);
-    SR.forEach(function (m) {
-      alt += '<a href="' + (m[4] || m[0] + ".html") + '" data-k="' + m[0] + '" data-n="' + m.n + '"' + (m[0] === ben ? ' class="on" aria-current="page"' : "") + "><span>" + (IKON_ON && ikonSvg(m[0], 22) || m[1]) + "</span>" + esc(m[3]) + "</a>";
-    });
+    var bag = function (m, b) { return '<a href="' + (m[4] || m[0] + ".html") + '" data-k="' + m[0] + '" data-n="' + m.n + '"' + (m[0] === ben ? ' class="on" aria-current="page"' : "") + "><span>" + (IKON_ON && ikonSvg(m[0], b) || m[1]) + "</span>" + esc(m[3]) + "</a>"; };
+    altSira(AL).forEach(function (m) { alt += bag(m, 22); });
     var as = document.createElement("aside"); as.id = "sMenu"; as.setAttribute("aria-label", "Site menüsü"); as.innerHTML = yan + '<div class="alt"></div>';
-    var nv = document.createElement("nav"); nv.id = "sTab"; nv.setAttribute("aria-label", "Hızlı geçiş"); nv.innerHTML = '<div class="ic">' + alt + "</div>";
+    var nv = document.createElement("nav"); nv.id = "sTab"; nv.setAttribute("aria-label", "Hızlı geçiş"); nv.innerHTML = '<div class="ic">' + alt + '<button type="button" class="mnB" aria-expanded="false" aria-controls="sRaf" aria-label="Bütün bölümler" data-yeni="altmenu|2027-01-01|•"><span class="mnI" aria-hidden="true">' +
+      '<svg class="mnR" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11h17M3.5 20h17"/><path d="M5.500 11V5.500h4.500V11M13.500 11V7.500h5V11M5.500 20v-4h5v4M14 20v-5.500h4.500V20"/></svg>' +
+      '<svg class="mnX" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>Menü</button></div>';
     bd.appendChild(as); document.documentElement.classList.add("smVar");
     if (kendiAlt) { var tl = document.getElementById("telAc"); if (tl) as.querySelector(".alt").appendChild(tl); return; }
     bd.appendChild(nv); document.documentElement.classList.add("tbVar");
@@ -546,12 +575,50 @@
     // Kendi alt çubuğu olan sayfalarda (Kaza, Dilekçe) yukarıdaki return yüzünden yüklenmez.
     var kb = document.createElement("script"); kb.src = "kurbant.js"; kb.defer = true; document.head.appendChild(kb);
     var ad = document.createElement("script"); ad.src = "altduzen.js"; ad.defer = true; document.head.appendChild(ad); // çubuğu sıralama
-    // Çubuk: bulunulan sayfaya kay; kaydırılacak yer varsa kenarda hafif solma
-    var ic = nv.firstChild, on = ic.querySelector(".on");
-    var kenar = function () { var x = ic.scrollLeft, w = ic.scrollWidth - ic.clientWidth; nv.classList.toggle("sl", x > 4); nv.classList.toggle("sg", x < w - 4); };
-    // Kendi sırasını kuran ziyaretçide çubuk baştan görünür; yalnızca bulunulan sayfa ekrana sığmıyorsa ona kayar
-    if (on && !(SR.ozel && on.offsetLeft + on.offsetWidth <= ic.clientWidth)) ic.scrollLeft = Math.max(0, on.offsetLeft - (ic.clientWidth - on.offsetWidth) / 2);
-    ic.addEventListener("scroll", kenar, { passive: true }); addEventListener("resize", kenar); kenar();
+    raflar(nv, RAF, bag, ben);
+  }
+  // Menü düğmesi ve raflar (1 Ocak 2027): çubukta ilk dört kısayol (600 px ve üstünde sekiz) durur, bütün bölümler Menü'ye dokununca raflarda görünür.
+  // Kısayolları ziyaretçi "Sırala" ile seçer (altduzen.js); sıralama bitince "altduzen" olayı gelir ve çubukla raflar yenilenir.
+  function raflar(nv, RAF, bag, ben) {
+    var H = document.documentElement, ic = nv.firstChild, mn = ic.querySelector(".mnB"), cw = null, zm = 0;
+    var perde = document.createElement("div"); perde.id = "sPerde";
+    var raf = document.createElement("nav"); raf.id = "sRaf"; raf.setAttribute("aria-label", "Bütün bölümler");
+    function diz() {
+      var S = [].map.call(ic.querySelectorAll("a[data-k]"), function (a) { return a.dataset.k; }), ozel = false, R = RAF.slice();
+      try { ozel = !!localStorage.getItem("altSira"); } catch (e) {}
+      if (ozel) R.sort(function (a, b) { return S.indexOf(a[0]) - S.indexOf(b[0]); });
+      var gr = function (n) { var L = R.filter(function (m) { return m.g === n && m[0] !== "index"; }), ad = MENU.filter(function (m) { return m.length === 1; })[n][0];
+        return '<div class="rG' + (L.length === 1 ? " rT" : "") + '"><h6>' + ad + '</h6><div class="rK">' + L.map(function (m) { return bag(m, 23); }).join("") + "</div></div>"; };
+      raf.innerHTML = '<div class="rB"><b>Depoda ne var?</b><a href="index.html"' + (ben === "index" ? ' class="on" aria-current="page"' : "") + ">" + ikonSvg("index", 16) + 'Ana sayfa</a><button type="button" class="rS">Sırala</button></div>' +
+        '<div class="rR">' + gr(0) + '</div><div class="rR">' + gr(1) + '</div><div class="rR">' + gr(2) + gr(3) + "</div>";
+      orta();
+    }
+    // Menü düğmesi görünen kısayolların tam ortasında durur (klavye sırası da görünen sırayla aynı kalsın diye yeri gerçekten değişir)
+    function orta() { var A = ic.querySelectorAll("a[data-k]"), h = A[innerWidth >= 600 ? 4 : 2]; if (h && mn.nextSibling !== h && !nv.classList.contains("dz")) ic.insertBefore(mn, h); }
+    function yer() { var b = Math.round(innerHeight - nv.getBoundingClientRect().top) + 8; raf.style.bottom = b + "px"; raf.style.maxHeight = Math.max(160, innerHeight - b - 8) + "px"; }
+    function acikMi() { return H.classList.contains("rafAcik"); }
+    function ac(klavye) {
+      clearTimeout(zm); yer(); H.classList.add("rafVar", "rafAcik"); mn.setAttribute("aria-expanded", "true");
+      if (window.CloseWatcher) try { cw = new CloseWatcher(); cw.onclose = function () { cw = null; kapat(true); }; } catch (e) {} // telefonun geri hareketi sayfadan çıkmak yerine rafları kapatır
+      if (klavye) { var i = raf.querySelector(".rK a"); setTimeout(function () { i.focus({ preventScroll: true }); }, 60); }
+    }
+    function kapat(odak) {
+      if (!acikMi()) return; if (cw) { var c = cw; cw = null; c.onclose = null; c.destroy(); }
+      if (odak && raf.contains(document.activeElement)) mn.focus({ preventScroll: true });
+      H.classList.remove("rafAcik"); mn.setAttribute("aria-expanded", "false"); zm = setTimeout(function () { H.classList.remove("rafVar"); }, 280);
+    }
+    diz(); document.body.appendChild(perde); document.body.appendChild(raf);
+    nv.addEventListener("click", function (e) { if (!e.target.closest(".mnB")) return kapat(); if (acikMi()) kapat(); else ac(e.detail === 0); });
+    perde.addEventListener("click", function () { kapat(); });
+    raf.addEventListener("click", function (e) {
+      if (e.target.closest(".rS")) { kapat(); if (window.AltDuzen) window.AltDuzen.ac(e.detail === 0); return; }
+      if (e.target.closest("a") && !e.ctrlKey && !e.metaKey && !e.shiftKey) kapat();
+    });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !cw) kapat(true); });
+    document.addEventListener("altduzen", diz);
+    addEventListener("resize", function () { if (innerWidth >= 1000) kapat(); orta(); if (acikMi()) yer(); });
+    addEventListener("pagehide", function () { kapat(); });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (acikMi()) yer(); }).observe(nv); // canlı kur şeridi sonradan gelirse
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", siteMenu); else siteMenu();
 })();

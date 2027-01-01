@@ -1708,7 +1708,7 @@ try {
   if (t) document.querySelector(`.tabs button[data-tab="${t}"]`)?.click();
 } catch (e) {}
 // Alt çubuktaki "Taksit" bu sayfadayken de çalışsın (30 Aralık 2026)
-document.addEventListener("click", (e) => { if (e.target.closest('#sTab a[data-k="taksit"]') && !document.querySelector("#sTab.dz")) { document.querySelector('.tabs button[data-tab="tk"]')?.click(); setTimeout(formaKay, 30); } });
+document.addEventListener("click", (e) => { if (e.target.closest('#sTab a[data-k="taksit"], #sRaf a[data-k="taksit"]') && !document.querySelector("#sTab.dz")) { document.querySelector('.tabs button[data-tab="tk"]')?.click(); setTimeout(formaKay, 30); } });
 miniGuncelle();
 (function () { const B = ["mev", "tk", "ek", "kk", "konut", "tasit"], T = ["bch", "tic", "cek", "tarim", "tkh"];
   [...B, ...T].forEach((id) => { const h = document.querySelector(`#${id} .card h2`); if (!h) return; const r = document.createElement("span"); r.className = "grp " + (B.includes(id) ? "b" : "t"); r.textContent = B.includes(id) ? "👤 Bireysel" : "🏢 Ticari"; h.parentElement.insertBefore(r, h); }); })();
