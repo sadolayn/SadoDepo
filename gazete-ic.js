@@ -11,6 +11,10 @@ const tdk = (o, k) => typeof o === "string" ? (k === "url" ? o : o.replace(/\bRe
 const getJSON = (url) => Ortak.json(url).then((j) => (/^gazete\/(\d{4}-\d\d-\d\d|duyurular)\.json$/.test(url) ? tdk(j) : j));
 
 const fmtTime = (iso) => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString("tr-TR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" }); };
+// Resmî tatiller, tam günler (1 Ocak 2027; bankap.js'teki listeyle aynı): o gün özet yoksa "henüz eklenmedi" yerine tatil notu çıkar
+const TATIL = { "01-01": "Yılbaşı", "04-23": "23 Nisan", "05-01": "1 Mayıs", "05-19": "19 Mayıs", "07-15": "15 Temmuz", "08-30": "30 Ağustos", "10-29": "Cumhuriyet Bayramı" };
+const BAYRAM = [["Ramazan Bayramı", "2027-03-09", "2027-03-11"], ["Kurban Bayramı", "2027-05-16", "2027-05-19"], ["Ramazan Bayramı", "2028-02-26", "2028-02-28"], ["Kurban Bayramı", "2028-05-05", "2028-05-08"], ["Ramazan Bayramı", "2029-02-14", "2029-02-16"], ["Kurban Bayramı", "2029-04-24", "2029-04-27"]];
+const tatilAdi = (g) => (BAYRAM.find((b) => g >= b[1] && g <= b[2]) || [])[0] || TATIL[g.slice(5)] || "";
 async function renderStatus() {
   let k = null; try { k = await getJSON("gazete/kontrol.json"); } catch (e) {}
   const today = todayIso(), have = dates.includes(today);
@@ -19,8 +23,12 @@ async function renderStatus() {
   $("status").innerHTML = `<span><span class="dot${ageH > 27 ? " old" : ""}"></span>Son kontrol: <b>${last ? esc(fmtTime(k.son_kontrol)) : "—"}</b></span>
     <span>Her sabah 07:00 civarı güncellenir</span>`;
   if (!have) {
-    const h = new Date().getHours();
-    $("haftaBnk").insertAdjacentHTML("beforebegin", `<div class="warnbox" id="nowarn">📭 Bugünün (${esc(fmtDate(today))}) özeti henüz eklenmedi${h < 8 ? " — her sabah 07:00 civarı eklenir" : "; bir sonraki kontrolde eklenecek"}. Şimdilik <a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete'nin sitesine</a> bakabilirsin.</div>`);
+    const h = new Date().getHours(), tatil = tatilAdi(today), bakildi = last && isoOf(last) === today;
+    const site = `<a href="https://www.resmigazete.gov.tr/" target="_blank" rel="noopener">Resmî Gazete'nin sitesi`;
+    const not = tatil && bakildi ? `🎈 Bugün resmî tatil (${esc(tatil)}), sabahki kontrolde Resmî Gazete yayımlanmamıştı. Gün içinde sayı çıkarsa özeti buraya eklenir. ${site}</a>`
+      : tatil ? `🎈 Bugün resmî tatil (${esc(tatil)}). Resmî Gazete genel tatil günlerinde olağan sayı çıkarmıyor; çıkarsa özeti buraya eklenir. ${site}</a>`
+      : `📭 Bugünün (${esc(fmtDate(today))}) özeti henüz eklenmedi${h < 8 ? " — her sabah 07:00 civarı eklenir" : "; bir sonraki kontrolde eklenecek"}. Şimdilik ${site}ne</a> bakabilirsin.`;
+    $("haftaBnk").insertAdjacentHTML("beforebegin", `<div class="warnbox" id="nowarn">${not}</div>`);
   }
 }
 const AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];

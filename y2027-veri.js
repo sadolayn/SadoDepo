@@ -90,7 +90,7 @@
       k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-23.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 58)"),
       k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-15.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)"),
       // Yalnızca elektrik motoru olan otomobil: aynı satırın %25’i, motor gücüne göre
-      kElektrik: { ad: "GİB, MTV rehberi (2025)", u: "https://gib.gov.tr/sites/default/files/fileadmin/beyannamerehberi/2025/2025_MTV_TPC.pdf" }
+      kElektrik: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-15.pdf", "Motorlu Taşıtlar Vergisi Genel Tebliği (Seri No: 59)")
     },
 
     // ---------- 4) Harçlar (TL) ----------
