@@ -1183,6 +1183,7 @@ try {
     ["Ajanda", "Takvim & Ajanda", "takvim.html#ajanda", "📝", "ziyaret toplantı izin"],
     ["Vergi Takvimi", "Takvim & Ajanda", "takvim.html#vergi", "🧾", "beyanname son gün"],
     ["İş Günü Hesabı", "Takvim & Ajanda", "takvim.html#hesap", "🗓️", "iki tarih arası"],
+    ["2027’de ne değişti?", "Yeni yıl rehberi", "2027.html", "🗓️", "2027 yeni yıl maaş asgari ücret gelir vergisi dilimi yeniden değerleme zam trafik cezası muayene sağlık poşet sigorta fatura"],
     ["Motorlu Taşıtlar Vergisi", "2027’de ne değişti?", "2027.html#mtv", "🚗", "mtv araba vergisi elektrikli motosiklet taksit"],
     ["Pasaport ve Ehliyet Harcı", "2027’de ne değişti?", "2027.html#harc", "🛂", "yurt dışı çıkış harcı sürücü belgesi"],
     ["Gelir Vergisi Dilimleri", "2027’de ne değişti?", "2027.html#gelir", "🪜", "vergi dilimi matrah oran"],

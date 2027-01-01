@@ -435,3 +435,34 @@ html[data-tema="acik"] .slM { color: #232a34; }
 html[data-tema="acik"] .slS.on .slM { color: #10151c; }
 html[data-tema="acik"] .slM b { color: #8a5a12; }
 html[data-tema="acik"] .slM small { color: #6a4a1a; }
+
+/* ===== 1 Ocak 2027: "2027’de ne değişti?" kartı, menünün en başında ===== */
+.n27K { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 13px; row-gap: 11px; margin: 0 0 12px; padding: 13px 12px 12px 14px; border-radius: 18px; border: 1px solid #8a662c; background: linear-gradient(150deg, #17120a, #0a0a0a 62%); color: var(--ink); text-decoration: none; animation: pkGel .45s cubic-bezier(.2,.7,.2,1) both; transition: transform .15s ease, border-color .2s ease; }
+.n27K:active { transform: scale(.975); border-color: #e0a24f; }
+.n27K:focus-visible { outline: 2px solid #e0a24f; outline-offset: 2px; }
+.n27Y { display: flex; flex-direction: column; width: 56px; border-radius: 9px; overflow: hidden; background: #fbf6ea; text-align: center; box-shadow: 0 0 0 1px rgba(224,162,79,.55); }
+.n27Y i { padding: 3px 0 2px; background: #b3261e; color: #fff; font: 700 11px system-ui, sans-serif; letter-spacing: .1em; }
+.n27Y b { padding: 6px 0 7px; color: #1b1b1b; font: 700 20px/1 Georgia, "Times New Roman", serif; }
+.n27M .t { display: block; font: 700 19px/1.25 Georgia, "Times New Roman", serif; color: #f3d38a; }
+.n27M small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.35; color: #b8b8b8; }
+.n27O { color: #e0a24f; font-size: 22px; line-height: 1; }
+.n27R { grid-column: 1 / -1; display: grid; grid-template-columns: 1.15fr 1fr .9fr; border-top: 1px solid #33291a; padding-top: 10px; }
+.n27R > span { min-width: 0; padding: 0 4px 0 11px; border-left: 1px solid #33291a; }
+.n27R > span:first-child { padding-left: 0; border-left: 0; }
+.n27R small { display: block; font-size: 12px; color: #a8a8a8; }
+.n27R s { display: block; margin-top: 3px; font-size: 12px; color: #9a9a9a; }
+.n27R b { display: block; font: 700 16px/1.25 system-ui, sans-serif; color: #fff; font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (min-width: 720px) {
+  .n27K { grid-template-columns: auto minmax(0, 1fr) auto auto; column-gap: 16px; padding: 13px 16px; }
+  .n27R { grid-column: 3; grid-row: 1; grid-template-columns: repeat(3, auto); border-top: 0; padding-top: 0; }
+  .n27R > span, .n27R > span:first-child { padding: 0 14px; border-left: 1px solid #33291a; }
+  .n27O { grid-column: 4; }
+}
+html[data-tema="acik"] .n27K { background: #fff; border-color: #d2a65a; box-shadow: 0 4px 14px rgba(138,90,18,.1); }
+html[data-tema="acik"] .n27M .t { color: #7a4e0d; }
+html[data-tema="acik"] .n27M small, html[data-tema="acik"] .n27R small { color: #454e5b; }
+html[data-tema="acik"] .n27R s { color: #626b78; } html[data-tema="acik"] .n27R b { color: #10151c; }
+html[data-tema="acik"] .n27R, html[data-tema="acik"] .n27R > span { border-color: #eadcc0; }
+html[data-tema="acik"] .n27O { color: #8a5a12; }
+html.dzKompakt .n27M small, html.dzKompakt .n27R { display: none; }
+@media (prefers-reduced-motion: reduce) { .n27K { animation: none; transition: none; } }
