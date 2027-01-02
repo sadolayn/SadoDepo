@@ -303,3 +303,7 @@
 
 /* 25 Kasım 2026: açık temada üstteki bilgi notu soluk kalıyordu (satır içi opacity .75 ile kontrast 4,3:1); şimdi 6,5:1 */
 html[data-tema="acik"] .stick > .note { opacity: .92 !important; }
+
+/* 2 Ocak 2027: "Hesap yöntemi" kutusu açık temada siyah kalıyordu (satır içi var() renklerini tema.js çevirmez).
+   Renkler yanındaki giriş kutularının açık temadaki karşılığıdır; koyu tema aynı kalır. */
+html[data-tema="acik"] #c_yon { --field: #fff; --line: rgb(176, 189, 206); --muted: rgb(68, 72, 77); }
