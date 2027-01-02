@@ -1,7 +1,17 @@
 {
-  "guncelleme": "2027-01-01T07:06:23+03:00",
+  "guncelleme": "2027-01-02T07:02:54+03:00",
   "not": "Düzenleyici kurumların (BDDK, TCMB, SPK, TMSF, MASAK, Ticaret Bakanlığı) bankacılığı ilgilendiren karar ve duyuruları. Kayıtlar mümkünse kurumun resmî duyurusuna, değilse haber kaynağına bağlanır; MASAK yaptırım listelerinde kişi ve kurum adı yazılmaz.",
   "duyurular": [
+    {
+      "tarih": "2027-01-02",
+      "kurum": "TCMB",
+      "baslik": "Ticari işlemlerde geç ödeme temerrüt faizi 2027 için %41",
+      "ozet": "TCMB'nin 2 Ocak 2027 tarihli Resmî Gazete'de yayımlanan tebliğiyle, mal ve hizmet tedarikinde geç ödemelere uygulanacak yıllık temerrüt faizi %41, alacağın tahsili masrafları için istenebilecek asgari giderim tutarı 2.190 TL oldu. Oran, sözleşmede temerrüt faizi öngörülmemişse ya da ilgili hükümler geçersizse uygulanıyor.",
+      "etki": "Haberlere göre 2026'da oran %43, tutar 2.020 TL idi; yeni oran ve tutar 1 Ocak 2027'den itibaren geçerli.",
+      "onemli": false,
+      "url": "https://www.resmigazete.gov.tr/eskiler/2027/01/20270102-2.pdf",
+      "gazete": "2027-01-02"
+    },
     {
       "tarih": "2026-12-31",
       "kurum": "SPK",
@@ -10,6 +20,15 @@
       "onemli": false,
       "url": "https://www.resmigazete.gov.tr/eskiler/2026/12/20261231M5-26.pdf",
       "gazete": "2026-12-31"
+    },
+    {
+      "tarih": "2026-12-31",
+      "kurum": "SPK",
+      "baslik": "2027 parasal sınırları belli oldu: yatırımcı tazmin üst sınırı 2.639.875 TL",
+      "ozet": "Haberlere göre SPK'nin 31 Aralık 2026 tarihli ve 2026/94 sayılı bülteninde sermaye piyasasındaki 2027 tutarları yayımlandı. Yatırımcı Tazmin Merkezinin azami tazmin tutarı 2.065.145 TL'den 2.639.875 TL'ye, nitelikli olmayan gerçek kişilerin kitle fonlamasına yıllık yatırım sınırı 500 bin TL'den 640 bin TL'ye (yıllık net gelirini beyan edenlerde üst sınır 2 milyon TL'den 2,6 milyon TL'ye) çıktı. Asgari kuruluş sermayesi kripto varlık platformlarında 250 milyon TL'den 320 milyon TL'ye, saklama kuruluşlarında 630 milyon TL'den 800 milyon TL'ye yükseldi.",
+      "etki": "Habere göre yeni tutarlar 1 Ocak 2027'den itibaren geçerli.",
+      "onemli": false,
+      "url": "https://spk.gov.tr/data/6b3670758f95db1510dd8d26/2026-94.pdf"
     },
     {
       "tarih": "2026-12-30",
@@ -45,7 +64,7 @@
       "ozet": "Haberlere göre SPK, 29 Aralık 2026 tarihli ve 2026/93 sayılı bülteninde kredili işlemlerde özkaynak oranının esnetilebilmesine yönelik geçici tedbirin süresini 29 Ocak 2027 seans sonuna kadar uzattı. İşlem sürerken normalde en az %35 olan özkaynak oranı, tedbir kapsamında %20 olarak uygulanabiliyor. İşlemin başlangıcında aranan en az %50 oranı değişmedi.",
       "etki": "Önceki süre 31 Aralık 2026 seans sonunda doluyordu; karar yalnızca süreyi uzatıyor.",
       "onemli": false,
-      "url": "https://www.ekonomim.com/ekonomi/spkdan-kredili-islemler-karari-sure-bir-kez-daha-uzatildi-haberi-940559"
+      "url": "https://spk.gov.tr/data/6b3409828f95db22bc39dd16/2026-93.pdf"
     },
     {
       "tarih": "2026-12-28",
