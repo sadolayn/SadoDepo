@@ -363,7 +363,7 @@ calcT(); calcA(); calcF();
 // ===== Yaklaşan önemli günler: bilanço dönemleri ve TCMB PPK faiz kararları =====
 // PPK tarihleri TCMB'nin yayımladığı takvimden (31 Aralık 2026'da yeniden bakıldı)
 const TCMB_PPK = "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/temel+faaliyetler/para+politikasi/merkez+bankasi+faiz+oranlari/faiz-oranlari", TCMB_TAKVIM = "https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/takvim";
-const PPK = ["2026-01-22", "2026-03-12", "2026-04-22", "2026-06-11", "2026-07-23", "2026-09-10", "2026-10-22", "2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16"];
+const PPK = ["2026-01-22", "2026-03-12", "2026-04-22", "2026-06-11", "2026-07-23", "2026-09-10", "2026-10-22", "2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16", "2028-01-20", "2028-03-16", "2028-04-27", "2028-06-15"]; // 2028: TCMB şimdilik haziran dâhil ilk yarıyı açıkladı
 function isGunSay(a, b) { let n = 0; for (let d = addD(a, 1); d <= b; d = addD(d, 1)) if (!isWE(d) && !isHol(d)) n++; return n; }
 const kalan = (g) => (g === 0 ? "Bugün" : g === 1 ? "Yarın" : `${g}`);
 function evRow(d, title, g, extra, next) {
@@ -391,8 +391,10 @@ if (window.Ortak && Ortak.json) Ortak.json("data/ppk.json").then((j) => { if (!j
 ["evBil", "evPpk"].forEach((id) => $(id).addEventListener("click", (e) => { const r = e.target.closest("[data-go]"); if (!r) return; $("tA").value = ymd(today); $("tB").value = r.dataset.go; calcT(); $("tA").closest(".card").scrollIntoView({ behavior: "smooth", block: "start" }); }));
 
 // ===== KDV & ÖTV =====
-// Oranlar Ekim 2026 itibarıyla. ÖTV dilimleri "vergisiz fiyat" (ÖTV matrahı) üzerinden: [üst sınır TL, oran %]
-// Cep telefonu: CK 24.10.2025 (4.500 / 9.000 TL), asgari ÖTV 456 TL (2026). Otomobil: CK 10115 (24.07.2025).
+// Oranlar Ocak 2027 itibarıyla. ÖTV dilimleri "vergisiz fiyat" (ÖTV matrahı) üzerinden: [üst sınır TL, oran %]
+// Cep telefonu: CK 24.10.2025 (4.500 / 9.000 TL), asgari ÖTV 2027'de 582 TL (RG 31.12.2026/33477, 5. mükerrer, M5-10). Otomobil: CK 10115 (24.07.2025).
+// Otomobilde araç başına asgari ÖTV 2027'de 127.800 TL (aynı sayı, M5-11, madde 2); yalnızca düşük fiyatlı elektriklide devreye girer. İkisi de her ocakta yeniden değerleme oranıyla artar.
+const OTV_MIN = { tel: 582, oto: 127800 };
 const CARS = {
   "c1400": { ad: "1.400 cm³'e kadar", d: [[650000, 70], [900000, 75], [1100000, 80], [Infinity, 90]] },
   "c1600": { ad: "1.401–1.600 cm³", d: [[850000, 75], [1100000, 80], [1650000, 90], [Infinity, 100]] },
@@ -431,7 +433,7 @@ $("kO").addEventListener("click", (e) => { const b = e.target.closest("button[da
 function otvOf(m, spec) {
   if (typeof spec === "number") return { o: spec, t: m * spec / 100 };
   const d = spec.d.find(([lim]) => m <= lim), t = Math.max(m * d[1] / 100, spec.min || 0);
-  return { o: d[1], t, min: spec.min && m * d[1] / 100 < spec.min };
+  return { o: d[1], t, min: spec.min && m * d[1] / 100 < spec.min ? spec.min : 0 };
 }
 // Vergiler dâhil fiyattan geriye: her dilimi dene, tutarlı olanı al
 function fromGross(G, spec, k) {
@@ -452,7 +454,7 @@ function calcV() {
   $("vManual").hidden = !manual; $("vOtvBox").hidden = c !== "elle";
   let spec, k; const opt = (!manual && x[4]) || {}, L = opt.lbl || "ÖTV";
   if (manual) { k = kO; spec = c === "elle" ? num($("vO")) : 0; }
-  else { k = x[3]; spec = x[2] === "tel" ? { d: [[4500, 25], [9000, 40], [Infinity, 50]], min: 456 } : x[2] === "oto" ? CARS[vSub] : x[2] === "ev" ? EVS[vSub] : x[2]; }
+  else { k = x[3]; spec = x[2] === "tel" ? { d: [[4500, 25], [9000, 40], [Infinity, 50]], min: OTV_MIN.tel } : x[2] === "oto" ? { ...CARS[vSub], min: OTV_MIN.oto } : x[2] === "ev" ? { ...EVS[vSub], min: OTV_MIN.oto } : x[2]; }
   const rateTxt = typeof spec === "number" ? (spec ? `${L} <b>%${nf(spec, 1)}</b>` : "ÖTV <b>yok</b>") : `ÖTV <b>${spec.d.map(([l, o]) => `%${o}${isFinite(l) ? ` (≤${tl(l, 0)})` : ""}`).join(" · ")}</b>`;
   $("vRate").innerHTML = manual ? "" : `<span>${rateTxt}</span><span>KDV <b>%${k}</b></span>`;
   if (!P) { $("vOut").textContent = "–"; rows("vRows", []); $("vBar").innerHTML = ""; return; }
@@ -464,7 +466,7 @@ function calcV() {
   $("vBar").innerHTML = `<i class="va" style="width:${m / G * 100}%"></i><i class="vo" style="width:${ot.t / G * 100}%"></i><i class="vk" style="width:${kdv / G * 100}%"></i>`;
   rows("vRows", [
     ["Vergisiz fiyat", tl(m) + " TL"],
-    ...(ot.t || spec ? [[`${L} (%${nf(ot.o, 1)}${ot.min ? ", asgari 456 TL" : ""})`, tl(ot.t) + " TL"]] : []),
+    ...(ot.t || spec ? [[`${L} (%${nf(ot.o, 1)}${ot.min ? `, asgari ${tl(ot.min, 0)} TL` : ""})`, tl(ot.t) + " TL"]] : []),
     ...(ot.t && !opt.par ? [[`KDV matrahı (fiyat + ${L})`, tl(kdvM) + " TL"]] : []),
     [`KDV (%${k})`, tl(kdv) + " TL"],
     ["Vergiler toplamı", tl(top) + " TL"],
@@ -472,7 +474,7 @@ function calcV() {
     ["Fiyatın vergi payı", "%" + nf(top / G * 100, 1)],
   ]);
   $("vNote").innerHTML = `<span class="vleg"><span><i style="background:#6f6a62"></i>Ürün</span><span><i style="background:#ef6a4c"></i>${L}</span><span><i style="background:#e0a24f"></i>KDV</span></span>` +
-    (opt.n ? opt.n + " Oranlar Ekim 2026 itibarıyla." : manual ? "" : `${ot.t ? "KDV, ÖTV eklenmiş fiyat üzerinden alınır. " : ""}${typeof spec === "number" || !ot.t ? "" : "ÖTV dilimi vergisiz fiyata (matraha) göre belirlenir. "}Oranlar Ekim 2026 itibarıyla güncel; Cumhurbaşkanı kararıyla değişebilir.${c === "oto" || c === "ev" ? " Engelli, ticari ve özel indirimler dâhil değildir." : ""}`);
+    (opt.n ? opt.n + " Oranlar Ocak 2027 itibarıyla." : manual ? "" : `${ot.t ? "KDV, ÖTV eklenmiş fiyat üzerinden alınır. " : ""}${typeof spec === "number" || !ot.t ? "" : "ÖTV dilimi vergisiz fiyata (matraha) göre belirlenir. "}Oranlar Ocak 2027 itibarıyla güncel; Cumhurbaşkanı kararıyla değişebilir.${c === "oto" || c === "ev" ? " Engelli, ticari ve özel indirimler dâhil değildir." : ""}`);
 }
 vSubUI(); calcV();
 

@@ -214,7 +214,7 @@
       (k.tablo ? tablo(k, "Önce", "Şimdi") :
       '<div class="gec' + (k.once ? "" : " tek") + '">' + (k.once ? '<div class="es"><small>Önce</small><b>' + esc(k.once) + "</b>" + (k.onceNot ? "<span>" + esc(k.onceNot) + "</span>" : "") + '</div><div class="ok" aria-hidden="true"></div>' : "") +
       '<div class="yn"><small>Şimdi</small><b>' + esc(k.simdi) + "</b>" + fark(k.once, k.simdi) + (k.simdiNot ? "<span>" + esc(k.simdiNot) + "</span>" : "") + "</div></div>") +
-      '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kOnce ? " " + bag(k.kOnce, "Önceki karar") : "") + "</p>" + muhur(k.k) + "</div>" + git(k.git) + "</article>";
+      '<div class="alt2"><p class="not">' + esc(k.ac) + (k.kOnce ? " " + bag(k.kOnce, "Önceki karar") : "") + (k.ek || []).map(function (e) { return " " + bag(e[0], e[1]); }).join("") + "</p>" + muhur(k.k) + "</div>" + git(k.git) + "</article>";
   }).join("");
   $("erkenG").insertAdjacentHTML("beforeend", dahaD(Y.erken.length)); $("erkenG").classList.toggle("kisa", Y.erken.length > 4);
 

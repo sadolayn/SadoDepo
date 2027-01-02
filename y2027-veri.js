@@ -13,7 +13,7 @@
   function bddk(t, s, no) { return { ad: "BDDK Kurul Kararı (" + s + ")", kurum: "BDDK", t: t, s: s, u: "https://www.bddk.org.tr/Mevzuat/DokumanGetir/" + no }; }
 
   window.Y2027 = {
-    kontrol: "2026-12-31", // 1 Ocak 2027'de mükerrer sayılarla birlikte bakıldı; Resmî Gazete’nin en son bakılan sayısı
+    kontrol: "2027-01-02", // 2 Ocak 2027'de 33478 sayılı gazeteyle birlikte bakıldı; Resmî Gazete’nin en son bakılan sayısı
 
     // ---------- 1) Asgari ücret ----------
     asgari: {
@@ -165,6 +165,10 @@
         ac: "Evlerde kullanılan suya göre hesaplanır, su faturasıyla ödenir.", ara: "çöp vergisi belediye",
         k26: rg("2025-12-31", "33124|5. mükerrer", "2025/12/20251231M5-24.pdf", "Belediye Gelirleri Kanunu Genel Tebliği (Seri No: 59)"),
         k27: rg("2026-12-31", "33477|5. mükerrer", "2026/12/20261231M5-16.pdf", "Belediye Gelirleri Kanunu Genel Tebliği (Seri No: 60)") },
+      // 2026 tutarı (2.227 TL) TKGM'nin 2026 tarife cetvelinden; o dosyanın bağlantısı artık açılmıyor, bu yüzden k26 yok
+      { id: "tapuucret", yeni: "2027-01-02", g: "vergi gunluk", ik: "🏡", ad: "Tapuda döner sermaye ücreti", y26: "2.227 TL", y27: "2.847 TL", y27not: "ilçenin katsayısıyla çarpılır, katsayı en çok 3",
+        ac: "Ev ya da arsa satışında tapu harcından ayrı ödenir. Tek taşınmaz kendi müdürlüğünde satılıyorsa en fazla 8.541 TL tutar; başka yerdeki bir müdürlükten yapılırsa iki katı alınır.", ara: "ev konut arsa satış emlak gayrimenkul tkgm harç",
+        k27: { ad: "Tapu ve Kadastro Genel Müdürlüğü, 2027 tarife cetveli", kurum: "TKGM", not: "2027 tarifesi", u: "https://www.tkgm.gov.tr/media-library/3ab816996d374a5d9c312962a4bf3a0a.pdf" } },
       { id: "akaryakit", g: "vergi", ik: "⛽", ad: "Akaryakıtta kendiliğinden ÖTV artışı", y26: null, y27: "Yok", y27not: "Ocak-Haziran 2027",
         ac: "Kanuna göre benzin, motorin ve LPG’nin ÖTV’si ocakta üretici enflasyonu kadar artacaktı; ilk altı ayda bu artış uygulanmayacak. Pompa fiyatı petrol ve kur nedeniyle yine değişebilir.",
         k27: rg("2026-12-31", 33477, "2026/12/20261231-4.pdf", "Cumhurbaşkanı Kararı (12186)") },
@@ -184,6 +188,10 @@
       { id: "mevduat", g: "banka", ik: "🏦", ad: "Mevduat sigortası sınırı", y26: "1,2 milyon TL", y27: "1,6 milyon TL",
         ac: "Bir kişinin bir bankadaki sigortalı mevduatının üst sınırı.",
         k27: rg("2026-12-18", 33464, "2026/12/20261218-12.pdf", "TMSF Kurul Kararı (2026/880)") },
+      { id: "gecodeme", yeni: "2027-01-02", g: "banka", ik: "⏰", ad: "Firmalar arası geç ödeme faizi", y27: true, baslik: "1 Ocak’tan itibaren", tablo: [["Yıllık faiz", "%43", "%41"], ["Tahsil masrafı, en az", "2.020 TL", "2.190 TL"]],
+        ac: "Mal ya da hizmet alan firma ödemeyi geciktirirse ve sözleşmede geçerli bir faiz oranı yoksa bu oran uygulanır. Satıcı, alacağını tahsil masrafı için de en az bu tutarı isteyebilir.", ara: "temerrüt ticari alacak fatura vade tedarikçi ttk 1530",
+        k26: { ad: "TCMB, TTK madde 1530 oranları", u: "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler/Piyasa+Verileri/TTK+Md.+1530" },
+        k27: rg("2027-01-02", 33478, "2027/01/20270102-2.pdf", "TCMB Tebliği (geç ödemelerde temerrüt faizi)") },
       { id: "eft", g: "banka", ik: "💸", ad: "EFT, FAST ve havale ücretleri", y26: "7,97 · 15,96 · 199,41", birim: "TL", y26not: "mobil ve internetten EFT/FAST üst sınırı, gönderilen tutara göre", y27: "9,64 · 19,31 · 241,29", y27not: "10.100 TL’ye kadar · 482.800 TL’ye kadar · üzeri",
         ac: "Bankanın alabileceği en yüksek ücret; BSMV ayrıca eklenir. Mobil ve internetten havalede üst sınır bunun yarısı kadar. Üst sınırları artık her aralıkta TCMB belirleyip kendi sitesinde ilan ediyor.",
         k26: { ad: "TCMB uygulama talimatı, sayfa 10", u: "https://www.tcmb.gov.tr/wps/wcm/connect/9fcd654e-65a7-4c42-8292-06ec3846e751/2023-39+say%C4%B1l%C4%B1+FT+Tebli%C4%9Fi+Uygulama+Talimat%C4%B1+-13+Ocak+2026.pdf?MOD=AJPERES" },
@@ -259,7 +267,7 @@
 
     // ---------- 6) Yıl bitmeden değişenler: 2026’nın son aylarında başladı, 2027’de sürüyor ----------
     // once: eski kural (resmî metinde okunmadıysa yazılmaz), simdi: yeni kural, k: kararı, kOnce: eski kararı, git: sitedeki hesabı
-    // Tutara göre değişen kuralda once/simdi yerine tablo: [satır, önce, şimdi]
+    // Tutara göre değişen kuralda once/simdi yerine tablo: [satır, önce, şimdi].  ek: başka dayanaklar, [[kaynak, bağlantı yazısı], …]
     erken: [
       { id: "kimlik", g: "banka", ik: "🆔", ad: "Bankada kimlik tespiti sınırı", once: "185.000 TL", simdi: "370.000 TL", simdiNot: "ve üzeri işlemler",
         ac: "Tutar bu sınıra ulaşınca kimlik tespiti zorunlu; birbiriyle bağlantılı işlemler toplanır. Elektronik transferde sınır 15.000 TL’den 30.000 TL’ye çıktı. Hesap açarken ve şüpheli işlemde tutara bakılmaz.",
@@ -282,6 +290,10 @@
       { id: "vergiborcu", g: "vergi", ik: "🗂️", ad: "Vergi borcunu taksitlendirme", simdi: "72 aya kadar", simdiNot: "son başvuru 5 Şubat 2027",
         ac: "Vadesi 30 Kasım 2026’ya kadar geçmiş borçlar için, yıllık yüzde 18 faizle. KDV’de en çok 36 ay. 10 milyon TL’ye kadar teminat istenmiyor. ÖTV, BSMV ve 2026 geçici vergisi girmiyor.",
         k: rg("2026-12-03", 33449, "2026/12/20261203-4.htm", "Tahsilat Genel Tebliği (Seri: B, Sıra No: 21)") },
+      { id: "gecikme", yeni: "2027-01-02", g: "vergi", ik: "⌛", ad: "Gecikme zammı ve tecil faizi", baslik: "27 Kasım 2026’dan beri", tablo: [["Gecikme zammı, aylık", "%3,7", "%3,2"], ["Tecil faizi, yıllık", "%39", "%29"]],
+        ac: "Gecikme zammı, zamanında ödenmeyen vergi gibi kamu borçlarına her ay için ayrı uygulanır. Tecil faizi, bu borç taksitlendirilince işler; 5 Şubat’a kadar başvurulan 72 aylık taksitte oran ayrıca yüzde 18.", ara: "vergi borcu geç ödeme 6183 taksit faiz",
+        ek: [[rg("2026-11-27", 33443, "2026/11/20261127-22.htm", "Tahsilat Genel Tebliği (Seri: C, Sıra No: 10)"), "Tecil faizi tebliği"]],
+        k: rg("2026-11-27", 33443, "2026/11/20261127-15.pdf", "Cumhurbaşkanı Kararı (12028)"), git: ["takvim.html#vergi", "Vergi takvimine ve gecikme hesabına git"] },
       { id: "istirak", g: "vergi", ik: "🏢", ad: "Şirketin ortaklık payı satışında istisna", once: "%50", onceNot: "kazancın vergiden ayrı tutulan kısmı", simdi: "%0", simdiNot: "31 Aralık 2026’dan itibaren",
         ac: "Şirketler, en az iki yıl elde tuttuğu ortaklık payını satınca kazancın yarısı için kurumlar vergisi ödemiyordu. Artık kazancın tamamı vergiye giriyor.",
         kOnce: rg("2024-11-27", 32735, "2024/11/20241127-24.pdf", "Cumhurbaşkanı Kararı (9160)"), k: rg("2026-12-31", 33477, "2026/12/20261231-6.pdf", "Cumhurbaşkanı Kararı (12188)") },
@@ -319,12 +331,12 @@
     kisa: {
       asgari: "Asgari ücret", gelir: "Gelir vergisi", mtv: "MTV", harc: "Harçlar", ceza: "Trafik cezaları", stopaj: "Mevduat stopajı",
       bagli: "İşsizlik maaşı, BES", degerleme: "Yeniden değerleme", telefon: "Telefon kaydı", istisna: "Yemek, yol, kira", fatura: "Fatura sınırı", engelli: "ÖTV’siz araç", emlak: "Emlak vergisi",
-      miras: "Miras ve hediye", kagit: "Kimlik, ruhsat, çek", cop: "Çevre temizlik", akaryakit: "Akaryakıt", sigara: "Sigara", dijital: "Dijital hizmet", dogum: "Doğum yardımı",
-      kart: "Kart faizi", mevduat: "Mevduat sigortası", eft: "EFT ve FAST", ekspertiz: "Ekspertiz", buyukkredi: "Büyük krediler", esnaf: "Esnaf kredisi", ciftci: "Çiftçi kredisi",
+      miras: "Miras ve hediye", kagit: "Kimlik, ruhsat, çek", cop: "Çevre temizlik", tapuucret: "Tapu ücreti", akaryakit: "Akaryakıt", sigara: "Sigara", dijital: "Dijital hizmet", dogum: "Doğum yardımı",
+      kart: "Kart faizi", mevduat: "Mevduat sigortası", gecodeme: "Geç ödeme faizi", eft: "EFT ve FAST", ekspertiz: "Ekspertiz", buyukkredi: "Büyük krediler", esnaf: "Esnaf kredisi", ciftci: "Çiftçi kredisi",
       trafik: "Trafik sigortası", moped: "Motorlu bisiklet", kiralama: "Araç kiralama", plaka: "Plakalar", ikinciel: "İkinci el araç", muayene: "Muayene ve reçete", oed: "Şok cihazı",
       tapu: "Tapuda ödeme", gida: "Gıda etiketi", hakem: "Hakem heyeti", elektrik: "Evde elektrik", serbest: "Elektrik şirketi", kasa: "Yazar kasa", poset: "Poşet", zam: "Memur ve emekli zammı",
       kimlik: "Kimlik tespiti", tuketici: "Kredi vadesi", yapilandirma: "Borç yapılandırma", avans: "Nakit avans", limit: "Kart limiti", raporveri: "Ekspertiz bildirimi",
-      vergiborcu: "Vergi borcu", istirak: "Ortaklık payı", sermaye: "Şirket sermayesi", evdesaglik: "Evde sağlık"
+      vergiborcu: "Vergi borcu", gecikme: "Gecikme zammı", istirak: "Ortaklık payı", sermaye: "Şirket sermayesi", evdesaglik: "Evde sağlık"
     },
 
     // Geçen yılın ve bu yılın örneği: neden tahmin yazmıyoruz?

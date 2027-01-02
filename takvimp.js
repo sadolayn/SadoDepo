@@ -1,5 +1,6 @@
 // ================= Veri =================
-const YEARS = [2026, 2027, 2028];
+const YEARS = [2026, 2027, 2028, 2029];
+const YIL_ARA = `${YEARS[0]}–${YEARS[YEARS.length - 1]}`; // "2026–2029": yazılar buradan gelir
 const FIXED = [
   ["01-01", "Yılbaşı", "tam"],
   ["04-23", "Ulusal Egemenlik ve Çocuk Bayramı", "tam"],
@@ -44,6 +45,17 @@ const RELIGIOUS = {
     ["05-07", "Kurban Bayramı 3. gün", "tam"],
     ["05-08", "Kurban Bayramı 4. gün", "tam"],
   ],
+  // 2029 Kurban arifesi 23 Nisan'a denk gelir: o gün zaten tam gün tatil; arife yarım gün değil, aşağıdaki dinî günlerde yazılı
+  2029: [
+    ["02-13", "Ramazan Bayramı arifesi", "yarim"],
+    ["02-14", "Ramazan Bayramı 1. gün", "tam"],
+    ["02-15", "Ramazan Bayramı 2. gün", "tam"],
+    ["02-16", "Ramazan Bayramı 3. gün", "tam"],
+    ["04-24", "Kurban Bayramı 1. gün", "tam"],
+    ["04-25", "Kurban Bayramı 2. gün", "tam"],
+    ["04-26", "Kurban Bayramı 3. gün", "tam"],
+    ["04-27", "Kurban Bayramı 4. gün", "tam"],
+  ],
 };
 // Tatil olmayan dini günler (Diyanet)
 const DINI = {
@@ -82,6 +94,19 @@ const DINI = {
     ["11-23", "Regaip Kandili"],
     ["12-13", "Miraç Kandili"],
     ["12-30", "Berat Kandili"],
+  ],
+  // 2029: aynı kaynak (icerik.php?icerik=186), 2 Ocak 2027'de okundu; çift tarihlilerde yine ilk gün
+  2029: [
+    ["01-16", "Ramazan başlangıcı"],
+    ["02-10", "Kadir Gecesi"],
+    ["04-23", "Kurban Bayramı arifesi"],
+    ["05-14", "Hicri Yılbaşı"],
+    ["05-23", "Aşure Günü"],
+    ["07-23", "Mevlid Kandili"],
+    ["11-07", "Üç Ayların başlangıcı"],
+    ["11-08", "Regaip Kandili"],
+    ["12-02", "Miraç Kandili"],
+    ["12-20", "Berat Kandili"],
   ],
 };
 
@@ -273,7 +298,7 @@ function calc1() {
     ["Hafta içi resmî tatil", hol],
     ["Yarım gün (arife)", half],
   ].map(([k, v]) => `<div><span>${k}</span><span>${v}</span></div>`).join("") +
-    (outside ? `<div><span style="color:var(--half)">Not</span><span style="color:var(--half);font-size:12px;text-align:right">2026–2028 dışındaki bayramlar hesaba katılmadı</span></div>` : "");
+    (outside ? `<div><span style="color:var(--half)">Not</span><span style="color:var(--half);font-size:12px;text-align:right">${YIL_ARA} dışındaki bayramlar hesaba katılmadı</span></div>` : "");
 }
 function calc2() {
   if (!$("h2a").value) return;
@@ -294,7 +319,7 @@ function calc2() {
   $("h2q").querySelectorAll("button").forEach((b) => b.classList.toggle("active", Number(b.textContent) === n));
   $("h2rows").innerHTML = `<div><span>Gün</span><span>${d.toLocaleDateString("tr-TR", { weekday: "long" })}</span></div>` +
     (skipped.length ? `<div style="display:block"><span>Atlanan tatiller</span><br><span style="font-size:13px;color:var(--ink)">${skipped.join("<br>")}</span></div>` : "") +
-    (outside ? `<div><span style="color:var(--half)">Not</span><span style="color:var(--half);font-size:12px;text-align:right">2026–2028 dışındaki bayramlar hesaba katılmadı</span></div>` : "");
+    (outside ? `<div><span style="color:var(--half)">Not</span><span style="color:var(--half);font-size:12px;text-align:right">${YIL_ARA} dışındaki bayramlar hesaba katılmadı</span></div>` : "");
 }
 ["h1a", "h1b", "hHalf"].forEach((x) => $(x).addEventListener("input", () => { calc1(); calc2(); }));
 ["h2a", "h2n", "h2dir"].forEach((x) => $(x).addEventListener("input", calc2));
@@ -530,7 +555,7 @@ function sCalc() {
   if (c.we) h += `<br>🗓 ${c.we} gün hafta sonu — sayılmadı`;
   if (c.hol.length) h += `<br><span class="sk">🇹🇷 Resmî tatil sayılmadı: ${esc(c.hol.join(", "))}</span>`;
   if (c.half.length) h += `<br><span class="wn">◐ Arife yarım gün sayıldı: ${c.half.join(", ")}</span>`;
-  if (c.outside) h += `<br><span class="wn">2026–2028 dışındaki bayramlar hesaba katılmadı.</span>`;
+  if (c.outside) h += `<br><span class="wn">${YIL_ARA} dışındaki bayramlar hesaba katılmadı.</span>`;
   const e0 = $("sE").value || $("sD").value, ov = A.items.find((x) => isRange(x) && (!sEdit || x.id !== sEdit.id) && x.d <= e0 && (x.e || x.d) >= $("sD").value);
   if (ov) h += `<br><span class="wn">⚠️ “${esc(ov.ti || izAd(ov))}” (${rangeTxt(ov)}) ile aynı günlere denk geliyor.</span>`;
   if (sK === "yillik") {
@@ -803,7 +828,11 @@ function ppkAy(y, m) {
   const el = $("ppkAy"); if (!el) return;
   const list = (PPKJ && PPKJ.meetings) || [];
   const ay = `${y}-${String(m + 1).padStart(2, "0")}-`, g = list.filter((d) => d.startsWith(ay));
-  if (!g.length) { el.innerHTML = ""; return; }
+  if (!g.length) { // TCMB yılı parça parça açıklayabiliyor: takvimin bittiği aydan sonra boş bırakmak "toplantı yok" gibi durmasın
+    const son = PPKJ && PPKJ.until;
+    el.innerHTML = son && ay > son.slice(0, 8) ? `🏦 PPK: TCMB bu ayın toplantı tarihini henüz açıklamadı · <a href="${TCMB_TAKVIM}" target="_blank" rel="noopener">TCMB takvimi ↗</a>` : "";
+    return;
+  }
   const L = PPKJ.last, h = g.map((d) => {
     const dt = new Date(d + "T12:00:00"), s = dt.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "long" });
     const k = L && L.date === d ? ` → politika faizi <b>%${String(L.rate).replace(".", ",")}</b> · <a href="${L.url || TCMB_TAKVIM}" target="_blank" rel="noopener">karar metni ↗</a>` : ` 14:00 · <a href="${TCMB_TAKVIM}" target="_blank" rel="noopener">TCMB takvimi ↗</a>`;

@@ -92,7 +92,7 @@ function yearFrac(start, days) {
   return { f, leapDays };
 }
 // Ek faiz / bilanço / PPK
-let PPK = { last: { date: "2026-12-10", rate: 36, lend: 39, borrow: 34.5 }, meetings: ["2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16"] };
+let PPK = { last: { date: "2026-12-10", rate: 36, lend: 39, borrow: 34.5 }, meetings: ["2026-12-10", "2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16", "2028-01-20", "2028-03-16", "2028-04-27", "2028-06-15"], until: "2028-06-30" };
 Ortak.json("data/ppk.json").then((j) => { PPK = j; calcMev(); }).catch(() => {});
 const fdt = (d) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
 const fdtw = (d) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "long", weekday: "short" });
@@ -193,11 +193,14 @@ function calcExtra(P, r, g, start) {
     ["Vade içinde PPK", inVade.length ? `⚠️ ${inVade.map((d) => d.toLocaleDateString("tr-TR", { day: "numeric", month: "short" })).join(" · ")}` : "Yok", "wrapv"],
   ];
   $("m3_rows").innerHTML = r3.map(([k, v, c]) => `<div class="${c || ""}"><span>${k}</span><span style="text-align:right">${v}</span></div>`).join("");
+  const ppkSon = PPK.until ? new Date(PPK.until + "T12:00:00") : null, ppkSonY = ppkSon && ppkSon.toLocaleDateString("tr-TR", { month: "long", year: "numeric" }); // TCMB'nin açıkladığı son ay
   $("m3_note").textContent = (inVade.length ? "Vade süresince faiz kararı açıklanacak: vade sonunda yenileme oranı değişebilir. " : "") +
+    (ppkSon && dayDiff(ppkSon, end) > 0 ? `TCMB toplantı tarihlerini ${ppkSonY} sonuna kadar açıkladı; sonrasındaki toplantılar burada görünmez. ` : "") +
     `Bilanço günleri çeyrek sonlarıdır (31 Mart, 30 Haziran, 30 Eylül, 31 Aralık); mevduatın bilanço gününü kapsaması için vade sonu bu tarihten sonraya düşmelidir.`;
   $("m3_ppk").innerHTML = (PPK.meetings || []).map((x) => { const d = new Date(x + "T12:00:00"), k = dayDiff(today, d);
     const son = L.date === x && L.rate != null ? ` · %${nfx(L.rate)}${L.url ? ` <a href="${L.url}" target="_blank" rel="noopener" style="color:var(--accent)">↗</a>` : ""}` : "";
     return `<div style="${k < 0 && !son ? "opacity:.45" : ""}"><span>${fdtw(d)} ${d.getFullYear()}</span><span>${k < 0 ? "yapıldı" : k === 0 ? "bugün" : k + " gün"}${son}</span></div>`; }).join("") +
+    (ppkSon ? `<div><span style="color:var(--muted)">Sonrası</span><span style="color:var(--muted)">${ppkSonY} sonrası henüz açıklanmadı</span></div>` : "") +
     `<div><span style="color:var(--muted)">Kaynak</span><span><a href="https://www.tcmb.gov.tr/wps/wcm/connect/tr/tcmb+tr/main+menu/duyurular/takvim" target="_blank" rel="noopener" style="color:var(--accent)">TCMB toplantı takvimi ↗</a></span></div>`;
 }
 let m2GunManual = false;
@@ -1259,8 +1262,12 @@ const nextBizC = (d) => { const x = new Date(d); while (!isBizDay(x)) x.setDate(
 const addBiz = (d, n) => { let x = nextBizC(d); for (let i = 0; i < n; i++) { x = addDays(x, 1); x = nextBizC(x); } return x; };
 const dayWhy = (d) => { const i = dayInfo(d); return i.hol ? i.name : i.we ? (d.getDay() === 6 ? "Cumartesi" : "Pazar") : i.half ? i.name : ""; };
 const parseNum = (v) => Sayi.coz(v).n; // çek tutarları: aynı biçim doğrulaması (geçersiz → NaN, çek hesaba girmez)
-let CEKLER = [{ t: "1.000.000", v: "2026-11-27" }];
-try { const sv = JSON.parse(localStorage.getItem("cekler") || "null"); if (Array.isArray(sv) && sv.length) CEKLER = sv; } catch (e) {}
+// Örnek çek: vadesi bugünden 45 gün sonraki ilk tam iş günü. "o: 1" = ziyaretçi dokunmadı; yalnızca dokunulmamış örnek (ve 2 Ocak 2027 öncesinin sabit örneği) her açılışta yenilenir, girilen çekler aynen kalır.
+const ornekCek = () => { let d = new Date(); d.setHours(12, 0, 0, 0); d = addDays(d, 45); while (!isBizDay(d) || dayInfo(d).half) d = addDays(d, 1); return { t: "1.000.000", v: ymd(d), o: 1 }; };
+const ornekMi = (L) => L.length === 1 && !!L[0] && (L[0].o === 1 || (L[0].t === "1.000.000" && L[0].v === "2026-11-27"));
+let CEKLER = [ornekCek()];
+try { const sv = JSON.parse(localStorage.getItem("cekler") || "null"); if (Array.isArray(sv) && sv.length && !ornekMi(sv)) CEKLER = sv; } catch (e) {}
+const cekDokun = () => CEKLER.forEach((c) => delete c.o); // ziyaretçi bir şey girdi: artık örnek değil
 const kacC = Ortak.esc; // ortak.js
 function renderCekList() {
   $("c_list").innerHTML = CEKLER.map((c, i) => `<div class="ckrow">
@@ -1305,7 +1312,7 @@ function calcCek() {
     const skipped = [], weS = []; for (let x = addDays(vIs, 1); x < val; x = addDays(x, 1)) if (!isBizDay(x)) { if (dayInfo(x).hol) skipped.push(`${shortD(x)} ${dayWhy(x)}`); else weS.push(dayWhy(x)); }
     if (skipped.length) warns.push(`🟠 ${i + 1}. çek valörü tatil nedeniyle ${fdtw(val)} tarihine kayıyor (${skipped.join(", ")}).`);
     else if (weS.length) warns.push(`ℹ️ ${i + 1}. çek valörü hafta sonu nedeniyle ${fdtw(val)}.`);
-    if (v.getFullYear() > 2027) warns.push(`ℹ️ ${v.getFullYear()} için bayram tarihleri girilmedi; yalnızca hafta sonu ve sabit tatiller dikkate alındı.`);
+    if (!HOL_REL[v.getFullYear()]) warns.push(`ℹ️ ${v.getFullYear()} için bayram tarihleri girilmedi; yalnızca hafta sonu ve sabit tatiller dikkate alındı.`);
   });
   if (!res.length) { $("c_days").innerHTML = ""; $("c_mini").innerHTML = ""; $("c_cmp").innerHTML = ""; $("c_prev").textContent = ""; $("c_out").textContent = "–"; rows("c_rows", []); $("c_tab").innerHTML = ""; $("c_warn").innerHTML = warns.length ? `<div class="ckwarn">${warns.map((w) => `<div>${w}</div>`).join("")}</div>` : ""; renderCal(isl, []); return; }
   const S = (k) => res.reduce((a, x) => a + x[k], 0);
@@ -1465,10 +1472,10 @@ function renderCal(isl, res) {
     <div class="lg"><span class="l1">Kullandırım</span><span class="l2">Çek vadesi</span><span class="l3">Valör</span><span class="l4">Resmî tatil / bayram</span><span class="l5">Arife (yarım gün)</span><span class="l6">Hafta sonu</span></div>`;
 }
 $("c_cal").addEventListener("click", (e) => { const d = e.target.closest(".d[data-tip]"); if (d) $("c_tip").textContent = d.dataset.tip; });
-$("c_list").addEventListener("input", (e) => { const el = e.target; if (el.dataset.i == null) return; CEKLER[+el.dataset.i][el.dataset.k] = el.value; calcCek(); });
+$("c_list").addEventListener("input", (e) => { const el = e.target; if (el.dataset.i == null) return; cekDokun(); CEKLER[+el.dataset.i][el.dataset.k] = el.value; calcCek(); });
 $("c_list").addEventListener("focusout", (e) => { const el = e.target; if (el.dataset.k === "t") { const n = parseNum(el.value); if (!isFinite(n)) return; el.value = n.toLocaleString("tr-TR", { maximumFractionDigits: 2 }); CEKLER[+el.dataset.i].t = el.value; } });
 $("c_list").addEventListener("click", (e) => { const b = e.target.closest("[data-del]"); if (!b) return; CEKLER.splice(+b.dataset.del, 1); renderCekList(); calcCek(); });
-$("c_add").addEventListener("click", () => { const lastV = pDate(CEKLER[CEKLER.length - 1]?.v) || new Date(); CEKLER.push({ t: "", v: ymd(addMonthsC(lastV, 1)) }); renderCekList(); calcCek(); });
+$("c_add").addEventListener("click", () => { cekDokun(); const lastV = pDate(CEKLER[CEKLER.length - 1]?.v) || new Date(); CEKLER.push({ t: "", v: ymd(addMonthsC(lastV, 1)) }); renderCekList(); calcCek(); });
 ["c_isl", "c_faiz", "c_bsmv", "c_kkdf", "c_oran", "c_kom", "c_lim"].forEach((x) => $(x).addEventListener("input", calcCek));
 
 $("c_kom").addEventListener("blur", () => { const k = num("c_kom"); if (k > 1.1) $("c_kom").value = "1,1"; });

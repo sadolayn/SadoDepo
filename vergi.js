@@ -111,10 +111,10 @@ window.Vergi = (function () {
     <div class="card">
       <h2>📅 1 Yıllık Vergi Takvimi</h2>
       <div class="cal" id="v_cal"></div>
-      <p class="note">Tarihler Gelir İdaresi vergi takviminin genel düzenine göre hazırlanmıştır; GİB süre uzatımı ilan edebilir, kesin tarih için gib.gov.tr vergi takvimini kontrol et. Gecikme zammı: aylık %3,7 (13.11.2025 Resmî Gazete), gün bazında hesaplanır.</p>
+      <p class="note">Tarihler Gelir İdaresi vergi takviminin genel düzenine göre hazırlanmıştır; GİB süre uzatımı ilan edebilir, kesin tarih için gib.gov.tr vergi takvimini kontrol et. Gecikme zammı: aylık %3,2 (27.11.2026 Resmî Gazete), gün bazında hesaplanır.</p>
     </div>
 `;
-const GZ_AYLIK = 3.7; // gecikme zammı, aylık % (13.11.2025 RG)
+const GZ_AYLIK = 3.2; // gecikme zammı, aylık % (Karar 12028, RG 27.11.2026/33443; önceki %3,7). Listede yalnızca son günü gelmemiş vergiler var, eski oranla karışmaz.
 function vergiEvents(from, to) {
   const ev = [];
   const add = (y, m, d, o) => {
@@ -138,20 +138,33 @@ function vergiEvents(from, to) {
       const pm = AYLAR_TR[(m + 10) % 12];
       add(y, m, 26, { k: "muh", ic: "🧾", n: "Muhtasar ve prim hizmet + Damga", c: "t", t: `${pm} dönemi beyan ve ödemeleri` });
       add(y, m, 28, { k: "kdv", ic: "🧾", n: "KDV", c: "t", t: `${pm} dönemi KDV beyan ve ödemesi` });
-      add(y, m, 31, { k: "sgk", ic: "👷", n: "SGK primi + Ba-Bs formları", c: "t", t: `${pm} dönemi SGK prim ödemesi ve Ba-Bs bildirimleri` });
+      add(y, m, 31, { k: "sgk", ic: "👷", n: "SGK primi", c: "t", t: `${pm} dönemi SGK prim ödemesi` });
     }
   }
   return ev.sort((a, b) => a.d - b.d);
 }
 // Kartla ödeme / taksit durumu (İş Bankası kampanya sayfalarındaki son bilgilere göre; kampanyalar dönemseldir)
+// Tarihli kampanyalar (maximum.com.tr, 2 Ocak 2027'de bakıldı). Son gün geçince notlar kendiliğinden "geçmiş kampanya" olur; yenisi çıkınca tarihi ve metni güncelle.
+const KAMP = { mtv: "2027-02-04", vergi: "2027-01-31" };
+const kampVar = (k) => ymd(vToday()) <= KAMP[k];
+const kampVergi = () => kampVar("vergi")
+  ? "<b>31 Ocak 2027'ye kadar</b> bireysel Maximum özellikli kartla <b>peşin ödenen</b> vergi sonradan faizsiz taksite bölünebiliyor: 2.500–25.000 TL arası <b>3 taksit</b>, 25.000 TL'nin üstü (en çok 5.000.000 TL) <b>2 taksit</b>. Aidatsız ve ticari kartlar kapsam dışı; koşullar kampanya sayfasında."
+  : "Ocak 2027'de peşin ödenen vergi sonradan faizsiz taksite bölünebiliyordu: 2.500–25.000 TL arası 3, üstü 2 taksit (geçmiş kampanya).";
+const kampMtv = () => kampVar("mtv")
+  ? "<b>MTV'de 4 Şubat 2027'ye kadar 3 taksit kampanyası var</b> (bireysel Maximum özellikli kartlar)."
+  : "<b>MTV'de geçmiş dönemlerde kampanyalı taksit oldu.</b> Ocak 2027 döneminde Maximum özellikli bireysel kartlarla 3 taksit yapılabiliyordu (geçmiş kampanya).";
+// Seçilen verginin son günü kampanyadan sonraysa bugünkü kampanya ona yetişmez: söyle
+const kampSonra = (e, k) => (kampVar(k) && ymd(e.d) > KAMP[k] ? " Seçtiğin taksitin son günü bu tarihten sonra; o günkü kampanyaya ayrıca bak." : "");
 const VTK = {
-  mtv: { def: 3, max: 3, lvl: "g", txt: "🚗 <b>MTV'de geçmiş dönemlerde kampanyalı taksit oldu.</b> Maximum özellikli bireysel kartlarla Ocak/Temmuz dönemlerinde 3 aya varan taksit (Ocak 2026: 750 TL ve üzeri, tüm banka kanalları). gib.gov.tr'de peşin ödenen 2.000 TL ve üzeri MTV sonradan 2–3 taksit faizsiz yapılabildi (geçmiş kampanya). Ticari kartlarda toplu MTV talimatı verilebilir; koşullar ürün sayfasında." },
-  emk: { def: 1, max: 12, lvl: "o", txt: "🏠 <b>Emlak ve ÇTV'de taksit kampanyası genelde yok</b>, kartla tek çekim ödenir (ÇTV belediye POS'u üzerinden Vergi Kart ile de ödenebilir). Taksit seçersen standart kart faizi işler." },
-  gv: { def: 1, max: 12, lvl: "o", txt: "💼 <b>Gelir vergisinde taksit kampanyaya bağlı</b>; kampanya yoksa kartla tek çekim. Taksit seçersen standart kart faizi işler." },
+  mtv: { def: 3, max: 3, lvl: "g", txt: (e) => "🚗 " + kampMtv() + kampSonra(e, "mtv") + " " + kampVergi() + " Ticari kartlarda toplu MTV talimatı verilebilir; koşullar ürün sayfasında." },
+  emk: { def: 1, max: 12, lvl: "o", txt: (e) => "🏠 <b>Emlak ve ÇTV'de taksit kampanyaya bağlı.</b> " + kampVergi() + kampSonra(e, "vergi") + " Kampanya yoksa kartla tek çekim ödenir (ÇTV belediye POS'u üzerinden Vergi Kart ile de ödenebilir); taksit seçersen standart kart faizi işler." },
+  gv: { def: 1, max: 12, lvl: "o", txt: (e) => "💼 <b>Gelir vergisinde taksit kampanyaya bağlı.</b> " + kampVergi() + kampSonra(e, "vergi") + " Kampanya yoksa kartla tek çekim; taksit seçersen standart kart faizi işler." },
   tic: { def: 1, max: 4, lvl: "o", txt: "🏢 <b>Ticari vergilerde taksit dönemsel kampanyaya bağlı.</b> İş Bankası ticari kredi kartlarıyla geçmiş kampanyalarda 2–4 ay faizsiz taksit verildi. <b>Vergi Kart</b>'ın hesap kesim ve ödeme koşulları ürün sayfasında. Kampanya yoksa standart oran." },
   sgk: { def: 2, max: 2, lvl: "o", txt: "👷 <b>SGK primi:</b> 2025'te ticari kartla 5.000 TL ve üzeri ödemeye 2 ay faizsiz taksit kampanyası uygulanmıştı (geçmiş kampanya; bugün geçerli olup olmadığını kampanya sayfasından kontrol et). Kartla SGK ödemesinde <b>%3,10 + BSMV komisyon</b> (en az 4,94 TL + BSMV) alınabilir; güncel oran ödeme ekranında görünür. Taksit kampanyası komisyonu kapsamayabilir. SGK'da gecikme cezası ve gecikme zammı ayrı kurallarla hesaplanır; aşağıdaki gecikme tutarı yaklaşıktır." },
 };
-const vtkOf = (e) => (e.k.startsWith("mtv") ? VTK.mtv : e.k.startsWith("emk") ? VTK.emk : e.k.startsWith("gv") ? VTK.gv : e.k === "sgk" ? VTK.sgk : VTK.tic);
+// MTV kampanyası yalnızca son günü kampanya içinde kalan taksit için "faizsiz 3 taksit" sayılır; sonrasında öteki vergiler gibi uyarı çıkar
+const mtvOf = (e) => (kampVar("mtv") && ymd(e.d) <= KAMP.mtv ? VTK.mtv : { ...VTK.mtv, def: 1, lvl: "o" });
+const vtkOf = (e) => (e.k.startsWith("mtv") ? mtvOf(e) : e.k.startsWith("emk") ? VTK.emk : e.k.startsWith("gv") ? VTK.gv : e.k === "sgk" ? VTK.sgk : VTK.tic);
 const AYLAR_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"];
 let vFilt = "all", vSel = null;
 try { vFilt = localStorage.getItem("v_filt") || "all"; } catch (e) {}
@@ -192,7 +205,7 @@ function calcVergiPlan(today) {
   const top = taksit * n, ek = top - T;
   const gz = T * GZ_AYLIK / 100 * g / 30;
   const tk = e ? vtkOf(e) : null;
-  $("v_tk").innerHTML = tk ? `<div class="valert ${n > tk.max || (tk.lvl !== "g" && n > 1 && !r) ? "r" : tk.lvl}" style="margin-top:8px">${tk.txt}${n > tk.max ? `<br>⚠️ Seçilen ${n} taksit geçmiş kampanyalardaki taksit sayısını (${tk.max}) aşıyor.` : tk.lvl !== "g" && n > 1 && !r ? "<br>⚠️ Aktif kampanya yoksa bu taksit faizsiz olmaz; faiz oranını gir." : ""}<br><a href="https://www.isbank.com.tr/kampanyalar" target="_blank" rel="noopener" style="color:var(--accent)">Güncel kampanyaları kontrol et ↗</a></div>` : "";
+  $("v_tk").innerHTML = tk ? `<div class="valert ${n > tk.max || (tk.lvl !== "g" && n > 1 && !r) ? "r" : tk.lvl}" style="margin-top:8px">${typeof tk.txt === "function" ? tk.txt(e) : tk.txt}${n > tk.max ? `<br>⚠️ Seçilen ${n} taksit geçmiş kampanyalardaki taksit sayısını (${tk.max}) aşıyor.` : tk.lvl !== "g" && n > 1 && !r ? "<br>⚠️ Aktif kampanya yoksa bu taksit faizsiz olmaz; faiz oranını gir." : ""}<br><a href="https://www.isbank.com.tr/kampanyalar" target="_blank" rel="noopener" style="color:var(--accent)">Güncel kampanyaları kontrol et ↗</a></div>` : "";
   const kom = e && e.k === "sgk" ? Math.max(4.94, T * 0.031) * 1.05 : 0;
   $("v_lbl").textContent = n === 1 ? "Tek çekim" : `${n} taksit · aylık`;
   $("v_out").textContent = tl(taksit);

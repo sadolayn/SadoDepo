@@ -451,8 +451,8 @@ function renderBankaKamp() {
       ${c.kampanyalar.map((x) => `<a class="bkit" href="${esc(x.url)}" target="_blank" rel="noopener">${isNew("b:" + x.url) ? '<span class="newtag">YENİ</span> ' : ""}<b>${esc(x.baslik)}</b>${x.ozet ? `<span>${esc(x.ozet)}</span>` : ""}${x.bitis ? `<small>Bitiş: ${fd(x.bitis)}</small>` : ""}</a>`).join("")}
     </div>`).join("") + `<a class="maxlink" href="https://www.isbank.com.tr/kampanyalar" target="_blank" rel="noopener">İş Bankası'nın tüm kampanyaları ↗</a>`;
 }
-// ===== Pazarama: MaxiPuan ve MaxiMil kullanımı (maximum.com.tr ve maximiles.com.tr, Ekim 2026'da doğrulandı; MaxiMil tarihi 1 Aralık 2026'da yenilendi) =====
-const PAZ = { milMin: 5000, milMax: 1000, milBitis: "2026-12-31", // 1 Aralık 2026: kampanya 1–31 Aralık 2026 için yenilendi (maximiles.com.tr kampanya sayfası; 5.000 TL sepet, işlem başına 1.000 MaxiMil, koşullar aynı)
+// ===== Pazarama: MaxiPuan ve MaxiMil kullanımı (maximum.com.tr ve maximiles.com.tr, Ekim 2026'da doğrulandı; MaxiMil tarihi 2 Ocak 2027'de yenilendi) =====
+const PAZ = { milMin: 5000, milMax: 1000, milBitis: "2027-01-31", // 2 Ocak 2027: kampanya 1–31 Ocak 2027 için yenilendi (maximiles.com.tr kampanya sayfası; 5.000 TL sepet, işlem başına 1.000 MaxiMil, koşullar aynı)
    milKaynak: "https://www.maximiles.com.tr/kampanyalar/maximillerinizi-maximum-mobildeki-pazarama-online-alisveriste-kullanabilirsiniz", puanKaynak: "https://www.maximum.com.tr/maxipuan" };
 function pazHtml() {
   const milAktif = new Date() <= new Date(PAZ.milBitis + "T23:59:59");
@@ -1940,7 +1940,7 @@ function ppkSatir(d) {
   return { d, ppk: 1, t: "TCMB faiz kararı (PPK)", a: "Saat 14:00'te açıklanır · kredi ve mevduat faizlerini etkiler", c: "#5aa9f0" };
 }
 // Kesin tarihler KAP/TCMB duyurularından; "tahmini" olanlar geçen yılın takvimine göre
-const PPK = ["2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16"]; // tcmb.gov.tr › PPK 2027
+const PPK = ["2027-01-21", "2027-03-18", "2027-04-22", "2027-06-10", "2027-07-22", "2027-09-16", "2027-10-21", "2027-12-16", "2028-01-20", "2028-03-16", "2028-04-27", "2028-06-15"]; // tcmb.gov.tr › PPK 2027 ve 2028'in ilk yarısı
 const TK_FIX = [
   { d: "2027-02-05", t: "2026 yılı finansalları", a: "Tahmini: 2026'da 6 Şubat'ta açıklanmıştı", c: "#e0a24f", est: 1, ay: 1 },
   { d: "2027-03-31", t: "Olağan genel kurul", a: "2026'da 31 Mart'ta İstanbul'da yapıldı", c: "#b48cff", est: 1, ay: 1 },

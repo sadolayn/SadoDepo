@@ -8,7 +8,7 @@ const kalem = (id) => Y.kalem.find((k) => k.id === id);
 // 1) Her kartın kaynağı var ve https
 const kaynak = (k, ad) => { assert(k && /^https:\/\/[a-z0-9.-]+\//.test(k.u), ad + ": kaynak yok ya da https değil"); };
 Y.kalem.forEach((k) => { if (k.y27) kaynak(k.k27, k.id); if (k.k26) kaynak(k.k26, k.id); (k.ek || []).forEach((e) => kaynak(e[0], k.id)); });
-Y.erken.forEach((k) => kaynak(k.k, k.id));
+Y.erken.forEach((k) => { kaynak(k.k, k.id); (k.ek || []).forEach((e) => kaynak(e[0], k.id)); });
 [Y.asgari, Y.gelir, Y.mtv, Y.ceza, ...Y.harc].forEach((k, i) => { kaynak(k.k26, "büyük " + i); if (k.y27 || k.satir) kaynak(k.k27, "büyük " + i); });
 
 // 2) Kimlikler tekil, konular bilinen
