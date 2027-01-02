@@ -52,10 +52,11 @@ function bildirimGoster() {
   $("biTx").innerHTML = `☀️ Günaydın! <b style="display:inline;color:#f3dca8;font-size:12.5px">${esc(kws[0])}</b>${kws.length > 1 ? ` ve ${kws.length - 1} kelimen daha` : ""} için yeni haberler seni bekliyor.`;
   if (el.hidden) { el.hidden = false; } else { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; }
 }
+// Şeride dokununca gundem.html#haberler açılır; İş Bankası başlıkları orada da aynı süzgeçten geçer, akan her haber sayfada bulunur
 (async function ticker() {
   try {
     const d = await Ortak.json("data/haberler.json");
-    const L = [...(d.cats.gundem || []).slice(0, 6), ...(d.cats.ekonomi || []).slice(0, 4), ...(d.cats.isbank || []).slice(0, 3)];
+    const L = [...(d.cats.gundem || []).slice(0, 6), ...(d.cats.ekonomi || []).slice(0, 4), ...(d.cats.isbank || []).filter((x) => !Ortak.tikTuzagi(x.t)).slice(0, 3)];
     if (L.length) { $("tk").innerHTML = L.map((x) => esc(x.t)).join("<b>◆</b>"); $("tk").style.animationDuration = Math.max(40, L.length * 7) + "s"; }
   } catch (e) { $("tk").textContent = "Gündem birazdan burada akacak…"; }
 })();

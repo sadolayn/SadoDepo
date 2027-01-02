@@ -1,5 +1,6 @@
 // Gündem sayfası (2 Ocak 2027): ana sayfadaki üst şeride dokununca açılır; şeritten düşen haberler de 7 gün boyunca tam metniyle burada kalır.
-// Kaynaklar: data/son_dakika.json (haberler + gecmis), gazete/<gün>.json, gazete/duyurular.json, gundem-veri.js. Yeni veri toplamaz, hepsi sitede zaten olan dosyalar.
+// Sadolayn Alerts'teki kayan "GÜNDEM" şeridi de buraya, #haberler bölümüne gelir.
+// Kaynaklar: data/son_dakika.json (haberler + gecmis), data/haberler.json, gazete/<gün>.json, gazete/duyurular.json, gundem-veri.js. Yeni veri toplamaz, hepsi sitede zaten olan dosyalar.
 // Veriden gelen her metin Ortak.esc, her bağlantı Ortak.url ile yazılır. İş Bankası adı geçen madde, şeritteki kuralla aynı biçimde Resmî Gazete ve kurum bölümlerine alınmaz.
 (function () {
   "use strict";
@@ -39,6 +40,20 @@
       return `<article class="hb" id="${id}"><p class="et">${saat(z)}${canli ? "<em>ŞU AN</em>" : ""}<small>${e(x.s)}${x.n >= 3 ? " · " + Number(x.n) + " kaynak" : ""}</small></p><h3>${m(x.t)}</h3><div class="bg">${d ? `<a href="#${d._id}">Ayrıntısını oku ↓</a>` : kaynak(x.u)}</div></article>`;
     }).join("") + "</div></div>").join("");
     yaz("sondakika", (J ? Ortak.eski("haber", J.guncelleme) : "") + (h || `<p class="bos">${J ? "Son 7 günde son dakika gelişmesi olmadı." : "Son dakika haberleri şu an alınamadı."}</p>`), J ? L.length : "–");
+  }
+
+  // Alerts şeridinde akan haberler ve devamı: her grupta en yeni başlıklar. Dosyada haberin metni yok; satıra dokununca kaynağın sayfası açılır.
+  function haberler(H) {
+    const C = (H && H.cats) || {}, gor = new Set(); let n = 0;
+    const h = [["Gündem", "gundem", 12], ["Ekonomi", "ekonomi", 8], ["İş Bankası", "isbank", 5]].map(([ad, k, kac]) => {
+      const L = (Array.isArray(C[k]) ? C[k] : []).filter((x) => x && x.t && /^https:\/\//.test(x.u || "") && !(k === "isbank" && Ortak.tikTuzagi(x.t)) && !gor.has(x.u) && gor.add(x.u)).slice(0, kac);
+      n += L.length;
+      return L.length ? `<div class="hg"><h3>${ad}</h3><ul>` + L.map((x) => {
+        const g = trGun(Date.parse(x.d) || 0), z = saat(x.d);
+        return `<li><a href="${Ortak.url(x.u)}" target="_blank" rel="noopener noreferrer"><time>${g === bugun || !z ? "" : fark(g) === 1 ? "<i>Dün</i>" : `<i>${gunAd(g)}</i>`}${z}</time><span><b>${e(x.t)}</b><small>${e(x.s)}&nbsp;↗</small></span></a></li>`;
+      }).join("") + "</ul></div>" : "";
+    }).join("");
+    yaz("haberler", (H ? Ortak.eski("haber", H.updated) : "") + (h ? `<div class="hgs">${h}</div>` : `<p class="bos">${H ? "Şu an yeni haber yok." : "Haberler şu an alınamadı."}</p>`) + '<a class="gt" href="haberler.html">Bütün haberler ›</a>', H ? n : "–");
   }
 
   function resmiGazete(GZ, DUY) {
@@ -114,14 +129,15 @@
   async function yukle() {
     $("hata").innerHTML = ""; $("izg").hidden = false; $("ozet").hidden = true; ozet.length = 0;
     const al = (u) => Ortak.json(u).catch(() => null);
-    const [SD, D, I] = await Promise.all([al("data/son_dakika.json"), al("gazete/duyurular.json"), al("gazete/index.json")]);
+    const [SD, H, D, I] = await Promise.all([al("data/son_dakika.json"), al("data/haberler.json"), al("gazete/duyurular.json"), al("gazete/index.json")]);
     const G = (Array.isArray(I) ? I : []).filter((g) => gecerli(g, GUN)).sort().reverse();
     const GZ = (await Promise.all(G.map((g) => al("gazete/" + g + ".json").then((j) => ({ g, j }))))).filter((x) => x.j);
-    if (!SD && !D && !GZ.length) { $("izg").hidden = true; Ortak.hata("hata", { ne: "Gündem", tekrar: yukle }); return; }
+    if (!SD && !H && !D && !GZ.length) { $("izg").hidden = true; Ortak.hata("hata", { ne: "Gündem", tekrar: yukle }); return; }
     const DUY = ((D && D.duyurular) || []).filter((x) => x && x.baslik && gecerli(x.tarih, GUN) && !banka(x)).sort((a, b) => (a.tarih < b.tarih ? 1 : a.tarih > b.tarih ? -1 : !!b.onemli - !!a.onemli));
     DUY.forEach((x) => { x._id = "n" + ++no; });
-    sonDakika(SD, DUY); resmiGazete(GZ, DUY); kurumlar(DUY, !!D); elle(); oneCikanlar();
+    sonDakika(SD, DUY); haberler(H); resmiGazete(GZ, DUY); kurumlar(DUY, !!D); elle(); oneCikanlar();
   }
   $("bugunAd").textContent = gunAd(bugun) + " " + bugun.slice(0, 4) + " " + HF[gd(bugun).getUTCDay()];
-  yukle().then(izle);
+  // Alerts şeridinden gelen (#haberler) doğruca o bölümü görür; üstteki bölümler sonradan dolduğu için kaydırma yüklemeden sonra yapılır
+  yukle().then(() => { const b = /^#(sondakika|haberler|resmigazete|kurumlar|yenilikler)$/.test(location.hash) && $(location.hash.slice(1)); if (b) b.scrollIntoView({ block: "start" }); izle(); });
 })();
