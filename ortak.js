@@ -411,7 +411,7 @@
   var MENU = [
     ["GÜNDEM"],
     ["index", "🏠", "Ana sayfa", "Ana sayfa"],
-    ["isbank", "📈", "İş Bankası Gündemi", "Gündem"],
+    ["isbank", "📈", "İş Bankası Gündemi", "İş Bankası"],
     ["gazete", "📜", "Resmî Gazete", "Gazete"],
     ["haberler", "📰", "Güncel Haberler", "Haberler"],
     ["bolge", "📍", "Bölge Nabzı", "Bölge"],
