@@ -464,7 +464,7 @@
   IKON.tarim = '<path d="M12 21V9"/><path d="M12 9c-2.4-1.4-2.4-4 0-6 2.4 2 2.4 4.6 0 6zM12 14c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 14c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4zM12 19c-3 .3-5-1.200-5.200-4 2.900-.2 5 1.200 5.200 4zM12 19c3 .3 5-1.200 5.200-4-2.900-.2-5 1.200-5.200 4z"/>';
   IKON.acilis = '<path d="M4.500 9.500h12v5.500a4.500 4.500 0 0 1-4.500 4.500H9a4.500 4.500 0 0 1-4.500-4.500z"/><path d="M16.500 11h1.200a2.400 2.400 0 0 1 0 4.800h-1.300"/><path d="M8.500 3.500c-.9 1.200.9 1.900 0 3.200M12.500 3.500c-.9 1.200.9 1.900 0 3.200"/>';
   if (window.Ortak) window.Ortak.ikon = function (k, b) { return IKON_ON ? ikonSvg(k, b) : ""; };
-  var UST = { 2027: "takvim", cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
+  var UST = { gundem: "index", 2027: "takvim", cop31: "isbank", kaza: "hesap", dilekce: "hesap" }; // alt sayfalar menüde üst sayfalarını yakar
   IKON.taksit = '<rect x="3.5" y="5.5" width="17" height="13" rx="2.2"/><path d="M3.5 9.8h17"/><path d="M7.500 14.500h.01M11 14.500h.01M14.500 14.500h.01" stroke-width="2.4"/>';
   // Taksit yalnızca alt çubukta (30 Aralık 2026, ziyaretçi önerisi). Sırayı ziyaretçi değiştirebilir (altduzen.js); burada kayıtlı sıra uygulanır.
   var KISA = ["index", "isbank", "banka", "hesap", "haberler", "gazete", "takvim", "piyasa"]; // çubukta hazır gelen kısayollar: ilk dördü telefonda, sekizi geniş ekranda

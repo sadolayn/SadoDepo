@@ -743,17 +743,8 @@ try {
     ["banka.html#tkh", "🆕 İş Bankası'ndan yeni ürün: <b>Ticari Kazanç Hesabı</b>, işletmenin vadesiz hesabında belirlenen tutarın üstündeki bakiye her iş günü 17.45'te vadeliye geçip <b>gecelik faiz</b> kazanıyor <b class=\"gir\">Hesapla</b>", "2026-11-30", "onem"],
     // 27 Kasım 2026: Maximum Mobil ilave MaxiPuan; kaynak maximum.com.tr kampanya sayfası (başlıktaki ifade). Dokununca o sayfa açılır; 31 Aralık'ta kalkar
     ["https://www.maximum.com.tr/kampanyalar/maximum-mobilden-katilanlara-ilave-maxipuan", "📱 Aralık'ta MaxiPuan kampanyalarına <b>Maximum Mobil'den</b> katılana <b>ilave %10 MaxiPuan</b>; uygulamanın yeni sürümü gerekli <b class=\"gir\">Kampanya</b>", "2026-12-31"],
-    // 25 Kasım 2026: İş Yatırım (İş Bankası iştiraki) YK başkanlığı; kaynak İş Yatırım'ın 24.11.2026 tarihli KAP açıklaması (CNBC-e, Investing, Banka Dünyası aynı bilgi).
-    // Yalnızca açıklamada yazanlar: Özşuca 24.11.2026 itibarıyla YK üyeliğinden ayrıldı, görev dağılımında Ayvacı başkan seçildi, GM Devecioğlu YK üyesi atandı (ilk genel kurul onayına sunulacak).
-    // Ayvacı'nın İş Bankası'ndaki yeni unvanı BDDK iznine bağlı olduğundan yazılmaz. Kullanıcı isteği: üst şeritte 2-3 gün → 27 Kasım'dan sonra kendiliğinden kalkar.
-    ["https://www.cnbce.com/borsa/is-yatirimda-yeni-donem-yonetim-kurulu-baskani-degisti-h42547", "📈 İş Bankası iştiraki <b>İş Yatırım'da</b> yeni dönem: Ebru Özşuca'nın yerine Yönetim Kurulu Başkanlığına <b>Kenan Ayvacı</b> seçildi; Genel Müdür <b>Serhat Devecioğlu</b> da yönetim kuruluna katıldı<small>KAP açıklaması, 24 Kasım 2026 · CNBC-e ↗</small>", "2026-11-27", "ust", "isyatirim-baskan"],
-    // 23 Kasım 2026: İş Bankası–DenizBank Maximum iş birliği (DHA, AA, Fintech Dünyası aynı açıklama). 24 Kasım: bağlantı İş Bankası'nın kendi duyurusuna çevrildi. Yalnızca açıklamada
-    // yazanlar: imzalayanlar ve unvanları, 6 Aralık 2026, "500 bini aşkın" üye iş yeri, Çınar'ın sözleri birebir (art arda gelen iki cümle). İmza yeri/tarihi açıklamada yok, yazılmaz.
-    // "ust" işareti: ana sayfanın en üstündeki GÜNDEM şeridinde geçer (alttaki kayan yazıda tekrar etmez); geçiş gününe kadar kalır.
-    // (5 Kasım'daki DenizBank duyurusu satırı bunun yerine kaldırıldı.)
-    ["https://www.isbank.com.tr/bankamizi-taniyin/is-bankasi-ve-denizbanktan-odeme-sistemlerinde-is-birligi", "🤝 <b>İş Bankası ile DenizBank</b> Maximum'un 25. yılında ödeme sistemlerinde iş birliğine imza attı: DenizBank kredi kartları <b>6 Aralık 2026</b> itibarıyla Maximum özellikleri kazanıyor<small>İş Bankası duyurusu ↗</small>", "2026-12-06", "ust", "denizbank-maximum"],
-    ["https://www.isbank.com.tr/bankamizi-taniyin/is-bankasi-ve-denizbanktan-odeme-sistemlerinde-is-birligi", "✍️ Anlaşmayı İş Bankası Genel Müdürü <b>H. Cahit Çınar</b> ve DenizBank Genel Müdürü <b>Recep Baştuğ</b> imzaladı. Çınar: “İki bankanın deneyimini, teknolojik altyapısını ve yaygın erişimini bir araya getirerek ödeme sistemlerinde daha büyük bir ölçek ve daha geniş bir etki alanı oluşturmayı hedefliyoruz. Tüm DenizBank müşterilerine ‘Maximum dünyasına hoş geldiniz’ diyoruz”", "2026-12-06", "ust", "denizbank-cinar"],
-    ["https://www.isbank.com.tr/bankamizi-taniyin/is-bankasi-ve-denizbanktan-odeme-sistemlerinde-is-birligi", "🛍️ DenizBank kredi kartı kullanıcıları Maximum'un <b>500 bini aşkın</b> üye iş yerinde taksitli alışveriş yapabilecek; DenizBank üye iş yerleri de Maximum Kart sahiplerine açılacak", "2026-12-06", "ust", "denizbank-isyeri"],
+    // Üst şeridin elle yazılan satırları ("ust") gundem-veri.js'te: Gündem sayfası da aynı listeyi gösterir (2 Ocak 2027)
+    ...((window.GundemVeri && GundemVeri.UST) || []).map(([h, x, son, g]) => [h, x, son, "ust", g]),
     // 8 Kasım 2026: sayfanın en üstündeki görünüm seçimi; dokununca yukarı çıkar ve seçici kısa bir an parlar
     ["tema", "🌓 Gözüne göre seç: takvimin altındaki <b>◐ Görünüm</b> düğmesine dokun: <b>Açık · Koyu · Sistem</b>; Sistem telefonunun ayarına uyar <b class=\"gir\">Seç</b>", "2026-11-22"],
     // İşCep ödülü satırı 5 Kasım'da çıkarıldı: üstteki kupa kartı zaten gösteriyor
@@ -779,12 +770,15 @@ try {
   // Matemde siyah şeritte yalnızca anma yazısı geçer; haber satırları (ÖNEMLİ duyurular, COP31, PPK) en üstteki şeride taşınır.
   // 23 Kasım 2026: "ust" işaretli satırlar her gün en üstteki GÜNDEM şeridinde geçer (YENİ satırları varsa arkalarına eklenir; SON DAKİKA hepsinin önüne geçer).
   let ustSon = "";
+  // 2 Ocak 2027: önemli haber olmayan günde üst şerit boş kalıp kayboluyordu, Gündem sayfasına da girilemiyordu; o zaman son 3 günün öteki kurum duyuruları geçer
+  let yedek = [];
   function ustSerit() {
     const k = document.getElementById("yeniS"), s2 = document.getElementById("ysSer"); if (!k || !s2) return;
     const tem = (x) => x.replace(/<b class="gir">.*?<\/b>/g, "").replace(/<b class="yn">(.*?)<\/b>/, "<b>$1</b>");
     const adres = (h) => /^https?:/.test(h) ? h : h.includes(".html") ? h : "isbank.html#" + h;
     const L = dizi.filter((d) => (d[3] === "ust" || (MATEM && d[3] === "onem")) && (!d[2] || bugunTR <= d[2])).map(([h, x, , , g]) => `<a href="${adres(h)}"${/^https?:/.test(h) ? ' target="_blank" rel="noopener"' : ""}${g ? ` data-g="${g}"` : ""}>${tem(x)}</a>`);
     if (ppk && MATEM) L.unshift(`<a href="#" data-ppk="1">${tem(ppk.html)}</a>`);
+    if (!L.length && !MATEM) yedek.forEach((y) => L.push(`<a href="gundem.html" data-g="kurum">${y}</a>`));
     if (!L.length) { if (MATEM) k.hidden = true; return; }
     const tur = '<span style="display:inline-block;width:22px"></span>' + L.join("");
     if (tur === ustSon) return; // aynı içerik: şeridi baştan başlatma
@@ -810,8 +804,12 @@ try {
   // Kurum Duyuruları'ndaki son 3 günün ÖNEMLİ duyuruları kayan yazının başına (Resmî Gazete sayfasındaki bölüme gider)
   Ortak.json("gazete/duyurular.json").then((j) => {
     const yeni = (j.duyurular || []).filter((x) => x && x.onemli && x.bant !== false && x.baslik && (Date.now() - new Date(x.tarih + "T12:00:00")) / 864e5 <= 3).slice(0, 2); // 3 gün kalır (2 Kasım 2026: 7 gün uzun geldi)
-    if (!yeni.length) return;
     const e = Ortak.esc; // ortak.js
+    if (!yeni.length) {
+      yedek = (j.duyurular || []).filter((x) => x && x.bant !== false && x.baslik && (Date.now() - new Date(x.tarih + "T12:00:00")) / 864e5 <= 3).slice(0, 3).map((x) => `🏛️ <b>${e(x.kurum)}</b> ${e(x.baslik)}`);
+      if (!yedek.length) yedek = ["🗞️ <b>Gündem</b> Son günlerin Resmî Gazete özeti ve kurum duyuruları tek sayfada"];
+      ustSerit(); return;
+    }
     // 27 Kasım 2026: kurum duyuruları en üstteki şeride taşındı ("ust"); tıklama "gundem-kurum" diye sayılır
     dizi.unshift(...yeni.map((x) => ["gazete.html?kurum", `<b class="yn">ÖNEMLİ</b>🏛️ ${e(x.kurum)}: ${e(x.baslik)} <b class="gir">Ayrıntı</b>`, "", "ust", "kurum"]));
     dizi.sort((a, b) => (b[0] === "anma") - (a[0] === "anma") || (b[0] === "video") - (a[0] === "video")); // anma satırı ve bayram videosu yine en başta
@@ -994,27 +992,7 @@ try {
 // [simge, ad, kısa not, sitedeki yeri, başlangıç günü (YYYY-AA-GG)]
 (function () {
   const GUN = 5;
-  const YENI = [
-    ["💼", "Maaş Hesabı", "Hesaplamalar'da: brütten nete, netten brüte; 2026 ile 2027 yan yana", "hesap.html#maas", "2026-12-23"],
-    ["🛡️", "Siber Nabız", "KVKK veri ihlali duyuruları ve günün siber güvenlik haberleri", "siber.html", "2026-12-16"],
-    ["🏢", "Ticari Kazanç Hesabı", "Bankacılık'ta: bakiyeni ve oranı yaz, gecelik getiriyi gör", "banka.html#tkh", "2026-11-18"],
-    ["📱", "Kolay Adres", "İşCep ipuçlarında: IBAN yerine cep numaranla para al", "isbank.html#iscep", "2026-11-18"],
-    ["🔨", "Bölge Nabzı", "Büyük satışlar: bölgendeki icra, iflas ve taşınmaz satışı haberleri", "bolge.html", "2026-11-18"],
-    ["📝", "Dilekçe Örnekleri", "Hesaplamalar'da: 55 hazır dilekçe: PDF ya da Word, ekrana imza, süre hatırlatıcısı", "dilekce.html", "2026-11-14"],
-    ["↩️", "Geri · 🏠 · ↑", "sayfalarda aşağı inince sağ altta, kaydırma çubuğunun yanında; bilgisayarda 📱 Telefonda aç sol altta", "haberler.html", "2026-11-13"],
-    ["🌓", "Görünüm", "artık takvimin hemen altında: Açık · Koyu · Sistem", "#datec", "2026-11-13"],
-    ["🖥️", "Bilgisayarda", "ana sayfa ve 10 sayfa geniş ekranda iki sütun", "banka.html", "2026-11-11"],
-    ["☕", "Sabah bandı", "bilgisayarda daha uzun: çeyrek, faiz, PPK, kampanya ve kurum duyurusu", "#acilis", "2026-11-13"],
-    ["🧭", "Pusula", "Hesaplamalar'da: telefonu düz tut, yönünü gör", "hesap.html#pusula", "2026-11-06"],
-    ["🏬", "Bölge Nabzı", "AVM & proje düğmesi: yerel firmaların mağaza ve proje haberleri", "bolge.html", "2026-11-06"],
-    ["🌍", "Bölge Nabzı › Dünya", "24 ülkede ekonomi, ticaret ve gurbetçi haberleri", "bolge.html#dunya", "2026-11-05"],
-    ["🚗", "Bölge Nabzı", "trafik kazası ve dolandırıcılık haberleri de bölgende", "bolge.html", "2026-11-05"],
-    ["⭐", "Favorilerim", "sık kullandığın 8 aracı ana sayfaya sabitle", "#fav", "2026-11-05"],
-    ["📍", "Bölge Nabzı", "ilini ya da ilçeni seç: atama, vefat, yatırım, konkordato…", "bolge.html", "2026-10-29"],
-    ["🧭", "Yol Gösteren", "firmayı tanımak için resmî kaynaklar tek yerde", "firma.html", "2026-10-28"],
-    ["💡", "Pratik", "Hesaplamalar'da kısayollar: yüzde, KDV, tarih, mesafe…", "hesap.html#klavye", "2026-10-27"],
-    ["🎁", "Kampanyalar", "İş Bankası, Maximum ve Maximiles tek ekranda; arama ve \"Bana uygun\"", "isbank.html#maximum", "2026-10-29"],
-  ];
+  const YENI = (window.GundemVeri && GundemVeri.YENI) || []; // liste gundem-veri.js'te: Gündem sayfası da aynı listeyi gösterir (2 Ocak 2027)
   const bugun = new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // İstanbul günü
   const son = (d) => new Date(Date.parse(d + "T00:00:00Z") + (GUN - 1) * 864e5).toISOString().slice(0, 10);
   const L = YENI.filter((x) => x[4] <= bugun && bugun <= son(x[4]));
@@ -1183,6 +1161,7 @@ try {
     ["Ajanda", "Takvim & Ajanda", "takvim.html#ajanda", "📝", "ziyaret toplantı izin"],
     ["Vergi Takvimi", "Takvim & Ajanda", "takvim.html#vergi", "🧾", "beyanname son gün"],
     ["İş Günü Hesabı", "Takvim & Ajanda", "takvim.html#hesap", "🗓️", "iki tarih arası"],
+    ["Gündem", "Son 7 gün", "gundem.html", "🗞️", "son dakika resmî gazete kurum duyuruları bddk tcmb spk sitede yeni haber"],
     ["2027’de ne değişti?", "Yeni yıl rehberi", "2027.html", "🗓️", "2027 yeni yıl maaş asgari ücret gelir vergisi dilimi yeniden değerleme zam trafik cezası muayene sağlık poşet sigorta fatura"],
     ["Motorlu Taşıtlar Vergisi", "2027’de ne değişti?", "2027.html#mtv", "🚗", "mtv araba vergisi elektrikli motosiklet taksit"],
     ["Pasaport ve Ehliyet Harcı", "2027’de ne değişti?", "2027.html#harc", "🛂", "yurt dışı çıkış harcı sürücü belgesi"],
@@ -1589,12 +1568,14 @@ try {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") kapat(); });
 
-  // Üst şerit (GÜNDEM / YENİ / SON DAKİKA): satırlar <a>; listede dokununca asıl bağlantı tıklanır (sayım ve PPK penceresi aynen çalışır)
+  // Üst şerit (GÜNDEM / YENİ / SON DAKİKA): 2 Ocak 2027'den beri dokununca aynı sekmede Gündem sayfası açılır (gundem.html), telefonun geri tuşu ana sayfaya döndürür.
+  // Matemde (10 Kasım) o güne özel satırlar geçtiği için eskisi gibi liste açılır: satırlar <a>, listede dokununca asıl bağlantı tıklanır (sayım ve PPK penceresi aynen çalışır).
   const ust = document.getElementById("yeniS"), ser = document.getElementById("ysSer");
   if (!ust || !ser) return;
   let gecis = false;
   ust.addEventListener("click", (e) => {
-    if (gecis) return;
+    if (gecis || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (!document.documentElement.classList.contains("matem")) { e.preventDefault(); e.stopPropagation(); window.Rapor && Rapor.bolum("ust-gundem"); location.href = "gundem.html"; return; }
     const gor = new Set(), L = [];
     ser.querySelectorAll("a").forEach((a) => { const k = a.getAttribute("href") + "|" + a.innerHTML; if (gor.has(k)) return; gor.add(k); L.push({ html: a.innerHTML + (a.target === "_blank" ? " ↗" : ""), sinif: a.dataset.sd != null ? "onem" : "", run: () => { gecis = true; try { a.click(); } finally { gecis = false; } } }); });
     if (!L.length) return;

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr" data-tema-motor="yok">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://*.firebasedatabase.app; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://docs.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://firebaseinstallations.googleapis.com https://fcmregistrations.googleapis.com https://www.gstatic.com https://sadolayn.goatcounter.com https://nominatim.openstreetmap.org https://*.open-meteo.com https://overpass-api.de https://overpass.kumi.systems https://overpass.private.coffee https://finans.truncgil.com; frame-src https://www.google.com https://maps.google.com https://www.youtube-nocookie.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com https://script.google.com; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script src="kalkan.js"></script>
+<script src="tema.js"></script>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#000000">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gündem</title>
+<meta name="description" content="Bilgi paylaştıkça büyür">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SADOLAYN">
+<meta property="og:title" content="Gündem · SADOLAYN">
+<meta property="og:description" content="“Bilgi paylaştıkça büyür”">
+<meta property="og:url" content="https://sadolayn.github.io/SadoDepo/gundem.html">
+<meta property="og:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sadolayn — Bilgi paylaştıkça büyür">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://sadolayn.github.io/SadoDepo/img/og.jpg">
+<script src="pwa.js"></script>
+<script src="ortak.js"></script>
+<script src="rapor.js"></script>
+<script type="module" src="sayac.js"></script>
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="gundem.css">
+<script data-goatcounter="https://sadolayn.goatcounter.com/count" async src="lib/sayim.js"></script>
+</head>
+<body>
+<div class="gdm">
+  <header>
+    <a class="ev" href="index.html" title="Ana sayfa" aria-label="Ana sayfa">🏠</a>
+    <h1>Gündem</h1>
+    <p class="kun"><span id="bugunAd"></span><span>Son 7 gün</span></p>
+  </header>
+
+  <section class="oz" id="ozet" aria-labelledby="ozB" hidden><h2 id="ozB">Öne çıkanlar</h2><ol id="ozL"></ol></section>
+
+  <nav class="sek" id="sek" aria-label="Bölümler">
+    <a href="#sondakika" class="sd"><b>–</b>Son dakika</a>
+    <a href="#resmigazete" class="rg"><b>–</b>Resmî Gazete</a>
+    <a href="#kurumlar" class="kr"><b>–</b>Kurumlar</a>
+    <a href="#yenilikler" class="yn"><b>–</b>Sitede yeni</a>
+  </nav>
+
+  <div id="hata"></div>
+  <div class="izg" id="izg">
+    <section class="bl one" id="onecikan" aria-labelledby="h0" hidden><h2 id="h0">Ayrıca gündemde</h2><div class="ic"></div></section>
+    <section class="bl sd" id="sondakika" aria-labelledby="h1"><h2 id="h1">Son dakika</h2><div class="ic"><p class="bos">Yükleniyor…</p></div></section>
+    <section class="bl rg" id="resmigazete" aria-labelledby="h2"><h2 id="h2">Resmî Gazete</h2><div class="ic"><p class="bos">Yükleniyor…</p></div></section>
+    <section class="bl kr" id="kurumlar" aria-labelledby="h3"><h2 id="h3">Kurum duyuruları</h2><div class="ic"><p class="bos">Yükleniyor…</p></div></section>
+    <section class="bl yn" id="yenilikler" aria-labelledby="h4"><h2 id="h4">Sitede yeni</h2><div class="ic"><p class="bos">Yükleniyor…</p></div></section>
+  </div>
+  <p class="dip">Özetler bilgi içindir; bağlayıcı olan resmî metindir. Son dakika başlıkları haber kaynağının kendi başlığıdır.</p>
+</div>
+<script src="gundem-veri.js"></script>
+<script src="gundem.js"></script>
+</body>
+</html>

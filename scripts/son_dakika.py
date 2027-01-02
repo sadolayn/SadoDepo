@@ -1,7 +1,7 @@
 """Son dakika şeridi: ekonomi ve finans otoritelerine ilişkin önemli gelişmeleri seçer (11 Kasım 2026).
 
 Girdi : data/haberler.json (haberler.py'nin topladığı başlıklar), gazete/duyurular.json (kurum duyuruları)
-Çıktı : data/son_dakika.json  -> {"guncelleme": ..., "haberler": [{k, t, s, u, n, ilk, gor, son}]}
+Çıktı : data/son_dakika.json  -> {"guncelleme": ..., "haberler": [{k, t, s, u, n, ilk, gor, son}], "gecmis": [aynı alanlar]}
 
 Kurallar (sitede abartılı ya da tek kaynaklı haber çıkmasın diye sıkı tutulur):
   1. Konu: yalnızca BDDK, SPK, MASAK, TCMB, Hazine ve Maliye, TMSF, Borsa İstanbul, TÜİK (enflasyon)
@@ -11,7 +11,8 @@ Kurallar (sitede abartılı ya da tek kaynaklı haber çıkmasın diye sıkı tu
   3. Resmî kurum duyuruları (duyurular.json, "onemli": true, bugünün tarihi) doğrudan girer.
   4. Başlığı biz yazmayız: öncelikli kaynağın (önce AA) başlığı birebir alınır; yalnızca "Son dakika" öneki atılır.
   5. İş Bankası adı geçen başlıklar hiç girmez; soru başlıkları ("... mı?") girmez.
-  6. Her haber ilk görüldüğünden 12 saat sonra düşer; sitede en fazla 3 tanesi gösterilir.
+  6. Her haber ilk görüldüğünden 12 saat sonra şeritten düşer; şeritte en fazla 3 tanesi gösterilir.
+  7. Şeritten düşen haber "gecmis" listesine geçer ve ilk görüldüğünden 7 gün sonra silinir; yalnızca Gündem sayfası gösterir (2 Ocak 2027).
 Ham yanıt saklanmaz; yalnızca gereken alanlar yazılır.
 """
 import json
@@ -26,6 +27,7 @@ CIKTI = os.path.join(KOK, "data", "son_dakika.json")
 
 PENCERE = timedelta(hours=3)   # olayın doğrulanması için bakılan süre
 OMUR = timedelta(hours=12)     # şeritte kalma süresi
+GECMIS = timedelta(days=7)     # Gündem sayfasında kalma süresi
 EN_AZ_KAYNAK = 3
 
 # Güvenilir kaynaklar: farklı yazımlar tek ada toplanır (aynı kaynağı iki kez saymamak için)
@@ -132,9 +134,11 @@ def main():
         return
     try:
         with open(CIKTI, encoding="utf-8") as f:
-            ESKI = {x["id"]: x for x in json.load(f).get("haberler", [])}
+            J = json.load(f)
+        ESKI = {x["id"]: x for x in J.get("haberler", [])}
+        ESKI_GECMIS = {x["id"]: x for x in J.get("gecmis", [])}
     except (OSError, ValueError, KeyError):
-        ESKI = {}
+        ESKI, ESKI_GECMIS = {}, {}
 
     # 1) Tüm kategorilerdeki başlıklar (aynı bağlantı bir kez)
     gorulen, kume = set(), {}
@@ -201,8 +205,12 @@ def main():
             sonuc[hid] = e
 
     L = sorted(sonuc.values(), key=lambda x: x["gor"], reverse=True)
+    # 4) Şeritten düşenler birkaç gün daha Gündem sayfasında okunur
+    gecmis = {hid: x for hid, x in {**ESKI_GECMIS, **ESKI}.items()
+              if hid not in sonuc and zaman(x.get("gor")) and simdi - zaman(x["gor"]) < GECMIS}
+    G = sorted(gecmis.values(), key=lambda x: x["gor"], reverse=True)
     with open(CIKTI, "w", encoding="utf-8") as f:
-        json.dump({"guncelleme": simdi.strftime("%Y-%m-%dT%H:%M:%SZ"), "haberler": L}, f, ensure_ascii=False, indent=1)
+        json.dump({"guncelleme": simdi.strftime("%Y-%m-%dT%H:%M:%SZ"), "haberler": L, "gecmis": G}, f, ensure_ascii=False, indent=1)
         f.write("\n")
     print(f"son dakika: {len(L)} haber (" + ", ".join(f'{x["k"]}/{x["n"]} kaynak' for x in L) + ")")
 
